@@ -20,7 +20,7 @@ namespace CheatEngine.SDK.Engine.Processes;
 ///         ownership.
 ///     </para>
 ///     <para>
-///         Every global read here is a read-only query of the Cheat Engine host: <c>getCEVersion</c>,
+///         Every global read here is a read-only query of the Cheat Engine host: <c>getCEVersion</c>, <c>getCEName</c>,
 ///         <c>getCheatEngineFileVersion</c>, <c>getSystemArchitecture</c>, <c>cheatEngineIs64Bit</c>,
 ///         <c>getOperatingSystem</c> and <c>getABI</c>. No operation loads a driver, changes a setting or selects a
 ///         target (audit A17-18, Q45). An absent global, a raising global, a raw <c>nil</c> and a malformed value keep
@@ -30,6 +30,7 @@ namespace CheatEngine.SDK.Engine.Processes;
 public static class RuntimeHostOperations
 {
 	private static readonly LuaRef SGetCheatEngineVersion = new();
+	private static readonly LuaRef SGetCheatEngineName = new();
 	private static readonly LuaRef SGetCheatEngineFileVersion = new();
 	private static readonly LuaRef SGetSystemArchitecture = new();
 	private static readonly LuaRef SCheatEngineIs64Bit = new();
@@ -49,6 +50,56 @@ public static class RuntimeHostOperations
 	{
 		using LuaRuntimeOperation operation = LuaRuntime.AcquireOperation();
 		return TryGetCheatEngineVersion(operation.State, out version);
+	}
+
+	/// <summary>Reads CE's product display name through <c>getCEName</c>.</summary>
+	/// <param name="productName">The copied, non-blank product name on success or <see langword="null" /> on failure.</param>
+	/// <returns>
+	///     The protected binding result: <see cref="LuaOperationStatusKind.GlobalUnavailable" /> when the global is
+	///     absent, <see cref="LuaOperationStatusKind.NilResult" /> when it returns <c>nil</c>,
+	///     <see cref="LuaOperationStatusKind.InvalidResult" /> when it returns a non-string or blank string,
+	///     and <see cref="LuaOperationStatusKind.LuaFailure" /> on a Lua error.
+	/// </returns>
+	/// <exception cref="InvalidOperationException">The plugin is not enabled or the calling thread has no Lua state.</exception>
+	[RequiresPluginEnabled]
+	public static LuaOperationStatus TryGetCheatEngineProductName(out string? productName)
+	{
+		using LuaRuntimeOperation operation = LuaRuntime.AcquireOperation();
+		LuaState state = operation.State;
+		productName = null;
+		int top = state.Top;
+		try
+		{
+			LuaGlobalPushOutcome resolution =
+				LuaGlobalFunctions.TryPushWithOutcome(state, SGetCheatEngineName, "getCEName"u8);
+			if (!resolution.IsSuccess)
+			{
+				return resolution.ToOperationStatus();
+			}
+
+			LuaStatus status = state.TryCall(0, 1);
+			if (!status.IsOk)
+			{
+				return LuaOperationStatus.LuaFailure(status);
+			}
+
+			if (state.IsNil(-1))
+			{
+				return LuaOperationStatus.NilResult;
+			}
+
+			if (!state.TryReadString(-1, out string? value) || string.IsNullOrWhiteSpace(value))
+			{
+				return LuaOperationStatus.InvalidResult;
+			}
+
+			productName = value;
+			return LuaOperationStatus.Success;
+		}
+		finally
+		{
+			state.SetTop(top);
+		}
 	}
 
 	/// <summary>Reads CE's complete file version through <c>getCheatEngineFileVersion</c>.</summary>

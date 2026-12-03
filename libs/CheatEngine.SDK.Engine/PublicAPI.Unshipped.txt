@@ -848,6 +848,7 @@ static CheatEngine.SDK.Engine.Processes.ProcessOperationStatus.operator !=(Cheat
 static CheatEngine.SDK.Engine.Processes.ProcessOperationStatus.operator ==(CheatEngine.SDK.Engine.Processes.ProcessOperationStatus left, CheatEngine.SDK.Engine.Processes.ProcessOperationStatus right) -> bool
 static CheatEngine.SDK.Engine.Processes.RuntimeHostOperations.ObserveHost(out CheatEngine.SDK.Engine.Runtime.CheatEngineHostObservation host) -> CheatEngine.SDK.Lua.Calls.LuaOperationStatus
 static CheatEngine.SDK.Engine.Processes.RuntimeHostOperations.TryGetCheatEngineFileVersion(out CheatEngine.SDK.Engine.Runtime.CheatEngineVersion version) -> CheatEngine.SDK.Lua.Calls.LuaOperationStatus
+static CheatEngine.SDK.Engine.Processes.RuntimeHostOperations.TryGetCheatEngineProductName(out string? productName) -> CheatEngine.SDK.Lua.Calls.LuaOperationStatus
 static CheatEngine.SDK.Engine.Processes.RuntimeHostOperations.TryGetCheatEngineVersion(out double version) -> CheatEngine.SDK.Lua.Calls.LuaOperationStatus
 static CheatEngine.SDK.Engine.Processes.RuntimeHostOperations.TryGetOperatingSystem(out CheatEngine.SDK.Engine.Runtime.CheatEngineOperatingSystem operatingSystem) -> CheatEngine.SDK.Lua.Calls.LuaOperationStatus
 static CheatEngine.SDK.Engine.Processes.RuntimeHostOperations.TryGetSystemArchitecture(out CheatEngine.SDK.Engine.Runtime.CheatEngineArchitecture architecture) -> CheatEngine.SDK.Lua.Calls.LuaOperationStatus

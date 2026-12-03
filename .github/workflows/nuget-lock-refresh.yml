@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - global.json
+      - Directory.Packages.props
       - eng/Update-NuGetLocks.ps1
       - .github/workflows/nuget-lock-refresh.yml
   workflow_dispatch:

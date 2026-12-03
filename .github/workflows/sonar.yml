@@ -29,7 +29,7 @@ permissions:
   contents: read
 
 env:
-  SONAR_SCANNER_VERSION: 11.3.0
+  SONAR_SCANNER_VERSION: 12.1.0
 
 defaults:
   run:

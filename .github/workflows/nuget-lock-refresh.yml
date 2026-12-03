@@ -24,7 +24,9 @@ jobs:
       - name: Install pinned .NET SDK
         uses: ./.github/actions/setup-dotnet
       - name: Regenerate and verify locks
-        run: ./eng/Update-NuGetLocks.ps1
+        run: |
+          ./eng/Update-NuGetLocks.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'NuGet lockfile refresh failed.' }
 
       - name: Prepare lockfile-only patch
         id: patch
@@ -45,4 +47,5 @@ jobs:
         with:
           name: nuget-lockfiles
           path: ${{ runner.temp }}/nuget-lockfiles.patch
+          retention-days: 5
           if-no-files-found: error

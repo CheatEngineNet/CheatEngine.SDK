@@ -6,9 +6,9 @@ focused, preserve existing patterns, and update documentation when behavior or p
 ## Prerequisites
 
 - Windows x64
-- .NET SDK 10.0.403 exactly. [`global.json`](global.json) sets `rollForward: disable`, because the NuGet lock files
+- .NET SDK 10.0.404 exactly. [`global.json`](global.json) sets `rollForward: disable`, because the NuGet lock files
   record the packages that the SDK adds implicitly. Install it with
-  `winget install Microsoft.DotNet.SDK.10 --version 10.0.403`.
+  `winget install Microsoft.DotNet.SDK.10 --version 10.0.404`.
 - PowerShell 7 (`pwsh`): every workflow step runs in it (`defaults.run.shell: pwsh`); useful for rehearsing a CI step
   locally.
 - Git
@@ -178,6 +178,12 @@ rules and their fixes.
   (`gh pr checkout <number>`), restore each changed project with `--force-evaluate`, commit and push.
 - For a Dependabot `dotnet-sdk` pull request, install the new SDK, restore every project with `--force-evaluate`,
   make the `global.json` `errorMessage` name the new version, and update the documentation that names the SDK.
+
+For SDK or package updates, run `pwsh -File eng/Update-NuGetLocks.ps1` from the repository root on Windows.
+The **Generate NuGet lockfile patch** workflow also runs on SDK-version pull requests and can be dispatched
+on a branch for other dependency updates. If it produces a `nuget-lockfiles` artifact, download it, review
+the diff, apply `nuget-lockfiles.patch` to the same checkout with `git apply`, and commit the regenerated locks.
+The workflow only prepares an artifact; it has no repository write access and does not replace required checks.
 
 ## NuGet audit
 

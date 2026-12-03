@@ -38,6 +38,56 @@ public sealed class RuntimeHostOperationsTests
 		Assert.Equal(0, scope.State.Top);
 	}
 
+	[Fact]
+	public void product_name_requires_a_non_blank_lua_string_and_copies_it()
+	{
+		EngineTest.RequireNativeLua();
+		using NativeLuaState state = new();
+		using HostScope scope = new(state);
+		EngineTest.Run(scope.State, "function getCEName() return 'Cheat Engine' end"u8);
+
+		LuaOperationStatus status = RuntimeHostOperations.TryGetCheatEngineProductName(out string? productName);
+
+		Assert.True(status.IsSuccess);
+		Assert.Equal("Cheat Engine", productName);
+		Assert.Equal(0, scope.State.Top);
+	}
+
+	[Theory]
+	[InlineData("function getCEName() return nil end", LuaOperationStatusKind.NilResult)]
+	[InlineData("function getCEName() return 7 end", LuaOperationStatusKind.InvalidResult)]
+	[InlineData("function getCEName() return '' end", LuaOperationStatusKind.InvalidResult)]
+	[InlineData("function getCEName() return '   ' end", LuaOperationStatusKind.InvalidResult)]
+	[InlineData("function getCEName() error('fixture product-name failure') end", LuaOperationStatusKind.LuaFailure)]
+	public void product_name_keeps_nil_invalid_blank_and_lua_failure_distinct(string fixture,
+		LuaOperationStatusKind expected)
+	{
+		EngineTest.RequireNativeLua();
+		using NativeLuaState state = new();
+		using HostScope scope = new(state);
+		EngineTest.Run(scope.State, Encoding.UTF8.GetBytes(fixture));
+
+		LuaOperationStatus status = RuntimeHostOperations.TryGetCheatEngineProductName(out string? productName);
+
+		Assert.Equal(expected, status.Kind);
+		Assert.Null(productName);
+		Assert.Equal(0, scope.State.Top);
+	}
+
+	[Fact]
+	public void product_name_reports_an_absent_global_without_leaking_stack_values()
+	{
+		EngineTest.RequireNativeLua();
+		using NativeLuaState state = new();
+		using HostScope scope = new(state);
+
+		LuaOperationStatus status = RuntimeHostOperations.TryGetCheatEngineProductName(out string? productName);
+
+		Assert.Equal(LuaOperationStatusKind.GlobalUnavailable, status.Kind);
+		Assert.Null(productName);
+		Assert.Equal(0, scope.State.Top);
+	}
+
 	[Theory]
 	[InlineData("rt_file_version_table.build = 10620")]
 	[InlineData("rt_file_version_table.major = 8")]

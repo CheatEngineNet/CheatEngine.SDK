@@ -16,6 +16,8 @@ under [1.0.0](#100---2026-09-20) before upgrading.
 
 ### Added
 
+- Add protected `RuntimeHostOperations.TryGetCheatEngineProductName` for the copied, non-blank product name reported
+  by CE's documented `getCEName()` global, with distinct absent, nil, invalid and Lua-failure outcomes.
 - Add protected `CheatEnginePlugin.BeginFailedEnableRollback()` so an `OnEnable` failure handler can close
   general dispatch admission and signal shutdown before releasing resources that need the attached runtime.
 

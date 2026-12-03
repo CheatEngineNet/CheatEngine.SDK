@@ -98,6 +98,7 @@ internal static class WorkflowContract
 		["classic-abi-fixture-facts"] = "14",
 		["nuget-package"] = "${{ inputs.package-retention-days }}",
 		["coverage"] = "7",
+		["nuget-lockfiles"] = "5",
 		["test-results-{configuration}"] = "7",
 		["test-dumps-{configuration}"] = "5",
 		["release-notes"] = "90",

@@ -106,7 +106,7 @@ with `Skip`: fix it or delete it in the pull request that finds it.
 ```powershell
 dotnet format whitespace . --folder --verify-no-changes --exclude artifacts   # the format job
 actionlint                                                                     # 1.7.12, from the repository root
-zizmor --offline .github                                                       # 1.30.1, reads .github/zizmor.yml
+zizmor --offline .github                                                       # 1.33.1, reads .github/zizmor.yml
 dotnet restore CheatEngine.SDK.slnx --locked-mode                             # the lock-files job
 ```
 

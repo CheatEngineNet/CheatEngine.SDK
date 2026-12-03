@@ -13,7 +13,7 @@ namespace CheatEngine.SDK.Repository.Tests.Governance;
 /// </summary>
 public sealed partial class GovernanceWorkflowTests
 {
-	private const string ZizmorVersion = "1.30.1";
+	private const string ZizmorVersion = "1.33.1";
 
 	private static readonly string[] s_runnerLabels = ["windows-2025", "ubuntu-24.04"];
 

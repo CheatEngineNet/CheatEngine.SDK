@@ -19,7 +19,7 @@
     <!-- SPDX software bill of materials embedded in the package at pack time. -->
     <PackageVersion Include="Microsoft.Sbom.Targets" Version="4.1.13"/>
     <!-- NuGet.Packaging brings an older PKCS implementation through the Roslyn test helpers. Pin its security patch. -->
-    <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="9.0.21" />
+    <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="9.0.23" />
   </ItemGroup>
 
   <ItemGroup Label="Tests">

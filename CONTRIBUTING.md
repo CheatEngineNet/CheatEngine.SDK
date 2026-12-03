@@ -180,8 +180,8 @@ rules and their fixes.
   make the `global.json` `errorMessage` name the new version, and update the documentation that names the SDK.
 
 For SDK or package updates, run `pwsh -File eng/Update-NuGetLocks.ps1` from the repository root on Windows.
-The **Generate NuGet lockfile patch** workflow also runs on SDK-version pull requests and can be dispatched
-on a branch for other dependency updates. If it produces a `nuget-lockfiles` artifact, download it, review
+The **Generate NuGet lockfile patch** workflow also runs when a PR changes the SDK or central
+package pins and can be dispatched on a branch for other dependency updates. If it produces a `nuget-lockfiles` artifact, download it, review
 the diff, apply `nuget-lockfiles.patch` to the same checkout with `git apply`, and commit the regenerated locks.
 The workflow only prepares an artifact; it has no repository write access and does not replace required checks.
 

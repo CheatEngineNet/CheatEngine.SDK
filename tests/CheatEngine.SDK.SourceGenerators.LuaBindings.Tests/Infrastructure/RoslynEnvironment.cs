@@ -45,6 +45,8 @@ internal sealed class RoslynEnvironment
 			MetadataReference.CreateFromFile(typeof(LuaState).Assembly.Location),
 			MetadataReference.CreateFromFile(typeof(CEObject).Assembly.Location)
 		];
+		PluginCompilation = CSharpCompilation.Create(RoslynFixture.PluginAssemblyName,
+			references: FrameworkReferences.AddRange(SdkReferences), options: CompilationOptions);
 	}
 
 	/// <summary>The process-wide environment.</summary>
@@ -65,6 +67,9 @@ internal sealed class RoslynEnvironment
 		get;
 	}
 
-	/// <summary>Framework + SDK: the references of a plugin compilation.</summary>
-	public ImmutableArray<MetadataReference> PluginReferences => FrameworkReferences.AddRange(SdkReferences);
+	/// <summary>Source-free compilation whose bound references can be reused by individual test compilations.</summary>
+	public CSharpCompilation PluginCompilation
+	{
+		get;
+	}
 }

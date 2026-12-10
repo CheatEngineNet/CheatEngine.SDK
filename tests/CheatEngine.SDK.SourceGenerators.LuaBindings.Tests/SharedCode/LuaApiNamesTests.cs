@@ -1,4 +1,3 @@
-using System.Collections.Immutable;
 using System.Reflection;
 
 using CheatEngine.SDK.Engine.Objects;
@@ -23,6 +22,12 @@ public sealed class LuaApiNamesTests
 {
 	private static readonly Assembly LuaAssembly = typeof(LuaState).Assembly;
 	private static readonly Assembly EngineAssembly = typeof(CEObject).Assembly;
+	private static readonly Lazy<CSharpCompilation> LuaStateCompilation = new(static () => CSharpCompilation.Create(
+		"RealLuaState", references:
+		[
+			.. RoslynEnvironment.Shared.FrameworkReferences,
+			MetadataReference.CreateFromFile(LuaAssembly.Location)
+		]));
 
 	[Fact]
 	public void Every_CheatEngine_SDK_name_written_into_generated_code_denotes_a_real_member_of_the_lua_assembly()
@@ -65,12 +70,7 @@ public sealed class LuaApiNamesTests
 	[Fact]
 	public void The_lua_state_the_parsers_recognise_is_the_real_LuaState()
 	{
-		ImmutableArray<MetadataReference> references =
-		[
-			.. LocalFrameworkReferences.Load(),
-			MetadataReference.CreateFromFile(LuaAssembly.Location)
-		];
-		CSharpCompilation compilation = CSharpCompilation.Create("RealLuaState", references: references);
+		CSharpCompilation compilation = LuaStateCompilation.Value;
 
 		INamedTypeSymbol? luaState = compilation.GetTypeByMetadataName(typeof(LuaState).FullName!);
 
@@ -89,16 +89,9 @@ public sealed class LuaApiNamesTests
 	[InlineData("CheatEngine.SDK.State")]
 	public void A_look_alike_LuaState_outside_the_sdk_namespace_is_not_recognised(string @namespace)
 	{
-		CSharpCompilation compilation = CSharpCompilation.Create(
-			"LookAlikeLuaState",
-			[
-				CSharpSyntaxTree.ParseText($"namespace {@namespace} {{ public struct LuaState {{ }} }}",
-					cancellationToken: TestContext.Current.CancellationToken)
-			],
-			[
-				.. LocalFrameworkReferences.Load(),
-				MetadataReference.CreateFromFile(LuaAssembly.Location)
-			]);
+		CSharpCompilation compilation = LuaStateCompilation.Value.WithAssemblyName("LookAlikeLuaState")
+			.AddSyntaxTrees(CSharpSyntaxTree.ParseText($"namespace {@namespace} {{ public struct LuaState {{ }} }}",
+				cancellationToken: TestContext.Current.CancellationToken));
 
 		INamedTypeSymbol? lookAlike = compilation.GetTypeByMetadataName(@namespace + ".LuaState");
 		INamedTypeSymbol? luaState = compilation.GetTypeByMetadataName(typeof(LuaState).FullName!);

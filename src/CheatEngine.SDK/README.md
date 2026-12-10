@@ -153,8 +153,9 @@ the [full restrictions, evidence and diagnostics](https://github.com/CheatEngine
 | .NET runtimes | .NET 10 `Microsoft.NETCore.App`, `Microsoft.WindowsDesktop.App` and `Microsoft.AspNetCore.App` (see `dotnet --list-runtimes`) |
 | Cheat Engine  | 7.7, Windows, x64                                                                                                             |
 
-The qualifiable host profile is `ce-7.7.0.10621-x64-managed-hostfxr`. Host qualification is tracked per scenario
-against the audit's Q01-Q48 register; a scenario without gathered evidence is not executed.
+Live qualification targets Cheat Engine 7.7.0.10621 x64 as the minimum profile and 7.7.3.10978 x64 as the newest
+profile. Both use the managed `hostfxr` loader. Host qualification is tracked per scenario against the audit's Q01-Q48
+register. A scenario without gathered evidence is not executed.
 
 The analyzers and generators are built against Roslyn 5.9.0. An older SDK reports `CS9057` and skips them, so no entry
 point is generated.

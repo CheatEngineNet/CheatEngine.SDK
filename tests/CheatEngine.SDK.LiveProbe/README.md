@@ -27,8 +27,9 @@ CI never loads or runs it.
 The probe is deliberately inert unless all of these are true (the one exception is the two status commands below, which
 only report process-local facts the probe already holds and act on nothing):
 
-1. The process is x64 and its main executable is exactly CE `7.7.0.10621` x64, SHA-256
-   `9727076DA50924E4A097B49A02155E4B34759269C3017FF31375364B8826EB4D`.
+1. The process is x64 and its main executable matches a pinned host version and SHA-256 pair:
+   - Minimum, `7.7.0.10621`: `9727076DA50924E4A097B49A02155E4B34759269C3017FF31375364B8826EB4D`.
+   - Newest, `7.7.3.10978`: `396AFC3B9FC399B8CA317584EB4252E926CD337F8D49CFF0D19E0EF19FEAE9AA`.
 2. `CE_SDK_LIVE_PROBE_ACKNOWLEDGEMENT` exactly equals `I_AUTHORIZE_CE77_LIVE_PROBES_ON_A_DISPOSABLE_TARGET`.
 3. `CE_SDK_LIVE_PROBE_AUTHORIZATION_FILE` names an unexpired JSON manifest whose schema is `ce77-live-probe-v1`, repeats
    that acknowledgement and host hash, identifies a live target PID, marks it `disposable: true`, and gives the SHA-256

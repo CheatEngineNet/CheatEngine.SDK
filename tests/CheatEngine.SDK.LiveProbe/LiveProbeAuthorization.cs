@@ -13,8 +13,8 @@ namespace LiveProbe;
 // disposable process alive.  This is deliberately an internal test-only contract, not an SDK configuration API.
 internal static class LiveProbeAuthorization
 {
-	internal const string ExactCheatEngineSha256 = "9727076DA50924E4A097B49A02155E4B34759269C3017FF31375364B8826EB4D";
-	internal const string ExactCheatEngineFileVersion = "7.7.0.10621";
+	private const string MinimumHostSha256 = "9727076DA50924E4A097B49A02155E4B34759269C3017FF31375364B8826EB4D";
+	private const string LatestHostSha256 = "396AFC3B9FC399B8CA317584EB4252E926CD337F8D49CFF0D19E0EF19FEAE9AA";
 	internal const string Acknowledgement = "I_AUTHORIZE_CE77_LIVE_PROBES_ON_A_DISPOSABLE_TARGET";
 	private const string AcknowledgementVariable = "CE_SDK_LIVE_PROBE_ACKNOWLEDGEMENT";
 	private const string ManifestVariable = "CE_SDK_LIVE_PROBE_AUTHORIZATION_FILE";
@@ -117,26 +117,37 @@ internal static class LiveProbeAuthorization
 			return false;
 		}
 
-		if (!string.Equals(hostHash, ExactCheatEngineSha256, StringComparison.Ordinal))
+		string? expectedVersion = HostVersionForHash(hostHash);
+		if (expectedVersion is null)
 		{
-			failure = "The host SHA-256 is not the pinned CE 7.7.0.10621 x64 binary.";
+			failure = "The host SHA-256 does not match a pinned Cheat Engine x64 profile.";
 			return false;
 		}
 
-		if (!string.Equals(manifest.HostSha256, ExactCheatEngineSha256, StringComparison.Ordinal))
+		if (!string.Equals(manifest.HostSha256, hostHash, StringComparison.Ordinal))
 		{
-			failure = "The manifest does not pin the CE 7.7.0.10621 x64 SHA-256.";
+			failure = "The manifest host SHA-256 differs from the running pinned host.";
 			return false;
 		}
 
 		string? hostVersion = FileVersionInfo.GetVersionInfo(hostPath).FileVersion;
-		if (!string.Equals(hostVersion, ExactCheatEngineFileVersion, StringComparison.Ordinal))
+		if (!string.Equals(hostVersion, expectedVersion, StringComparison.Ordinal))
 		{
 			failure = "The pinned CE executable has an unexpected file version: " + hostVersion + ".";
 			return false;
 		}
 
 		return true;
+	}
+
+	internal static string? HostVersionForHash(string hash)
+	{
+		return hash switch
+		{
+			MinimumHostSha256 => "7.7.0.10621",
+			LatestHostSha256 => "7.7.3.10978",
+			_ => null
+		};
 	}
 
 	private static bool TryAuthorizeTarget(AuthorizationManifest manifest, out string targetPath, out string targetHash,

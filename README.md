@@ -28,8 +28,10 @@ an independent project and is not affiliated with Cheat Engine.
 | Cheat Engine  | 7.7                                                                                                                    |
 | Platform      | Windows x64                                                                                                            |
 
-The qualifiable host profile is `ce-7.7.0.10621-x64-managed-hostfxr`: Cheat Engine 7.7.0.10621 x64 loading managed
-plugins through `hostfxr`. No exact-host scenario (C3/C4) has been executed on it yet. The .NET 10
+The minimum host for SDK support is Cheat Engine 7.7 x64 loading managed plugins through `hostfxr`.
+The qualification harness pins 7.7.0.10621 as the minimum profile and 7.7.3.10978 as the newest profile.
+These are exact test targets. SDK runtime support depends on the host's available ABI and Lua capabilities.
+No exact-host scenario (C3/C4) has been executed on either profile yet. The .NET 10
 `ce.runtimeconfig.json` observed on the maintainer's host is a local modification, not an installer default, and it
 affects every managed plugin of that host: record your host's runtime policy and do not edit an installed Cheat Engine
 configuration just to run a plugin. See the

@@ -7,6 +7,15 @@ namespace CheatEngine.SDK.LiveProbe.Tests;
 
 public sealed class HostProfileObservationTests
 {
+	[Theory]
+	[InlineData("9727076DA50924E4A097B49A02155E4B34759269C3017FF31375364B8826EB4D", "7.7.0.10621")]
+	[InlineData("396AFC3B9FC399B8CA317584EB4252E926CD337F8D49CFF0D19E0EF19FEAE9AA", "7.7.3.10978")]
+	[InlineData("0000000000000000000000000000000000000000000000000000000000000000", null)]
+	public void HostVersionForHash_RequiresExactPinnedHost(string hash, string? expectedVersion)
+	{
+		Assert.Equal(expectedVersion, LiveProbeAuthorization.HostVersionForHash(hash));
+	}
+
 	[Fact]
 	public void InspectFileForIdentity_when_path_is_empty_reports_not_observed_without_opening()
 	{

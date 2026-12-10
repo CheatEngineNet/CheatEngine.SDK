@@ -48,7 +48,7 @@ public sealed class RoslynFixture
 			trees[i] = Parse(sources[i], path);
 		}
 
-		return CSharpCompilation.Create(PluginAssemblyName, trees, Environment.PluginReferences, options);
+		return Environment.PluginCompilation.WithOptions(options).AddSyntaxTrees(trees);
 	}
 
 	/// <summary>Creates a driver for the generator with step tracking on.</summary>

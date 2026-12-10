@@ -31,19 +31,6 @@ public sealed class LivePluginClosureTests
 		"CheatEngine.SDK.Lua.Interop"
 	];
 
-	/// <summary>
-	///     Bundles built without the Cheat Engine entry point. The entry-point generator emits <c>CESDK.CESDK</c> only when
-	///     <c>CheatEngineSdkGenerateEntryPoint</c> is compiler-visible and true, which the package's
-	///     <c>build/CheatEngine.SDK.props</c> gives a direct consumer. <c>CheatEngine.SDK.LivePlugin</c> references the
-	///     libraries and the generator as projects and sets neither, so Cheat Engine finds no entry point in it. The
-	///     coexistence fixtures set both directly in their own <c>CoexistencePlugin.props</c>, so they are no longer
-	///     pending. The list only shrinks: a bundle that gains the entry point fails until it is removed from here.
-	/// </summary>
-	private static readonly HashSet<string> s_pendingEntryPoint = new(StringComparer.Ordinal)
-	{
-		"CheatEngine.SDK.LivePlugin"
-	};
-
 	[Theory]
 	[InlineData("CheatEngine.SDK.LivePlugin")]
 	[InlineData("CheatEngine.SDK.LivePlugin.Coexistence.PluginA")]
@@ -112,20 +99,11 @@ public sealed class LivePluginClosureTests
 	[InlineData("CheatEngine.SDK.LivePlugin")]
 	[InlineData("CheatEngine.SDK.LivePlugin.Coexistence.PluginA")]
 	[InlineData("CheatEngine.SDK.LivePlugin.Coexistence.PluginB")]
-	public void Live_plugin_entry_point_is_present_unless_listed_as_a_pending_fix(string project)
+	public void Live_plugin_declares_the_managed_entry_point(string project)
 	{
 		string assembly = Path.Combine(BundleFolder(project), project + ".dll");
 
-		string? signature = FindEntryPointSignature(assembly);
-
-		if (s_pendingEntryPoint.Contains(project))
-		{
-			Assert.True(signature is null,
-				$"{project} now declares CESDK.CESDK.CEPluginInitialize: remove it from {nameof(s_pendingEntryPoint)}.");
-			return;
-		}
-
-		Assert.Equal("public static int CEPluginInitialize(System.IntPtr, int)", signature);
+		Assert.Equal("public static int CEPluginInitialize(System.IntPtr, int)", FindEntryPointSignature(assembly));
 	}
 
 	/// <summary>

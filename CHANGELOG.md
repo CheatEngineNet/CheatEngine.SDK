@@ -10,9 +10,11 @@ under [1.0.0](#100---2026-09-20) before upgrading.
 
 ## [Unreleased]
 
+## [2.0.2] - 2026-12-10
+
 ### Security
 
-- Pin repository builds to .NET SDK 10.0.403 and refresh implicit tool locks to 10.0.14 for the October 25 servicing fixes.
+- Pin repository builds to .NET SDK 10.0.405 and refresh the runtime and Native AOT tool locks to 10.0.16.
 
 ### Added
 
@@ -25,8 +27,37 @@ under [1.0.0](#100---2026-09-20) before upgrading.
 
 - Permit bounded inline main-thread cleanup during lifecycle callbacks while keeping worker admission closed.
 - Refuse failed-enable rollback from nested `MainThread.Invoke` work before changing shutdown state, avoiding a
-  self-deadlock while draining the caller's admission lease. Both action and function overloads have fixture coverage;
-  this does not claim new exact-host qualification.
+  self-deadlock while draining the caller's admission lease. Both action and function overloads have fixture coverage.
+
+### Deployment
+
+- Record Cheat Engine 7.7.0.10621 and 7.7.3.10978 as the minimum and newest x64 managed-host qualification targets.
+  Runtime support depends on the ABI and Lua capabilities available on the host. Enable the managed entry point on
+  the SDK live sample so it can load through `hostfxr`.
+
+### Qualification
+
+- On the exact Cheat Engine 7.7.3.10978 x64 managed host, plugins built from the local 2.0.2 rehearsal package loaded,
+  answered Lua callbacks and shut down cleanly. The host reported an exports-table size of 48 and a raw second
+  bootstrap argument of 6.
+- Live checks observed recovery from factory, enable and disable failures. Legacy Lua globals retained after failed
+  enable rejected calls as expired. A callback held across disable was released. A disable request during an
+  admitted Lua operation was refused, and a subsequent disable and re-enable succeeded.
+- Same-version plugins and the 1.0.0 and 2.0.2 combination retained independent callbacks and load contexts during
+  disable and re-enable. The mixed-version check passed in both load orders.
+
+### Qualification waivers
+
+The maintainer approved the following release-only exceptions on 2026-12-10. The live results above apply to
+Cheat Engine 7.7.3.10978 and the local rehearsal package.
+
+- Q02, Q03, Q05–Q10 and Q40: the 7.7.0.10621 minimum host was unavailable for this release. On 7.7.3 the
+  host's separate version-record query was unobserved, and the non-ASCII plugin label lost characters in the UI.
+- Q04: the bootstrap integer was recorded without assigning it a meaning. The optional record-tail canary was omitted.
+- Q06: the explicit `BeginFailedEnableRollback` fault path has managed fixture coverage. The separate exact-host
+  rollback fixture was built and remains unrun.
+- Q41: standalone Native AOT packing and execution were exercised. Native AOT as a classic Cheat Engine plugin
+  remains unsupported.
 
 ## [2.0.1] - 2026-10-16
 
@@ -223,6 +254,7 @@ Every pack is validated against the published 1.0.0 package, and each intentiona
 - The earlier project-specific exception hierarchy.
 - The NLog dependency.
 
+[2.0.2]: https://github.com/CheatEngineNet/CheatEngine.SDK/releases/tag/v2.0.2
 [2.0.1]: https://github.com/CheatEngineNet/CheatEngine.SDK/releases/tag/v2.0.1
 [2.0.0]: https://github.com/CheatEngineNet/CheatEngine.SDK/releases/tag/v2.0.0
 [1.0.0]: https://github.com/CheatEngineNet/CheatEngine.SDK/releases/tag/v1.0.0

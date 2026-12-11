@@ -207,7 +207,7 @@ public abstract class LuaCallback : IDisposable
 	}
 
 	private static unsafe LuaStatus TryCreateCore<TState>(LuaState state, LuaNativeFunction thunk, TState stateObject,
-		out LuaCallback<TState>? callback) // NOSONAR: this method is the required Lua C-ABI boundary.
+		out LuaCallback<TState>? callback) // this method is the required Lua C-ABI boundary.
 		where TState : class
 	{
 		callback = null;
@@ -265,7 +265,7 @@ public abstract class LuaCallback : IDisposable
 
 	private static unsafe LuaStatus
 		TryCreateWrappedRef(LuaState state, lua_State* l, int top,
-			out LuaRef? wrapped) // NOSONAR: native Lua stack access is required here.
+			out LuaRef? wrapped) // native Lua stack access is required here.
 	{
 		wrapped = null;
 		LuaStatus status = LuaHelpers.Push(l, LuaHelper.Wrap);
@@ -339,7 +339,8 @@ public abstract class LuaCallback : IDisposable
 
 	// Private so that Release, which holds the gate, is the only way in: the flag test, GCHandle<T>.Dispose (not thread
 	// safe) and the unlink all depend on it.
-	private unsafe void ReleaseUnderGate(LuaState state) // NOSONAR: native Lua stack access is required here.
+	// Release accesses the native Lua stack.
+	private unsafe void ReleaseUnderGate(LuaState state) // sonda-ignore: cs/unsafe-code
 	{
 		if (_released)
 		{
@@ -383,7 +384,8 @@ public abstract class LuaCallback : IDisposable
 	// This is the only native entry point for stateful callbacks. The thunk address and managed state handle are kept in
 	// Lua upvalues, so callbacks already admitted before shutdown can finish while later calls fail safely.
 	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
-	private static unsafe int Dispatch(lua_State* pointer) // NOSONAR: unmanaged callback entry point required by Lua.
+	// Lua calls this unmanaged entry point.
+	private static unsafe int Dispatch(lua_State* pointer) // sonda-ignore: cs/unsafe-code
 	{
 		LuaState state = new(pointer);
 		try

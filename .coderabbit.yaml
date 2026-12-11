@@ -110,8 +110,8 @@ reviews:
           trigger is used; a job runs on a -latest label or on any label other than windows-2025 or ubuntu-24.04, or
           has no timeout-minutes; actions/checkout omits persist-credentials: false; a permission is widened without a
           comment giving the reason; a PowerShell step runs a native command (dotnet, xmake, git, gh, tar, actionlint)
-          without checking $LASTEXITCODE; a restore is not locked, or a job of ci.yml, sonar.yml, codeql.yml or
-          release.yml enables a package cache; SONAR_TOKEN or NUGET_USER can reach fork or Dependabot runs; a job added
+          without checking $LASTEXITCODE; a restore is not locked, or a job of ci.yml, sonda.yml, codeql.yml or
+          release.yml enables a package cache; NUGET_USER can reach fork or Dependabot runs; a job added
           to ci.yml is missing from the Gate's needs (WorkflowContractTests also fails; only the advisory client-canary
           job may stay out); a zizmor finding is ignored in .github/zizmor.yml without a reason; or NuGet/login moves
           out of the release.yml publish job that uses environment nuget. scorecard.yml is exempt from the pwsh
@@ -204,7 +204,7 @@ reviews:
     - path: '.github/**'
       instructions: >-
         pull-request-ci.yml and main-ci.yml are thin callers of the reusable ci.yml (native, build-test matrix
-        Debug/Release, aot, sonar through sonar.yml, lint, format, dependency-review, lock-files, gate) and must stay
+        Debug/Release, aot, sonda through sonda.yml, lint, format, dependency-review, lock-files, gate) and must stay
         thin. Jobs exchange artifacts instead of redoing work: lua-protection-bridge and classic-abi-fixture-facts from
         native; nuget-package, coverage and test-results-<configuration> from build-test.
         The Release leg packs before it tests, and the packaging tests consume that exact nupkg. Do not reintroduce
@@ -212,17 +212,16 @@ reviews:
         produced. NativeBridgePeAuditTests asserts the native job text, and WorkflowContractTests freezes job ids and
         names, gate.needs, runners, pins, locked restores and the reserved artifact names. Every job runs on
         windows-2025 or ubuntu-24.04 (never -latest) with a timeout, restores with --locked-mode, and no job of ci.yml,
-        sonar.yml, codeql.yml or release.yml uses a package cache. The Gate evaluates toJSON(needs): every job must
-        succeed, and sonar must match SONAR_EXPECTED (it runs exactly when expected and is skipped only for forks,
-        Dependabot, the dormant merge_group clause and release runs); no other job may be skipped. The required check
+        sonda.yml, codeql.yml or release.yml uses a package cache. The Gate evaluates toJSON(needs): every job must
+        succeed, and Sonda must run on pull requests, main pushes and manual CI. The release caller omits Sonda. The required check
         is CI / Gate. CodeQL, Scorecard, zizmor-online and dependency-submission are advisory and stay out of the
         Gate; scorecard.yml keeps no defaults, env or run steps. release.yml is draft-first (verify, ci, attest,
         draft-release, publish, verify-publication, finalize-release); publication jobs run only for v* tags of this
         repository, never upload to a published release, and keep NuGet/login in the publish job with environment
         nuget (trusted publishing binding). Require SHA-pinned actions, least privilege, persist-credentials: false,
         user-controlled values only through env, and $LASTEXITCODE checks. actionlint and zizmor already run in the
-        lint job; do not ask for a duplicate CodeRabbit run. Never use pull_request_target. Sonar secrets must stay
-        unavailable to forks and Dependabot. No custom PowerShell/Python/JSON governance or evidence tooling under
+        lint job; do not ask for a duplicate CodeRabbit run. Never use pull_request_target. Sonda uses pinned, verified binaries and imports Debug coverage.
+        No custom PowerShell/Python/JSON governance or evidence tooling under
         eng/: a genuine build necessity currently wrapped in a bespoke script gets inlined as direct run: lines using
         standard actions and CLI calls instead.
     - path: '**/*.md'

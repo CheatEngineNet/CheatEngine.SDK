@@ -267,7 +267,7 @@ public sealed class ReleaseWorkflowContractTests
 	}
 
 	[Fact]
-	public void Release_calls_ci_with_the_tag_version_ninety_day_retention_and_no_sonar()
+	public void Release_calls_ci_with_the_tag_version_ninety_day_retention_without_analysis_secrets()
 	{
 		YamlMappingNode ci = ReleaseWorkflow.Load().Job("ci");
 

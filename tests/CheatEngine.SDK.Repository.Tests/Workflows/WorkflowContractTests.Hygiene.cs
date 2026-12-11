@@ -75,8 +75,8 @@ public sealed partial class WorkflowContractTests
 	[Fact]
 	public void Pipeline_jobs_never_elevate_permissions()
 	{
-		// ci.yml and sonar.yml run pull-request code: no job there may hold a write scope (contract 1.6).
-		foreach (string fileName in new[] { WorkflowContract.Pipeline, WorkflowContract.Sonar })
+		// ci.yml and sonda.yml run pull-request code: no job there may hold a write scope (contract 1.6).
+		foreach (string fileName in new[] { WorkflowContract.Pipeline, WorkflowContract.Sonda })
 		{
 			foreach (WorkflowJob job in WorkflowFile.LoadWorkflow(fileName).Jobs())
 			{
@@ -163,7 +163,8 @@ public sealed partial class WorkflowContractTests
 		{
 			foreach ((string subject, YamlMappingNode step) in AllStepsWithSubject(file))
 			{
-				if (WorkflowFile.Scalar(step, "run") is not { } run)
+				if (WorkflowFile.Scalar(step, "shell") is "bash" or "sh" ||
+					WorkflowFile.Scalar(step, "run") is not { } run)
 				{
 					continue;
 				}

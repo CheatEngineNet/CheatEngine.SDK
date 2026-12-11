@@ -6,7 +6,7 @@ namespace CheatEngine.SDK.Repository.Tests.Workflows;
 
 /// <summary>
 ///     The required check "CI / Gate" (contract 1.2 and 1.7): the callers, the gate job and its inputs, the job table of
-///     ci.yml, the Sonar expectation and the triggers.
+///     ci.yml, the Sonda expectation and the triggers.
 /// </summary>
 public sealed partial class WorkflowContractTests
 {
@@ -39,19 +39,18 @@ public sealed partial class WorkflowContractTests
 	}
 
 	[Fact]
-	public void Pull_request_and_main_callers_request_sonar_and_the_release_run_never_does()
+	public void Pull_request_and_main_callers_request_sonda_and_the_release_run_never_does()
 	{
 		foreach (string caller in new[] { "pull-request-ci.yml", "main-ci.yml" })
 		{
 			WorkflowJob job = WorkflowFile.LoadWorkflow(caller).Job(WorkflowContract.CallerJobId);
-			Assert.Equal("true", WorkflowJob.With(job.Node, "sonar"));
-			YamlMappingNode secrets = Assert.IsType<YamlMappingNode>(WorkflowFile.Mapping(job.Node, "secrets"));
-			Assert.Equal("${{ secrets.SONAR_TOKEN }}", WorkflowFile.Scalar(secrets, "SONAR_TOKEN"));
+			Assert.Equal("true", WorkflowJob.With(job.Node, "sonda"));
+			Assert.False(WorkflowFile.Has(job.Node, "secrets"));
 		}
 
-		// The tag run builds the release candidate; SONAR_EXPECTED is false there (contract 1.11).
+		// The tag run builds the release candidate; SONDA_EXPECTED is false there (contract 1.11).
 		WorkflowJob release = WorkflowFile.LoadWorkflow("release.yml").Job(WorkflowContract.CallerJobId);
-		Assert.Null(WorkflowJob.With(release.Node, "sonar"));
+		Assert.Null(WorkflowJob.With(release.Node, "sonda"));
 	}
 
 	[Fact]
@@ -68,7 +67,6 @@ public sealed partial class WorkflowContractTests
 
 		YamlMappingNode step = Assert.Single(gate.Steps);
 		Assert.Equal("${{ toJSON(needs) }}", WorkflowJob.Env(step, "NEEDS"));
-		Assert.Equal("${{ github.event_name }}", WorkflowJob.Env(step, "EVENT"));
 		string run = WorkflowFile.Scalar(step, "run") ?? "";
 		// Data-driven: the verdict comes from a required result per job, never from chained -and/-or conditions.
 		Assert.DoesNotContain(" -and ", run, StringComparison.OrdinalIgnoreCase);
@@ -139,22 +137,18 @@ public sealed partial class WorkflowContractTests
 	}
 
 	[Fact]
-	public void Ci_declares_exactly_the_contract_inputs_and_secret()
+	public void Ci_declares_exactly_the_contract_inputs()
 	{
 		YamlMappingNode call = Assert.IsType<YamlMappingNode>(Pipeline().Trigger("workflow_call"));
 		Assert.Equal(["workflow_call"], Pipeline().Triggers());
 
 		YamlMappingNode inputs = Assert.IsType<YamlMappingNode>(WorkflowFile.Mapping(call, "inputs"));
-		Assert.Equal(["sonar", "package-version", "package-retention-days"], WorkflowFile.Keys(inputs));
-		AssertInput(inputs, "sonar", "boolean", "false");
+		Assert.Equal(["sonda", "package-version", "package-retention-days"], WorkflowFile.Keys(inputs));
+		AssertInput(inputs, "sonda", "boolean", "false");
 		AssertInput(inputs, "package-version", "string", "");
 		AssertInput(inputs, "package-retention-days", "number", "7");
 
-		YamlMappingNode secrets = Assert.IsType<YamlMappingNode>(WorkflowFile.Mapping(call, "secrets"));
-		Assert.Equal(["SONAR_TOKEN"], WorkflowFile.Keys(secrets));
-		Assert.Equal("false",
-			WorkflowFile.Scalar(Assert.IsType<YamlMappingNode>(WorkflowFile.Mapping(secrets, "SONAR_TOKEN")),
-				"required"));
+		Assert.False(WorkflowFile.Has(call, "secrets"));
 		Assert.False(WorkflowFile.Has(call, "outputs"), "ci.yml has no workflow_call outputs in v1 (contract 1.4).");
 
 		// No repository variable steers the pipeline (contract 1.4).
@@ -162,66 +156,45 @@ public sealed partial class WorkflowContractTests
 	}
 
 	[Fact]
-	public void Sonar_condition_equals_the_gate_sonar_expected_expression()
+	public void Sonda_condition_equals_the_gate_sonda_expected_expression()
 	{
 		WorkflowFile pipeline = Pipeline();
-		string condition = WorkflowFile.NormalizeWhitespace(pipeline.Job("sonar").Condition ?? "");
+		string condition = WorkflowFile.NormalizeWhitespace(pipeline.Job("sonda").Condition ?? "");
 		YamlMappingNode gateStep = Assert.Single(pipeline.Job(WorkflowContract.GateJobId).Steps);
-		string expected = WorkflowFile.NormalizeWhitespace(WorkflowJob.Env(gateStep, "SONAR_EXPECTED") ?? "");
+		string expected = WorkflowFile.NormalizeWhitespace(WorkflowJob.Env(gateStep, "SONDA_EXPECTED") ?? "");
 
-		Assert.Equal(WorkflowContract.SonarExpected, condition);
+		Assert.Equal(WorkflowContract.SondaExpected, condition);
 		Assert.Equal(condition, expected);
 	}
 
 	[Fact]
-	public void Sonar_waits_for_the_quality_gate_outside_push_events()
+	public void Sonda_consumes_coverage_and_enforces_the_quality_gate_without_secrets()
 	{
-		WorkflowJob sonar = Pipeline().Job("sonar");
-		Assert.Equal("./.github/workflows/sonar.yml", sonar.Uses);
-		Assert.Equal(["build-test"], sonar.Needs());
-		Assert.Equal("${{ github.event_name != 'push' }}", WorkflowJob.With(sonar.Node, "wait-quality-gate"));
-		Assert.Equal("${{ secrets.SONAR_TOKEN }}",
-			WorkflowFile.Scalar(Assert.IsType<YamlMappingNode>(WorkflowFile.Mapping(sonar.Node, "secrets")),
-				"SONAR_TOKEN"));
+		WorkflowJob sonda = Pipeline().Job("sonda");
+		Assert.Equal("./.github/workflows/sonda.yml", sonda.Uses);
+		Assert.Equal(["build-test"], sonda.Needs());
+		Assert.False(WorkflowFile.Has(sonda.Node, "secrets"));
 
-		WorkflowJob analyze = WorkflowFile.LoadWorkflow(WorkflowContract.Sonar).Job("analyze");
-		YamlMappingNode env = Assert.IsType<YamlMappingNode>(WorkflowFile.Mapping(analyze.Node, "env"));
-		Assert.Equal("${{ inputs.wait-quality-gate }}", WorkflowFile.Scalar(env, "SONAR_WAIT_QUALITY_GATE"));
-		Assert.Contains("/d:sonar.qualitygate.wait=$env:SONAR_WAIT_QUALITY_GATE",
-			WorkflowFile.Scalar(analyze.Step("Begin analysis"), "run"), StringComparison.Ordinal);
+		WorkflowFile workflow = WorkflowFile.LoadWorkflow(WorkflowContract.Sonda);
+		Assert.False(WorkflowFile.Has(Assert.IsType<YamlMappingNode>(workflow.Trigger("workflow_call")), "secrets"));
+		WorkflowJob analyze = workflow.Job("analyze");
+		YamlMappingNode checkout = analyze.Step("Checkout");
+		Assert.Equal("0", WorkflowJob.With(checkout, "fetch-depth"));
+		Assert.Equal("false", WorkflowJob.With(checkout, "persist-credentials"));
+		Assert.Equal("coverage", WorkflowJob.With(analyze.Step("Download coverage"), "name"));
 
-		// A failed quality gate stays one click away: the summary links the analysis even when End analysis fails.
-		YamlMappingNode link = analyze.Step("Link the analysis");
-		Assert.True(analyze.StepIndex("End analysis") < analyze.StepIndex("Link the analysis"));
-		Assert.Equal("${{ !cancelled() }}", WorkflowFile.Scalar(link, "if"));
-		Assert.Contains("Out-File -FilePath $env:GITHUB_STEP_SUMMARY", WorkflowFile.Scalar(link, "run"),
-			StringComparison.Ordinal);
-	}
-
-	[Fact]
-	public void Sonar_excludes_non_product_trees_from_analysis_and_coverage()
-	{
-		string begin = WorkflowFile.Scalar(
-			WorkflowFile.LoadWorkflow(WorkflowContract.Sonar).Job("analyze").Step("Begin analysis"), "run") ?? "";
-
-		HashSet<string> exclusions = new(SonarProperty(begin, "sonar.exclusions").Split(','), StringComparer.Ordinal);
-		foreach (string tree in new[]
-				 {
-					 "artifacts/**", "tests/CheatEngine.SDK.QualificationTarget/**",
-					 "tests/native-host-emulator/**", "eng/tools/**", "docs/**"
-				 })
-		{
-			Assert.True(exclusions.Contains(tree), $"sonar.exclusions must list {tree}.");
-		}
-
-		// Tests stay analysed (their issues are triaged by rule), but they never count as product coverage.
-		Assert.False(exclusions.Contains("tests/**"), "Tests stay analysed; only their coverage is excluded.");
-		HashSet<string> coverage = new(SonarProperty(begin, "sonar.coverage.exclusions").Split(','),
-			StringComparer.Ordinal);
-		foreach (string tree in new[] { "tests/**", "eng/**", "docs/**" })
-		{
-			Assert.True(coverage.Contains(tree), $"sonar.coverage.exclusions must list {tree}.");
-		}
+		string install = WorkflowFile.Scalar(analyze.Step("Install verified Sonda"), "run") ?? "";
+		Assert.Contains("sha256sum --check", install, StringComparison.Ordinal);
+		Assert.Contains("gh attestation verify", install, StringComparison.Ordinal);
+		string prepare = WorkflowFile.Scalar(analyze.Step("Prepare the comparison"), "run") ?? "";
+		Assert.Contains("git show", prepare, StringComparison.Ordinal);
+		Assert.Contains("git worktree add", prepare, StringComparison.Ordinal);
+		string scan = WorkflowFile.Scalar(analyze.Step("Scan and enforce the quality gate"), "run") ?? "";
+		Assert.Contains("--sandbox require", scan, StringComparison.Ordinal);
+		Assert.Contains("--new-code", scan, StringComparison.Ordinal);
+		Assert.Contains("--coverage", scan, StringComparison.Ordinal);
+		Assert.DoesNotContain("--no-gate", scan, StringComparison.Ordinal);
+		Assert.Equal("sonda-report", WorkflowJob.With(analyze.Step("Upload Sonda report"), "name"));
 	}
 
 	[Fact]
@@ -304,15 +277,5 @@ public sealed partial class WorkflowContractTests
 		YamlMappingNode input = Assert.IsType<YamlMappingNode>(WorkflowFile.Mapping(inputs, name));
 		Assert.Equal(type, WorkflowFile.Scalar(input, "type"));
 		Assert.Equal(defaultValue, WorkflowFile.Scalar(input, "default"));
-	}
-
-	private static string SonarProperty(string beginScript, string property)
-	{
-		string marker = $"/d:{property}=";
-		int start = beginScript.IndexOf(marker, StringComparison.Ordinal);
-		Assert.True(start >= 0, $"The Begin analysis step does not set {property}.");
-		start += marker.Length;
-		int end = beginScript.IndexOf('\'', start);
-		return beginScript[start..end];
 	}
 }

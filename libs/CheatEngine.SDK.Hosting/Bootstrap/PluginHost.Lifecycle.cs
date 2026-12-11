@@ -21,7 +21,8 @@ namespace CheatEngine.SDK.Hosting.Bootstrap;
 // The three stdcall callbacks whose addresses the bootstrap writes into the init record, and the enable/disable
 // logic behind them. [UnmanagedCallersOnly] methods cannot be generic or live in a generic type: the factory they
 // need is reached through the PluginDescriptor the bootstrap stored.
-public static unsafe partial class PluginHost // NOSONAR: bootstrap callbacks must expose Cheat Engine's unmanaged ABI.
+// Bootstrap callbacks must expose Cheat Engine's unmanaged ABI.
+public static unsafe partial class PluginHost // sonda-ignore: cs/unsafe-code
 {
 	/// <summary>
 	///     Cheat Engine's version query. Writes <see cref="AbiConstants.SdkVersion" /> and the name pointer of the

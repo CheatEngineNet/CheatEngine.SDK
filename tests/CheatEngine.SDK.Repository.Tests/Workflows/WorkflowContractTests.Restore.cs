@@ -46,7 +46,7 @@ public sealed partial class WorkflowContractTests
 	public void Every_restore_in_the_pipeline_is_locked()
 	{
 		List<string> unlocked = [];
-		foreach (string fileName in new[] { WorkflowContract.Pipeline, WorkflowContract.Sonar })
+		foreach (string fileName in new[] { WorkflowContract.Pipeline, WorkflowContract.Sonda })
 		{
 			foreach (WorkflowJob job in WorkflowFile.LoadWorkflow(fileName).Jobs())
 			{
@@ -85,7 +85,7 @@ public sealed partial class WorkflowContractTests
 						$"{job.Location} uses {uses}: a cache written by a pull request run must never feed a release build.");
 					string? cache = WorkflowJob.With(step, "cache");
 					Assert.True(cache is null || string.Equals(cache, "false", StringComparison.Ordinal),
-						$"{job.Location} passes cache: {cache}; every job of {fileName} is reachable from a release, Sonar or CodeQL run.");
+						$"{job.Location} passes cache: {cache}; every job of {fileName} is reachable from a release, Sonda or CodeQL run.");
 				}
 			}
 		}
@@ -126,26 +126,6 @@ public sealed partial class WorkflowContractTests
 		}
 
 		WorkflowContract.AssertNoViolations(WorkflowContract.Rules.DotnetSetup, violations);
-	}
-
-	[Fact]
-	public void Sonar_restores_locked_from_nuget_org_before_the_scanner_begins()
-	{
-		WorkflowJob analyze = WorkflowFile.LoadWorkflow(WorkflowContract.Sonar).Job("analyze");
-
-		int restore = analyze.StepIndex("Restore from NuGet.org");
-		int begin = analyze.StepIndex("Begin analysis");
-		int build = analyze.StepIndex("Build");
-		Assert.True(restore >= 0 && restore < begin && begin < build,
-			"sonar.yml must restore before the scanner begins, then build without restoring: no pull-request-controlled source may run while scanner credentials are configured.");
-		string restoreRun = WorkflowFile.Scalar(analyze.Steps[restore], "run") ?? "";
-		Assert.Contains("--configfile $env:NUGET_CONFIG", restoreRun, StringComparison.Ordinal);
-		Assert.Contains("--locked-mode", restoreRun, StringComparison.Ordinal);
-		Assert.Contains("--no-restore", WorkflowFile.Scalar(analyze.Steps[build], "run"), StringComparison.Ordinal);
-
-		// The composite action installs the SDK only: the checked-out nuget.config never resolves the scanner packages.
-		YamlMappingNode setup = Assert.Single(analyze.StepsUsing(WorkflowContract.SetupAction));
-		Assert.Null(WorkflowJob.With(setup, "restore"));
 	}
 
 	/// <summary>Whether a run script, or a repository script it invokes, runs the dotnet CLI.</summary>

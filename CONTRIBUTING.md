@@ -57,7 +57,7 @@ a bespoke script: run the commands in a job's steps locally to rehearse it.
 | `build-test` (Debug, Release) | Builds the solution once per configuration. Release packs first and checks the single nupkg, its nuspec identity, its SBOM and its bridge; the packaging tests then consume that exact file through `CESDK_PACKAGED_UMBRELLA_NUPKG`, and the same file is uploaded as `nuget-package`. Debug excludes the packaging tests by trait (`--filter-not-trait "Category=Packaging"`), compares the ABI fixture facts and collects coverage. |
 | `aot`                         | Publishes and runs the Native AOT probes.                                                                                                                                                                                                                                                                                                                                                                             |
 | `native-host-emulator`        | Builds the C2 hostfxr host emulator (`tests/native-host-emulator`) under the pinned MSVC toolset; the Debug `build-test` leg downloads it and runs `NativeHostEmulatorTests` against it. It never contacts or qualifies a live Cheat Engine host.                                                                                                                                                                   |
-| `sonar`                       | Analyzes the code with SonarQube Cloud from the Debug coverage.                                                                                                                                                                                                                                                                                                                                                       |
+| `sonda` | Runs the Sonda quality gate with coverage from the Debug tests. |
 | `lint`                        | Runs actionlint and zizmor with offline audits, each pinned by version (and, for actionlint, checksum).                                                                                                                                                                                                                                                                                                               |
 | `format`                      | Verifies the whitespace formatting of every C# file, including projects outside the solution.                                                                                                                                                                                                                                                                                                                        |
 | `dependency-review`           | Reviews dependency changes of pull requests against `.github/dependency-review-config.yml`; other events record a notice.                                                                                                                                                                                                                                                                                            |
@@ -72,11 +72,8 @@ Debug by trait, never skipped.
 
 `CI / Gate` is the only required check. There is no merge queue.
 
-`CI / Gate` requires every job to succeed, with one exception: `sonar` must run and pass exactly when
-`SONAR_EXPECTED` is true, and must be skipped otherwise. It is false for fork and Dependabot pull requests, which
-receive no secrets, for release runs, which never request Sonar, and for the dormant `merge_group` clause. A Sonar run
-that was not expected fails the gate too, and no other job may be skipped. The quality gate fails pull requests and is
-only reported on `main`. Drafts do not run CI until they are marked ready for review.
+The `CI / Gate` check requires Sonda to pass on pull requests, pushes to `main`, and manual CI runs.
+The release workflow omits Sonda and compiles and tests the tagged package. Drafts run CI when marked ready for review.
 
 Give the pull request an imperative title of at most 72 characters (no trailing period, no Conventional Commit or area
 prefix): pull requests are squash-merged, and the title becomes the commit subject on `main`. Record consumer-visible
@@ -85,6 +82,19 @@ changes under `[Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md) in the same pull 
 Advisory workflows run outside the gate: CodeQL (C#, C/C++ and the workflows), OpenSSF Scorecard, the online zizmor
 audits, and the NuGet dependency graph submission. CodeRabbit reviews every pull request, but its findings and
 pre-merge checks are advisory.
+
+### Static analysis with Sonda
+
+[Sonda](https://github.com/lvaoliveira/sonda) scans the repository on a Linux runner and imports Cobertura coverage
+from the Debug test run. The job summary shows the new-code gate, and the `sonda-report` artifact contains the full
+JSON report, including analyzer warnings. `sonda.toml` defines the scan scope and thresholds. Pull requests use the
+base commit's policy once it contains the configuration. Tests stay in the scan, while coverage measures product
+source and generators.
+
+For a local survey, install the version pinned in `.github/workflows/sonda.yml` using the
+[Sonda release instructions](https://github.com/lvaoliveira/sonda/blob/v0.4.1/docs/install.md) and run
+`sonda scan . --new-code none --no-gate`. For upgrades, update the version and Linux asset SHA-256 together and
+verify the upstream GitHub build attestation.
 
 ### Workflow changes
 

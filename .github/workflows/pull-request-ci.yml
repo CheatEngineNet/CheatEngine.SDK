@@ -24,6 +24,4 @@ jobs:
     if: ${{ !github.event.pull_request.draft }}
     uses: ./.github/workflows/ci.yml
     with:
-      sonar: true # the gate still expects no Sonar run for fork and Dependabot pull requests, which receive no secrets
-    secrets:
-      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      sonda: true

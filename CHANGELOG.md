@@ -10,6 +10,8 @@ under [1.0.0](#100---2026-09-20) before upgrading.
 
 ## [Unreleased]
 
+- Support building and consuming the SDK package with .NET 11; the plugin runtime target remains .NET 10.
+
 ## [2.0.2] - 2026-12-10
 
 ### Security

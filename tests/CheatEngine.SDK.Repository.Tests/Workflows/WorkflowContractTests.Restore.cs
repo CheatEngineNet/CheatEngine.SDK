@@ -26,6 +26,8 @@ public sealed partial class WorkflowContractTests
 				(WorkflowFile.Scalar(step, "uses") ?? "").StartsWith("actions/setup-dotnet@",
 					StringComparison.Ordinal));
 		Assert.Equal("global.json", WorkflowJob.With(install, "global-json-file"));
+		Assert.Equal("${{ inputs.additional-sdk }}", WorkflowJob.With(install, "dotnet-version"));
+		Assert.Equal("10.0.405", WorkflowFile.Scalar(Assert.IsType<YamlMappingNode>(WorkflowFile.Mapping(inputs, "additional-sdk")), "default"));
 		Assert.Equal("${{ inputs.cache }}", WorkflowJob.With(install, "cache"));
 		Assert.Equal("**/packages.lock.json", WorkflowJob.With(install, "cache-dependency-path"));
 
@@ -40,6 +42,21 @@ public sealed partial class WorkflowContractTests
 		Assert.Contains("dotnet restore $target --locked-mode", run, StringComparison.Ordinal);
 		// NU1005: locked mode and force-evaluate cannot be combined.
 		Assert.DoesNotContain("--force-evaluate", run, StringComparison.Ordinal);
+	}
+
+	[Fact]
+	public void Sdk10_job_consumes_the_sdk11_package_using_an_isolated_sdk()
+	{
+		WorkflowJob job = WorkflowFile.LoadWorkflow(WorkflowContract.Pipeline).Job("sdk10");
+		Assert.Contains("build-test", job.Needs(), StringComparer.Ordinal);
+		YamlMappingNode setup = Assert.Single(job.StepsUsing(WorkflowContract.SetupAction));
+		Assert.Equal("", WorkflowJob.With(setup, "additional-sdk"));
+		Assert.Equal("${{ runner.temp }}/dotnet-sdk10", WorkflowJob.Env(setup, "DOTNET_INSTALL_DIR"));
+		YamlMappingNode download = Assert.Single(job.StepsUsing("actions/download-artifact@"));
+		Assert.Equal("nuget-package", WorkflowJob.With(download, "name"));
+		Assert.Contains("dotnet --list-sdks", job.RunText(), StringComparison.Ordinal);
+		Assert.Contains("CESDK_PACKAGED_UMBRELLA_NUPKG", job.RunText(), StringComparison.Ordinal);
+		Assert.Contains("--filter-trait Category=Packaging", job.RunText(), StringComparison.Ordinal);
 	}
 
 	[Fact]

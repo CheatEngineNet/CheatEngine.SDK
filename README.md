@@ -25,10 +25,15 @@ an independent project and is not affiliated with Cheat Engine.
 
 | Requirement   | Supported version                                                                                                      |
 |---------------|------------------------------------------------------------------------------------------------------------------------|
-| .NET SDK      | 10.0.401 or later to build a plugin; exactly 10.0.405 to build this repository (`global.json`, `rollForward: disable`) |
+| .NET SDK      | 10.0.401 or later to build a plugin; exactly 11.0.100 to build this repository (`global.json`, `rollForward: disable`) |
 | .NET runtimes | .NET 10 `Microsoft.NETCore.App`, `Microsoft.WindowsDesktop.App`, and `Microsoft.AspNetCore.App`                        |
 | Cheat Engine  | 7.7                                                                                                                    |
 | Platform      | Windows x64                                                                                                            |
+
+**Using the NuGet package on .NET 10?** Keep your existing `net10.0` plugin project.
+The repository builds the package with SDK 11.0.100. CI then installs the same package in an isolated
+SDK 10.0.405 environment, builds a .NET 10 consumer and runs its generated Lua bindings.
+It also builds a `net11.0` consumer with SDK 11. The managed Cheat Engine host still uses the .NET 10 runtimes above.
 
 The minimum host for SDK support is Cheat Engine 7.7 x64 loading managed plugins through `hostfxr`.
 The qualification harness pins 7.7.0.10621 as the minimum profile and 7.7.3.10978 as the newest profile.

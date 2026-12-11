@@ -446,6 +446,7 @@ public sealed class PackagedUmbrellaFixture : IAsyncLifetime
 		PackageOrigin = selection.Origin;
 
 		_tempRoot = Directory.CreateTempSubdirectory("cheatengine-sdk-umbrella-tests-");
+		File.Copy(RepositoryLayout.PathOf("global.json"), Path.Combine(_tempRoot.FullName, "global.json"));
 		string feedDirectory = Path.Combine(_tempRoot.FullName, "feed");
 		Directory.CreateDirectory(feedDirectory);
 		string packagesDirectory = Path.Combine(_tempRoot.FullName, "packages");
@@ -465,6 +466,10 @@ public sealed class PackagedUmbrellaFixture : IAsyncLifetime
 
 		ReadPackedNupkg(feedDirectory);
 
+		await InitializeNet11ConsumerAsync(_tempRoot.FullName, feedDirectory, packagesDirectory).ConfigureAwait(false);
+
+		await InitializeSdk10RuntimeConsumerAsync(_tempRoot.FullName, feedDirectory, packagesDirectory)
+			.ConfigureAwait(false);
 		await InitializeDefaultConsumerAsync(_tempRoot.FullName, feedDirectory, packagesDirectory)
 			.ConfigureAwait(false);
 		await InitializeExplicitUnsafeFalseConsumerAsync(_tempRoot.FullName, feedDirectory, packagesDirectory)
@@ -651,6 +656,51 @@ public sealed class PackagedUmbrellaFixture : IAsyncLifetime
 		ProcessResult build = await withoutUnsafeConsumer.BuildAsync(BuildTimeout).ConfigureAwait(false);
 		LuaFunctionWithoutUnsafeConsumerBuildSucceeded = build.ExitCode == 0;
 		LuaFunctionWithoutUnsafeConsumerBuildOutput = build.CombinedOutput;
+	}
+
+	private async Task InitializeNet11ConsumerAsync(string tempRoot, string feedDirectory, string packagesDirectory)
+	{
+		ProcessResult selectedSdk = await ProcessRunner.RunAsync("dotnet", "--version", tempRoot, BuildTimeout)
+			.ConfigureAwait(false);
+		EnsureSucceeded(selectedSdk, "dotnet --version", tempRoot);
+		if (selectedSdk.StandardOutput.Trim().StartsWith("11.", StringComparison.Ordinal))
+		{
+			ThrowawayConsumer net11Consumer = ThrowawayConsumer.Create(tempRoot, "Net11Consumer", PackageVersion,
+				feedDirectory, new ThrowawayConsumer.CreateOptions
+				{
+					ExtraProperties = "    <TargetFramework>net11.0</TargetFramework>\n    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>\n",
+					IncludeLuaFunction = true
+				});
+			await RestoreAndBuildAsync(net11Consumer, packagesDirectory).ConfigureAwait(false);
+		}
+	}
+
+	/// <summary>SDK 10 version selected for the package-only runtime consumer.</summary>
+	public string Sdk10ConsumerVersion { get; private set; } = "";
+
+	/// <summary>Output from the SDK 10 package-only runtime consumer.</summary>
+	public string Sdk10ConsumerOutput { get; private set; } = "";
+
+	private async Task InitializeSdk10RuntimeConsumerAsync(string tempRoot, string feedDirectory, string packagesDirectory)
+	{
+		ThrowawayConsumer consumer = ThrowawayConsumer.CreateRuntimeExecutable(tempRoot, "Sdk10RuntimeConsumer",
+			PackageVersion, feedDirectory, "    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>\n");
+		File.WriteAllText(Path.Combine(consumer.Directory, "global.json"),
+			"""{ "sdk": { "version": "10.0.405", "rollForward": "disable", "allowPrerelease": false } }""");
+		consumer.DotnetExecutable = Environment.GetEnvironmentVariable("CESDK_DOTNET10_PATH") ?? "dotnet";
+		ProcessResult version = await ProcessRunner.RunAsync(consumer.DotnetExecutable, "--version", consumer.Directory,
+			BuildTimeout).ConfigureAwait(false);
+		EnsureSucceeded(version, "dotnet --version", consumer.ProjectPath);
+		Sdk10ConsumerVersion = version.StandardOutput.Trim();
+		if (!string.Equals(Sdk10ConsumerVersion, "10.0.405", StringComparison.Ordinal))
+		{
+			throw new InvalidOperationException($"Expected SDK 10.0.405, got '{Sdk10ConsumerVersion}'.");
+		}
+		await RestoreAndBuildAsync(consumer, packagesDirectory).ConfigureAwait(false);
+		ProcessResult run = await consumer.RunAsync(RepositoryLayout.PathOf("native/cheat-engine/lua53-64.dll"),
+			RuntimeRunTimeout).ConfigureAwait(false);
+		EnsureSucceeded(run, "dotnet run", consumer.ProjectPath);
+		Sdk10ConsumerOutput = run.CombinedOutput;
 	}
 
 	private async Task InitializePackedRuntimeConsumerAsync(string tempRoot, string feedDirectory,

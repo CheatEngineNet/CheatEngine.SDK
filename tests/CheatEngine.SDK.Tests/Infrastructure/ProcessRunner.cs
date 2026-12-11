@@ -24,6 +24,8 @@ internal static class ProcessRunner
 			CreateNoWindow = true
 		};
 
+		ConfigureSdkEnvironment(startInfo, fileName);
+
 		using Process process = new()
 		{
 			StartInfo = startInfo
@@ -63,6 +65,22 @@ internal static class ProcessRunner
 		}
 
 		return new ProcessResult(process.ExitCode, standardOutput.ToString(), standardError.ToString());
+	}
+
+	private static void ConfigureSdkEnvironment(ProcessStartInfo startInfo, string fileName)
+	{
+		// Child SDKs must resolve their own MSBuild and runtime, even when this test host was launched by another SDK.
+		startInfo.Environment["MSBUILDDISABLENODEREUSE"] = "1";
+		startInfo.Environment.Remove("MSBUILD_EXE_PATH");
+		startInfo.Environment.Remove("MSBuildSDKsPath");
+		startInfo.Environment.Remove("MSBuildExtensionsPath");
+		startInfo.Environment.Remove("DOTNET_MSBUILD_SDK_RESOLVER_SDKS_DIR");
+		startInfo.Environment.Remove("DOTNET_MSBUILD_SDK_RESOLVER_CLI_DIR");
+		startInfo.Environment.Remove("DOTNET_MSBUILD_SDK_RESOLVER_SDKS_VER");
+		if (Path.IsPathRooted(fileName) && string.Equals(Path.GetFileName(fileName), "dotnet.exe", StringComparison.OrdinalIgnoreCase))
+		{
+			startInfo.Environment["DOTNET_ROOT"] = Path.GetDirectoryName(fileName)!;
+		}
 	}
 
 	private static void TryKill(Process process)

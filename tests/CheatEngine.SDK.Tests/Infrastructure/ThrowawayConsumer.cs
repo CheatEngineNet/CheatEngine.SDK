@@ -571,6 +571,9 @@ internal sealed class ThrowawayConsumer
 		get;
 	}
 
+	/// <summary>The dotnet host used for this consumer.</summary>
+	public string DotnetExecutable { get; set; } = "dotnet";
+
 	/// <summary>The native protection bridge copied beside the built plugin.</summary>
 	public string NativeBridgePath =>
 		Path.Combine(Path.GetDirectoryName(AssemblyPath)!, "cheatengine-sdk-lua-bridge.dll");
@@ -789,7 +792,7 @@ internal sealed class ThrowawayConsumer
 	public Task<ProcessResult> RestoreAsync(TimeSpan timeout, string packagesDirectory)
 	{
 		return ProcessRunner.RunAsync(
-			"dotnet",
+			DotnetExecutable,
 			$"restore \"{ProjectPath}\" --configfile \"{Path.Combine(Directory, "NuGet.Config")}\" --packages \"{packagesDirectory}\" --no-http-cache --force-evaluate --nologo",
 			Directory,
 			timeout);
@@ -798,7 +801,7 @@ internal sealed class ThrowawayConsumer
 	/// <summary>A real Release build: what produces <see cref="AssemblyPath" /> and runs the packaged generators/analyzers.</summary>
 	public Task<ProcessResult> BuildAsync(TimeSpan timeout)
 	{
-		return ProcessRunner.RunAsync("dotnet", $"build \"{ProjectPath}\" -c Release --no-restore --nologo", Directory,
+		return ProcessRunner.RunAsync(DotnetExecutable, $"build \"{ProjectPath}\" -c Release --no-restore --nologo", Directory,
 			timeout);
 	}
 
@@ -806,7 +809,7 @@ internal sealed class ThrowawayConsumer
 	public Task<ProcessResult> RunAsync(string luaLibraryPath, TimeSpan timeout)
 	{
 		ArgumentException.ThrowIfNullOrWhiteSpace(luaLibraryPath);
-		return ProcessRunner.RunAsync("dotnet", $"\"{AssemblyPath}\" \"{luaLibraryPath}\"", Directory, timeout);
+		return ProcessRunner.RunAsync(DotnetExecutable, $"\"{AssemblyPath}\" \"{luaLibraryPath}\"", Directory, timeout);
 	}
 
 	/// <summary>Cleans the consumer output without restoring, so the following build validates normal SDK copy bookkeeping.</summary>

@@ -72,6 +72,7 @@ internal static class WorkflowContract
 		new("format", "Format", "ubuntu-24.04", 10),
 		new("dependency-review", "Dependency review", "ubuntu-24.04", 10),
 		new("lock-files", "Lock files", "windows-2025", 15),
+		new("sdk10", ".NET 10 compatibility", "windows-2025", 45),
 		new(GateJobId, GateJobName, "ubuntu-24.04", 5)
 	];
 

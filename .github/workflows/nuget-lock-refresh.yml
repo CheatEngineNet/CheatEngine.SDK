@@ -28,12 +28,23 @@ jobs:
         run: |
           ./eng/Update-NuGetLocks.ps1
           if ($LASTEXITCODE -ne 0) { throw 'NuGet lockfile refresh failed.' }
+          $original = Get-Content global.json -Raw
+          try {
+            $json = $original | ConvertFrom-Json
+            $json.sdk.version = '10.0.405'
+            $json.sdk.errorMessage = 'Install .NET SDK 10.0.405 with --version 10.0.405'
+            $json | ConvertTo-Json -Depth 10 | Set-Content global.json
+            ./eng/Update-NuGetLocks.ps1
+            if ($LASTEXITCODE -ne 0) { throw 'SDK 10 lockfile refresh failed.' }
+          } finally {
+            [IO.File]::WriteAllText((Join-Path $PWD 'global.json'), $original)
+          }
 
       - name: Prepare lockfile-only patch
         id: patch
         run: |
           $path = Join-Path $env:RUNNER_TEMP 'nuget-lockfiles.patch'
-          git diff --binary --no-ext-diff "--output=$path" -- ':(glob)**/packages.lock.json' ':(glob)eng/locks/**/*.lock.json'
+          git diff --binary --no-ext-diff "--output=$path" -- ':(glob)**/packages.lock.json' ':(glob)**/packages.sdk11.lock.json' ':(glob)eng/locks/**/*.lock.json'
           if ($LASTEXITCODE -ne 0) { throw 'Could not generate the lockfile patch.' }
           if ((Test-Path -LiteralPath $path) -and (Get-Item -LiteralPath $path).Length -gt 0) {
             'available=true' >> $env:GITHUB_OUTPUT

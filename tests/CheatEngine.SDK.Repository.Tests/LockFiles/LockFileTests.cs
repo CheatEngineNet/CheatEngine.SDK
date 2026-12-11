@@ -31,6 +31,25 @@ public sealed class LockFileTests
 	}
 
 	[Fact]
+	public void Sdk_specific_implicit_packages_have_an_sdk11_lock_file()
+	{
+		foreach ((string path, JsonElement lockFile) in LoadLockFiles())
+		{
+			foreach ((string _, string packageId, JsonElement _) in Entries(lockFile))
+			{
+				if (packageId is "Microsoft.NET.ILLink.Tasks" or "Microsoft.DotNet.ILCompiler")
+				{
+					string alternate = Path.Combine(Path.GetDirectoryName(FullPath(path))!, "packages.sdk11.lock.json");
+					Assert.True(File.Exists(alternate), $"Missing SDK 11 lock file alongside {path}.");
+					using JsonDocument document = JsonDocument.Parse(File.ReadAllBytes(alternate));
+					Assert.Equal(2, document.RootElement.GetProperty("version").GetInt32());
+					break;
+				}
+			}
+		}
+	}
+
+	[Fact]
 	public void Lock_files_parse_and_declare_a_supported_format_version()
 	{
 		foreach ((string path, JsonElement lockFile) in LoadLockFiles())

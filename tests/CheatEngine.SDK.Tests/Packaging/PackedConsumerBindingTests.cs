@@ -56,6 +56,13 @@ public sealed class PackedConsumerBindingTests(PackagedUmbrellaFixture fixture)
 	}
 
 	[Fact]
+	public void Sdk10_consumer_runs_generated_bindings_from_the_packed_package()
+	{
+		Assert.Equal("10.0.405", fixture.Sdk10ConsumerVersion);
+		Assert.Contains("SDK-022-RUNTIME-PROOF", fixture.Sdk10ConsumerOutput, StringComparison.Ordinal);
+	}
+
+	[Fact]
 	public void Duplicate_lua_function_consumer_is_rejected_with_CESDK2005()
 	{
 		Assert.False(fixture.DuplicateLuaFunctionConsumerBuildSucceeded,

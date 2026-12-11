@@ -309,9 +309,36 @@ jobs:
       - name: Normalize coverage paths
         if: matrix.configuration == 'Debug'
         run: |
-          pwsh -NoProfile -File ./eng/Convert-SondaCoverage.ps1 -ResultsDirectory "$env:RESULTS"
-          if ($LASTEXITCODE -ne 0) {
-            throw "Coverage normalization failed with exit code $LASTEXITCODE."
+          $ErrorActionPreference = 'Stop'
+          $rootPrefix = $env:GITHUB_WORKSPACE.Replace('\', '/').TrimEnd('/') + '/'
+          $reports = @(Get-ChildItem -LiteralPath $env:RESULTS -Filter '*.cobertura.xml' -File)
+          if ($reports.Count -eq 0) {
+            throw "No Cobertura coverage reports in $env:RESULTS."
+          }
+
+          $mapped = 0
+          foreach ($report in $reports) {
+            $document = [System.Xml.XmlDocument]::new()
+            $document.Load($report.FullName)
+            foreach ($class in $document.SelectNodes('/coverage/packages/package/classes/class')) {
+              $filename = $class.GetAttribute('filename').Replace('\', '/')
+              if ($filename.StartsWith($rootPrefix, [StringComparison]::OrdinalIgnoreCase)) {
+                $filename = $filename.Substring($rootPrefix.Length)
+              }
+
+              # Scope coverage to the SDK's product code and generators.
+              if ($filename -notmatch '^(libs|src|srcs|source-generators|analyzers|native)/') {
+                [void] $class.ParentNode.RemoveChild($class)
+                continue
+              }
+
+              $class.SetAttribute('filename', $filename)
+              $mapped += 1
+            }
+            $document.Save($report.FullName)
+          }
+          if ($mapped -eq 0) {
+            throw 'Cobertura did not report coverage for any product source.'
           }
 
       - name: Upload coverage

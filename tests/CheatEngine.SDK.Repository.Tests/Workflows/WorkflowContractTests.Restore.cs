@@ -52,8 +52,10 @@ public sealed partial class WorkflowContractTests
 		YamlMappingNode setup = Assert.Single(job.StepsUsing(WorkflowContract.SetupAction));
 		Assert.Equal("", WorkflowJob.With(setup, "additional-sdk"));
 		Assert.Equal("${{ runner.temp }}/dotnet-sdk10", WorkflowJob.Env(setup, "DOTNET_INSTALL_DIR"));
-		YamlMappingNode download = Assert.Single(job.StepsUsing("actions/download-artifact@"));
-		Assert.Equal("nuget-package", WorkflowJob.With(download, "name"));
+		YamlMappingNode[] downloads = job.StepsUsing("actions/download-artifact@").ToArray();
+		Assert.Equal(["lua-protection-bridge", "nuget-package"],
+			downloads.Select(static step => WorkflowJob.With(step, "name")), StringComparer.Ordinal);
+		Assert.Equal("native/cheatengine-sdk-lua-bridge/runtimes/win-x64/native", WorkflowJob.With(downloads[0], "path"));
 		Assert.Contains("dotnet --list-sdks", job.RunText(), StringComparison.Ordinal);
 		Assert.Contains("CESDK_PACKAGED_UMBRELLA_NUPKG", job.RunText(), StringComparison.Ordinal);
 		Assert.Contains("--filter-trait Category=Packaging", job.RunText(), StringComparison.Ordinal);

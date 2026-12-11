@@ -9,7 +9,7 @@ registry references and callbacks over [`CheatEngine.SDK.Lua.Interop`](../CheatE
 
 Give `CheatEngine.SDK.Engine`, `CheatEngine.SDK.Hosting` and generated code one way to work with a Lua state. The layer
 knows Lua, not Cheat Engine: it references only `CheatEngine.SDK.Lua.Interop` and `CheatEngine.SDK.Annotations`. It
-ships in the `CheatEngine.SDK` package under `lib/net10.0`.
+ships in the `CheatEngine.SDK` package under `lib/net11.0` and `lib/net10.0`.
 
 ## Why it exists
 

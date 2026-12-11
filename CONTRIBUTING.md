@@ -1,6 +1,6 @@
 # Contributing to CheatEngine.SDK
 
-Thanks for contributing. CheatEngine.SDK is a Windows x64, .NET 10 SDK for Cheat Engine 7.7 plugins. Keep changes
+Thanks for contributing. CheatEngine.SDK is a Windows x64 SDK for .NET 11 and .NET 10 Cheat Engine 7.7 plugins. Keep changes
 focused, preserve existing patterns, and update documentation when behavior or public APIs change.
 
 ## Prerequisites

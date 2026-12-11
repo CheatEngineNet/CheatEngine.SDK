@@ -35,6 +35,11 @@ public sealed class PackageContentsTests(PackagedUmbrellaFixture fixture)
 	public void Every_embedded_library_is_under_lib_net10_0_with_its_xml_docs(string libraryName)
 	{
 		Assert.Contains($"lib/net10.0/{libraryName}", fixture.PackageEntries, StringComparer.Ordinal);
+		if (fixture.ExpectNet11Assets)
+		{
+			Assert.Contains($"lib/net11.0/{libraryName}", fixture.PackageEntries, StringComparer.Ordinal);
+			Assert.Contains($"lib/net11.0/{Path.GetFileNameWithoutExtension(libraryName)}.xml", fixture.PackageEntries, StringComparer.Ordinal);
+		}
 		Assert.Contains($"lib/net10.0/{Path.GetFileNameWithoutExtension(libraryName)}.xml", fixture.PackageEntries,
 			StringComparer.Ordinal);
 	}

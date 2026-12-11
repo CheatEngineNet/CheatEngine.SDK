@@ -67,7 +67,7 @@ but Roslyn does not apply inheritance. A consumer walks overridden members itsel
 `destroy()`.
 
 The project declares no references. The `CheatEngine.SDK` package embeds the assembly and its XML documentation under
-`lib/net10.0`.
+`lib/net11.0` and `lib/net10.0`.
 
 ## Use
 

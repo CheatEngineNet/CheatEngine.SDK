@@ -18,7 +18,7 @@
 |---------------|------------------------------------------------------------------------------------|
 | **You build** | A plugin that exports one Lua function, `greet`                                    |
 | **You learn** | The project file, the plugin class, the build output and how Cheat Engine loads it |
-| **You need**  | .NET SDK 10.0.401 or later, Cheat Engine 7.7, Windows x64                          |
+| **You need**  | .NET SDK 11.0.100, Cheat Engine 7.7, Windows x64                          |
 
 ## Objective
 
@@ -37,7 +37,7 @@ as a compiler message before Cheat Engine ever starts.
 ### 1. Create the project
 
 ```powershell
-dotnet new classlib -n MyPlugin
+dotnet new classlib -n MyPlugin -f net11.0
 cd MyPlugin
 dotnet add package CheatEngine.SDK --version 1.0.0
 Remove-Item Class1.cs
@@ -49,7 +49,7 @@ this:
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <PlatformTarget>x64</PlatformTarget>
@@ -123,7 +123,7 @@ bridge; no C compiler or xmake is required. These build assets apply to the proj
 `CheatEngine.SDK`; an indirect package reference intentionally does not turn another project into a plugin deployment.
 
 ```text
-bin/Release/net10.0/
+bin/Release/net11.0/
     MyPlugin.dll            add this one to Cheat Engine
     MyPlugin.pdb
     MyPlugin.deps.json
@@ -147,7 +147,7 @@ bin/Release/net10.0/
 > apply to framework-dependent deployments. Configure the test host under your own controlled deployment policy, keep
 > the plugin's complete output directory intact, and record the configuration together with live-test results.
 
-The SDK targets .NET 10. Verify that the required x64 .NET 10 frameworks are available before testing:
+This example targets .NET 11. Verify that the required x64 .NET 11 frameworks are available before testing:
 
 ```powershell
 dotnet --list-runtimes
@@ -206,7 +206,7 @@ still opt-in evidence work.
 
 | Symptom                                    | Likely cause                                                                                                  | Fix                                                                                                                  |
 |--------------------------------------------|---------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------|
-| The plugin is not listed after **Add new** | The plugin DLL is separated from CheatEngine.SDK dependencies                                                 | Keep the whole `bin/Release/net10.0` folder together                                                                 |
+| The plugin is not listed after **Add new** | The plugin DLL is separated from CheatEngine.SDK dependencies                                                 | Keep the whole `bin/Release/net11.0` folder together                                                                 |
 | Cheat Engine refuses the DLL               | No generated entry point                                                                                      | Check for `CESDK0001` or `CESDK0002` in the build output, and that `CheatEngineSdkGenerateEntryPoint` is not `false` |
 | The plugin ticks and `greet` is `nil`      | `OnEnable` threw, so Cheat Engine was told the enable failed                                                  | Read the log below: the host logs every failed enable                                                                |
 | Cheat Engine cannot start the runtime      | The controlled host's required x64 .NET frameworks are unavailable or its local configuration is incompatible | Run `dotnet --list-runtimes`; review and record the local host policy from step 4                                    |

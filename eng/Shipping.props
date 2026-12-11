@@ -1,8 +1,12 @@
 <Project>
-  <!-- Profile for src/ and libs/: the net10.0 assemblies embedded in the CheatEngine.SDK package. AllowUnsafeBlocks is set per project. -->
+  <!-- Profile for src/ and libs/: the net10.0 and net11.0 assemblies embedded in the CheatEngine.SDK package. AllowUnsafeBlocks is set per project. -->
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <!-- SDK 10 static-graph restore can evaluate before NETCoreSdkVersion is populated. -->
+    <_ShippingSdkVersion Condition="'$(NETCoreSdkVersion)' != ''">$(NETCoreSdkVersion)</_ShippingSdkVersion>
+    <_ShippingSdkVersion Condition="'$(_ShippingSdkVersion)' == ''">$([System.IO.Path]::GetFileName($([System.IO.Path]::GetDirectoryName('$(MSBuildSDKsPath)'))))</_ShippingSdkVersion>
+    <TargetFramework Condition="$([MSBuild]::VersionLessThan('$(_ShippingSdkVersion)', '11.0.100'))">net10.0</TargetFramework>
+    <TargetFrameworks Condition="$([MSBuild]::VersionGreaterThanOrEquals('$(_ShippingSdkVersion)', '11.0.100'))">net11.0;net10.0</TargetFrameworks>
     <!--
       IsAotCompatible already implies every property below it (IsTrimmable, EnableTrimAnalyzer,
       EnableAotAnalyzer, EnableSingleFileAnalyzer); they are restated explicitly so the guarantee

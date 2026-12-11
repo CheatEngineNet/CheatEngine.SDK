@@ -23,7 +23,7 @@ because the parts are built and packed together.
 
 1. Create a class library and add the package.
    ```powershell
-   dotnet new classlib -n MyPlugin
+   dotnet new classlib -n MyPlugin -f net11.0
    cd MyPlugin
    dotnet add package CheatEngine.SDK --version 1.0.0
    ```
@@ -59,7 +59,7 @@ because the parts are built and packed together.
        public static string Greet(string name) => $"Hello, {name}!";
    }
    ```
-4. Run `dotnet build -c Release` and keep the complete `bin/Release/net10.0` folder together. The plugin DLL, SDK
+4. Run `dotnet build -c Release` and keep the complete `bin/Release/net11.0` folder together. The plugin DLL, SDK
    assemblies, `.deps.json`, `.runtimeconfig.json`, and `cheatengine-sdk-lua-bridge.dll` form one deployment unit.
 5. In an exact, controlled Cheat Engine 7.7 x64 test host, add `MyPlugin.dll` in the plugin settings, enable it, then
    run `print(greet("world"))` in the Lua Engine. Follow the live-plugin guide for the host-side observation procedure.
@@ -77,7 +77,7 @@ installations.
 
 ## What is inside
 
-`lib/net10.0` holds the six libraries (`Abi`, `Annotations`, `Engine`, `Hosting`, `Lua`, `Lua.Interop`) with their XML
+`lib/net11.0` and `lib/net10.0` each hold the six libraries (`Abi`, `Annotations`, `Engine`, `Hosting`, `Lua`, `Lua.Interop`) with their XML
 docs, plus an empty `CheatEngine.SDK.dll`. `analyzers/dotnet/cs` holds `Analyzers`, `Analyzers.CodeFixes`,
 `SourceGenerators.EntryPoint`, `SourceGenerators.LuaBindings` and their `SourceGenerators.Shared` dependency.
 `build/` holds the direct-consumer props and targets,
@@ -151,8 +151,8 @@ the [full restrictions, evidence and diagnostics](https://github.com/CheatEngine
 
 | Requirement   | Version                                                                                                                       |
 |---------------|-------------------------------------------------------------------------------------------------------------------------------|
-| .NET SDK      | 10.0.401 or later                                                                                                             |
-| .NET runtimes | .NET 10 `Microsoft.NETCore.App`, `Microsoft.WindowsDesktop.App` and `Microsoft.AspNetCore.App` (see `dotnet --list-runtimes`) |
+| .NET SDK      | 11.0.100 for `net11.0`; 10.0.401 or later for `net10.0`                                                                                                             |
+| .NET runtimes | .NET 11 frameworks for `net11.0` plugins, or .NET 10 frameworks for `net10.0` plugins (see `dotnet --list-runtimes`) |
 | Cheat Engine  | 7.7, Windows, x64                                                                                                             |
 
 Live qualification targets Cheat Engine 7.7.0.10621 x64 as the minimum profile and 7.7.3.10978 x64 as the newest

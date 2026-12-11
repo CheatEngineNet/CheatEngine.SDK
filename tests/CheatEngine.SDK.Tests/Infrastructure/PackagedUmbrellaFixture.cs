@@ -663,6 +663,7 @@ public sealed class PackagedUmbrellaFixture : IAsyncLifetime
 		ProcessResult selectedSdk = await ProcessRunner.RunAsync("dotnet", "--version", tempRoot, BuildTimeout)
 			.ConfigureAwait(false);
 		EnsureSucceeded(selectedSdk, "dotnet --version", tempRoot);
+		ExpectNet11Assets = PackageOrigin == UmbrellaPackageOrigin.Prebuilt || selectedSdk.StandardOutput.Trim().StartsWith("11.", StringComparison.Ordinal);
 		if (selectedSdk.StandardOutput.Trim().StartsWith("11.", StringComparison.Ordinal))
 		{
 			ThrowawayConsumer net11Consumer = ThrowawayConsumer.Create(tempRoot, "Net11Consumer", PackageVersion,
@@ -672,7 +673,29 @@ public sealed class PackagedUmbrellaFixture : IAsyncLifetime
 					IncludeLuaFunction = true
 				});
 			await RestoreAndBuildAsync(net11Consumer, packagesDirectory).ConfigureAwait(false);
+			EnsureSelectedAssets(net11Consumer, "net11.0");
+			ThrowawayConsumer runtime = ThrowawayConsumer.CreateRuntimeExecutable(tempRoot, "Net11RuntimeConsumer",
+				PackageVersion, feedDirectory, "    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>\n", "net11.0");
+			await RestoreAndBuildAsync(runtime, packagesDirectory).ConfigureAwait(false);
+			EnsureSelectedAssets(runtime, "net11.0");
+			ProcessResult run = await runtime.RunAsync(RepositoryLayout.PathOf("native/cheat-engine/lua53-64.dll"),
+				RuntimeRunTimeout).ConfigureAwait(false);
+			EnsureSucceeded(run, "dotnet run", runtime.ProjectPath);
+			Net11ConsumerOutput = run.CombinedOutput;
+			if (!Net11ConsumerOutput.Contains("SDK-022-RUNTIME-PROOF", StringComparison.Ordinal))
+			{
+				throw new InvalidOperationException("The .NET 11 runtime consumer did not complete its generated binding proof.");
+			}
 		}
+	}
+
+	/// <summary>Output from the .NET 11 runtime consumer, when run under SDK 11.</summary>
+	public string Net11ConsumerOutput { get; private set; } = "";
+
+	/// <summary>Whether this run must validate the .NET 11 package assets.</summary>
+	public bool ExpectNet11Assets
+	{
+		get; private set;
 	}
 
 	/// <summary>SDK 10 version selected for the package-only runtime consumer.</summary>
@@ -697,12 +720,38 @@ public sealed class PackagedUmbrellaFixture : IAsyncLifetime
 			throw new InvalidOperationException($"Expected SDK 10.0.405, got '{Sdk10ConsumerVersion}'.");
 		}
 		await RestoreAndBuildAsync(consumer, packagesDirectory).ConfigureAwait(false);
+		EnsureSelectedAssets(consumer, "net10.0");
 		ProcessResult run = await consumer.RunAsync(RepositoryLayout.PathOf("native/cheat-engine/lua53-64.dll"),
 			RuntimeRunTimeout).ConfigureAwait(false);
 		EnsureSucceeded(run, "dotnet run", consumer.ProjectPath);
 		Sdk10ConsumerOutput = run.CombinedOutput;
 	}
 
+	private static void EnsureSelectedAssets(ThrowawayConsumer consumer, string framework)
+	{
+		using System.Text.Json.JsonDocument assets = System.Text.Json.JsonDocument.Parse(
+			File.ReadAllText(Path.Combine(consumer.Directory, "obj", "project.assets.json")));
+		System.Text.Json.JsonElement target = assets.RootElement.GetProperty("targets").GetProperty(framework);
+		System.Text.Json.JsonElement package = target.GetProperty($"{UmbrellaPackage.Id}/{PackageVersionForAssets(assets)}");
+		string expected = $"lib/{framework}/CheatEngine.SDK.dll";
+		if (!package.GetProperty("compile").TryGetProperty(expected, out _)
+			|| !package.GetProperty("runtime").TryGetProperty(expected, out _))
+		{
+			throw new InvalidOperationException($"{consumer.ProjectPath} did not select {expected} for compile and runtime.");
+		}
+	}
+
+	private static string PackageVersionForAssets(System.Text.Json.JsonDocument assets)
+	{
+		foreach (System.Text.Json.JsonProperty library in assets.RootElement.GetProperty("libraries").EnumerateObject())
+		{
+			if (library.Name.StartsWith(UmbrellaPackage.Id + "/", StringComparison.OrdinalIgnoreCase))
+			{
+				return library.Name[(UmbrellaPackage.Id.Length + 1)..];
+			}
+		}
+		throw new InvalidOperationException("The package is absent from project.assets.json.");
+	}
 	private async Task InitializePackedRuntimeConsumerAsync(string tempRoot, string feedDirectory,
 		string packagesDirectory)
 	{

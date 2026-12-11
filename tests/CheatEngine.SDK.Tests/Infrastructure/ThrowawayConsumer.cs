@@ -659,10 +659,10 @@ internal sealed class ThrowawayConsumer
 	///     explicitly opts into the unsafe compilation generated <c>[LuaFunction]</c> thunks require.
 	/// </summary>
 	public static ThrowawayConsumer CreateRuntimeExecutable(string parentDirectory, string name,
-		string cheatEngineSdkVersion, string localFeedDirectory, string extraProperties)
+		string cheatEngineSdkVersion, string localFeedDirectory, string extraProperties, string targetFramework = "net10.0")
 	{
 		return CreateExecutable(parentDirectory, name, cheatEngineSdkVersion, localFeedDirectory, extraProperties,
-			"Program.cs", RuntimeProgramSource);
+			"Program.cs", RuntimeProgramSource, targetFramework);
 	}
 
 	/// <summary>
@@ -722,7 +722,7 @@ internal sealed class ThrowawayConsumer
 	}
 
 	private static ThrowawayConsumer CreateExecutable(string parentDirectory, string name, string cheatEngineSdkVersion,
-		string localFeedDirectory, string extraProperties, string sourceFileName, string source)
+		string localFeedDirectory, string extraProperties, string sourceFileName, string source, string targetFramework = "net10.0")
 	{
 		string directory = Path.Combine(parentDirectory, name);
 		System.IO.Directory.CreateDirectory(directory);
@@ -731,7 +731,7 @@ internal sealed class ThrowawayConsumer
 		File.WriteAllText(projectPath, $"""
 		                                <Project Sdk="Microsoft.NET.Sdk">
 		                                  <PropertyGroup>
-		                                    <TargetFramework>net10.0</TargetFramework>
+		                                    <TargetFramework>{targetFramework}</TargetFramework>
 		                                    <OutputType>Exe</OutputType>
 		                                    <Nullable>enable</Nullable>
 		                                {extraProperties}  </PropertyGroup>
@@ -743,7 +743,7 @@ internal sealed class ThrowawayConsumer
 		File.WriteAllText(Path.Combine(directory, sourceFileName), source);
 		WriteNuGetConfig(directory, localFeedDirectory, UmbrellaPackage.Id);
 
-		string assemblyPath = Path.Combine(directory, "bin", "Release", "net10.0", $"{name}.dll");
+		string assemblyPath = Path.Combine(directory, "bin", "Release", targetFramework, $"{name}.dll");
 		return new ThrowawayConsumer(directory, projectPath, assemblyPath);
 	}
 

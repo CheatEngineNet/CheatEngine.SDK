@@ -64,6 +64,7 @@ public sealed partial class SupplyChainPackageTests(PackagedUmbrellaFixture fixt
 		foreach (string entry in fixture.PackageEntries)
 		{
 			if ((entry.StartsWith("lib/net10.0/", StringComparison.Ordinal)
+					 || entry.StartsWith("lib/net11.0/", StringComparison.Ordinal)
 				 || entry.StartsWith("analyzers/dotnet/cs/", StringComparison.Ordinal))
 				&& entry.EndsWith(".dll", StringComparison.Ordinal))
 			{

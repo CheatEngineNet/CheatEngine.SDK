@@ -9,7 +9,7 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/CheatEngineNet/CheatEngine.SDK/main-ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/CheatEngineNet/CheatEngine.SDK/actions/workflows/main-ci.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/CheatEngineNet/CheatEngine.SDK/badge)](https://scorecard.dev/viewer/?uri=github.com/CheatEngineNet/CheatEngine.SDK)
 [![NuGet](https://img.shields.io/nuget/vpre/CheatEngine.SDK?style=flat-square&logo=nuget&logoColor=white&label=NuGet)](https://www.nuget.org/packages/CheatEngine.SDK)
-[![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?style=flat-square&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/download/dotnet/10.0)
+[![.NET 11](https://img.shields.io/badge/.NET-11.0-512BD4?style=flat-square&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/download/dotnet/11.0)
 [![Windows x64](https://img.shields.io/badge/platform-Windows%20x64-0078D4?style=flat-square)](#requirements)
 [![MIT license](https://img.shields.io/badge/license-MIT-6e7781?style=flat-square)](LICENSE)
 
@@ -25,15 +25,15 @@ an independent project and is not affiliated with Cheat Engine.
 
 | Requirement   | Supported version                                                                                                      |
 |---------------|------------------------------------------------------------------------------------------------------------------------|
-| .NET SDK      | 10.0.401 or later to build a plugin; exactly 11.0.100 to build this repository (`global.json`, `rollForward: disable`) |
-| .NET runtimes | .NET 10 `Microsoft.NETCore.App`, `Microsoft.WindowsDesktop.App`, and `Microsoft.AspNetCore.App`                        |
+| .NET SDK      | 11.0.100 recommended for new plugins; 10.0.401 or later for net10.0; exactly 11.0.100 for this repository (`global.json`, `rollForward: disable`) |
+| .NET runtimes | .NET 11 frameworks for a `net11.0` plugin; .NET 10 frameworks for a `net10.0` plugin                        |
 | Cheat Engine  | 7.7                                                                                                                    |
 | Platform      | Windows x64                                                                                                            |
 
 **Using the NuGet package on .NET 10?** Keep your existing `net10.0` plugin project.
 The repository builds the package with SDK 11.0.100. CI then installs the same package in an isolated
 SDK 10.0.405 environment, builds a .NET 10 consumer and runs its generated Lua bindings.
-It also builds a `net11.0` consumer with SDK 11. The managed Cheat Engine host still uses the .NET 10 runtimes above.
+SDK 11 consumers default to `net11.0` and select the .NET 11 assemblies. The host must support the plugin runtime.
 
 The minimum host for SDK support is Cheat Engine 7.7 x64 loading managed plugins through `hostfxr`.
 The qualification harness pins 7.7.0.10621 as the minimum profile and 7.7.3.10978 as the newest profile.
@@ -53,7 +53,7 @@ See [load profiles and limits](src/CheatEngine.SDK/README.md#load-profiles-and-l
 Create a class library and add the package:
 
 ```powershell
-dotnet new classlib -n MyPlugin
+dotnet new classlib -n MyPlugin -f net11.0
 cd MyPlugin
 dotnet add package CheatEngine.SDK --prerelease
 ```

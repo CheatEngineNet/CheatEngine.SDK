@@ -1,5 +1,7 @@
 # CheatEngine.SDK.Tests
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/)**
+
 Tests for the `CheatEngine.SDK` NuGet package as a plugin author receives it.
 
 ## Objective

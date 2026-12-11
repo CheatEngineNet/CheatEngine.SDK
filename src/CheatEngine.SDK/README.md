@@ -1,5 +1,7 @@
 # CheatEngine.SDK
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/packages/)**
+
 Write a Cheat Engine plugin as an ordinary C# class.
 
 ## Objective

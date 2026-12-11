@@ -1,5 +1,7 @@
 # CheatEngine.SDK.Abi
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/reference/cheatengine-sdk-abi/)**
+
 Blittable C# mapping of the binary interface between Cheat Engine 7.7 and a plugin.
 
 ## Objective

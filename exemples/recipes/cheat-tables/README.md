@@ -2,6 +2,8 @@
 
 # Recipe · Cheat tables
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/guides/)**
+
 **Save the open cheat table before the plugin goes away, and bring it back on the next enable.**
 
 **Level** `Intermediate` · **Time** `20 min` · **Needs** `Guide 03`

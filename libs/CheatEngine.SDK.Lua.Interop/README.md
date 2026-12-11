@@ -1,5 +1,7 @@
 # CheatEngine.SDK.Lua.Interop
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/reference/cheatengine-sdk-lua-interop/)**
+
 `CheatEngine.SDK.Lua.Interop` exposes the Lua 5.3 C API to managed code as static methods over blittable function
 pointers you bind to a loaded module.
 

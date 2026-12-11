@@ -1,5 +1,7 @@
 # CheatEngine.SDK.SourceGenerators.EngineApi.Tests
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/)**
+
 Tests for `EngineApiGenerator`, the repository-internal generator that turns a spec file into typed wrappers for
 `CheatEngine.SDK.Engine`.
 

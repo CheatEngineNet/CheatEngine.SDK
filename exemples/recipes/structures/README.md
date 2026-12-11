@@ -2,6 +2,8 @@
 
 # Recipe · Structure definitions
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/guides/)**
+
 **A deliberately deferred recipe: do not manufacture ownership for Cheat Engine structures.**
 
 **Level** `Advanced` · **Time** `5 min` · **Needs** the Lua surface catalogue

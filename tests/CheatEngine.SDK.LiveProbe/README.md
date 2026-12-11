@@ -1,5 +1,7 @@
 # CheatEngine.SDK.LiveProbe
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/)**
+
 `CheatEngine.SDK.LiveProbe` is a manually loaded **evidence harness**, not a unit-test project, sample plugin, package
 asset, or normal CI input. It records CE 7.7 behaviours that fixture tests cannot establish: the raw managed bootstrap
 argument, the disputed packed-record tail, `synchronize`, per-thread Lua states and registry sharing, external

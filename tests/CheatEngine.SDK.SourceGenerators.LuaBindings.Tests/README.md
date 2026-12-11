@@ -1,5 +1,7 @@
 # CheatEngine.SDK.SourceGenerators.LuaBindings.Tests
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/)**
+
 Tests for the LuaBindings generator, which emits thunks for `[LuaFunction]` methods, bodies for `[LuaGlobal]` methods,
 and borrowed object handles plus protected members for `[LuaClass]`, `[LuaMethod]` and `[LuaProperty]`.
 

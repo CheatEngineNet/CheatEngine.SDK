@@ -2,6 +2,8 @@
 
 # 09 · The main thread
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/guides/)**
+
 **Keep every call into Cheat Engine on the thread it belongs to.**
 
 **Level** `Intermediate` · **Time** `25 min` · **Needs** `Guide 03`

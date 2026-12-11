@@ -2,6 +2,8 @@
 
 # Recipe · Remote memory and code
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/guides/)**
+
 **Borrow a scratch buffer in the game, call one of its functions with your data, and hand the memory back.**
 
 **Level** `Advanced` · **Time** `30 min` · **Needs** `Guide 03`

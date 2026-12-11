@@ -1,5 +1,7 @@
 # CheatEngine.SDK.Analyzers.Tests
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/)**
+
 Tests for `CheatEngine.SDK.Analyzers` and `CheatEngine.SDK.Analyzers.CodeFixes`: every diagnostic, every code fix, and
 agreement with the
 generators.

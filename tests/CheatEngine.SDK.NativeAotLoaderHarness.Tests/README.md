@@ -1,5 +1,7 @@
 # CheatEngine.SDK.NativeAotLoaderHarness.Tests
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/)**
+
 Unit tests of the NativeAOT loader harness contract, scenario Q41 at level C0.
 
 ## Objective

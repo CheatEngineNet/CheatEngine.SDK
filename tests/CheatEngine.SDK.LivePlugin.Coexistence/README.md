@@ -1,5 +1,7 @@
 # CheatEngine.SDK.LivePlugin.Coexistence
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/)**
+
 An opt-in, manual fixture for the exact-host portion of qualification scenarios Q09 and Q10.
 It builds two distinct plugin assemblies, `PluginA` and `PluginB`, and records the identities that Cheat Engine actually
 loads. It is not a unit test, it is not part of ordinary CI, and this repository contains **no executed result** for it.

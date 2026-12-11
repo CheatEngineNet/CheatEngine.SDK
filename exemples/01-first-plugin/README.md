@@ -2,6 +2,8 @@
 
 # 01 · Your first plugin
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/getting-started/)**
+
 **From an empty folder to a C# function that Cheat Engine's Lua engine can call.**
 
 **Level** `Beginner` · **Time** `10 min` · **Needs** `Cheat Engine 7.7`

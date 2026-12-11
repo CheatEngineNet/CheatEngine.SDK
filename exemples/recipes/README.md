@@ -2,6 +2,8 @@
 
 # Recipes
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/guides/)**
+
 **One focused solution per Cheat Engine feature, with the smallest code that works.**
 
 **Level** `Mixed` · **Time** `15 to 30 min each` · **Needs** `Guide 03`

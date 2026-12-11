@@ -1,5 +1,7 @@
 # CheatEngine.SDK.SourceGenerators.EntryPoint
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/guides/)**
+
 Incremental Roslyn source generator that writes the Cheat Engine entry point into a plugin assembly. It ships in the
 [`CheatEngine.SDK` package](../../src/CheatEngine.SDK/README.md) under `analyzers/dotnet/cs`.
 

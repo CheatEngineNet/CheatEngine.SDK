@@ -1,5 +1,7 @@
 # CheatEngine.SDK.Lua
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/reference/cheatengine-sdk-lua/)**
+
 `CheatEngine.SDK.Lua` is the managed Lua layer of CheatEngine.SDK: a state view, protected operations, marshallers,
 registry references and callbacks over [`CheatEngine.SDK.Lua.Interop`](../CheatEngine.SDK.Lua.Interop/README.md).
 

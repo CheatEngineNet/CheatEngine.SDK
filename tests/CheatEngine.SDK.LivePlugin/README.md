@@ -1,5 +1,7 @@
 # CheatEngine.SDK.LivePlugin
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/)**
+
 A real x64 Cheat Engine plugin, built with the same components a package consumer gets, that you load into Cheat Engine
 by hand.
 

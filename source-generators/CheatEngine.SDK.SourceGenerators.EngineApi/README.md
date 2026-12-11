@@ -1,5 +1,7 @@
 # CheatEngine.SDK.SourceGenerators.EngineApi
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/guides/)**
+
 Repository-internal Roslyn generator that turns a curated text spec of Cheat Engine Lua globals into typed C# wrappers
 inside `CheatEngine.SDK.Engine`. It never ships in the `CheatEngine.SDK` package.
 

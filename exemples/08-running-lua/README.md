@@ -2,6 +2,8 @@
 
 # 08 · Running Lua
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/guides/)**
+
 **Drive the Lua state directly when a generated binding is not enough.**
 
 **Level** `Intermediate` · **Time** `30 min` · **Needs** `Guide 03`

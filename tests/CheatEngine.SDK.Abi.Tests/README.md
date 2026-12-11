@@ -1,5 +1,7 @@
 # CheatEngine.SDK.Abi.Tests
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/)**
+
 Tests that pin the memory layout of `CheatEngine.SDK.Abi` to the Cheat Engine plugin ABI, with no Cheat Engine and no
 Lua DLL.
 

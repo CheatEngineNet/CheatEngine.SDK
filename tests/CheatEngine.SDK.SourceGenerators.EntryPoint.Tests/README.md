@@ -1,5 +1,7 @@
 # CheatEngine.SDK.SourceGenerators.EntryPoint.Tests
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/)**
+
 Tests for the entry-point generator, which emits `CESDK.CESDK.CEPluginInitialize`, and for the shared helpers in [
 `CheatEngine.SDK.SourceGenerators.Shared`](../../source-generators/CheatEngine.SDK.SourceGenerators.Shared/README.md).
 

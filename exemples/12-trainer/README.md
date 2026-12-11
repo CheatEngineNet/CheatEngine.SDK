@@ -2,6 +2,8 @@
 
 # 12 · Gold Rush, a complete trainer
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/guides/)**
+
 **Five small files that combine the lifecycle, typed calls, a pointer chain and a safe background loop.**
 
 **Level** `Advanced` · **Time** `30 min` · **Needs** `Guides 02 to 09`

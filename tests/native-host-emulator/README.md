@@ -1,5 +1,7 @@
 # native-host-emulator
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/)**
+
 A native hostfxr host, built and run outside .NET, that plays the coexistence A/B protocol against the two managed
 `CheatEngine.SDK.LivePlugin.Coexistence` plugins through the same managed (hostfxr) load path Cheat Engine uses. It
 is C2 evidence (SDK-COEX-1, F03, Q09) for a real `.NET hosting` component load: **it is not Cheat Engine's loader**,

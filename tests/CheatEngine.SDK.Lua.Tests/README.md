@@ -1,5 +1,7 @@
 # CheatEngine.SDK.Lua.Tests
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/)**
+
 Contract tests for `CheatEngine.SDK.Lua`, the managed layer over the Lua C API, mostly run against a real Lua 5.3
 library.
 

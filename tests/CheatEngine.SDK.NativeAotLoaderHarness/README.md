@@ -1,5 +1,7 @@
 # CheatEngine.SDK.NativeAotLoaderHarness
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/)**
+
 A managed executable that inspects, and on explicit request maps, the NativeAOT library probe (scenario Q41). It is not
 a test runner for Cheat Engine plugins and never starts or attaches to Cheat Engine.
 

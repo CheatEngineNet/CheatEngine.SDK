@@ -2,6 +2,8 @@
 
 # 11 · Diagnostics
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/reference/diagnostics/)**
+
 **Every CheatEngine.SDK rule, the code that trips it, and the fix.**
 
 **Level** `Beginner` · **Time** `20 min` · **Needs** `Guide 02`

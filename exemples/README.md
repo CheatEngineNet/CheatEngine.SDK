@@ -2,6 +2,8 @@
 
 # CheatEngine.SDK Examples
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/guides/)**
+
 **Learn to build Cheat Engine plugins in C#, one small and working example at a time.**
 
 `Cheat Engine 7.7` · `.NET 10` · `C# 14` · `Windows x64`

@@ -1,5 +1,7 @@
 # CheatEngine.SDK.Hosting.Tests
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/)**
+
 Tests for `CheatEngine.SDK.Hosting` against a simulated Cheat Engine host, with a real Lua 5.3 state where the
 lifecycle needs one.
 

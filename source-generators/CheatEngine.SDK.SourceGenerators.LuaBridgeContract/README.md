@@ -1,5 +1,7 @@
 # CheatEngine.SDK.SourceGenerators.LuaBridgeContract
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/guides/)**
+
 Repository-only incremental Roslyn generator for the managed operation selector used by
 `CheatEngine.SDK.Lua.Interop`'s C11 Lua-protection microkernel.
 

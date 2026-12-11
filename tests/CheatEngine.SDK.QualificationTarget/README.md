@@ -1,5 +1,7 @@
 # CheatEngine.SDK.QualificationTarget
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/)**
+
 A small, deterministic console program that the exact-host qualification runs attach Cheat Engine to. It is a lab
 target, not a test project, not a plugin and never a package.
 

@@ -2,6 +2,8 @@
 
 # 07 · The address list
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/guides/)**
+
 **Read and create the typed, borrowed records in Cheat Engine's visible address list.**
 
 **Level** `Intermediate` · **Time** `20 min` · **Needs** `Guide 06`

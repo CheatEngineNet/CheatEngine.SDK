@@ -2,6 +2,8 @@
 
 # 06 · Value scans
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/guides/)**
+
 **Understand the scan state machine; use the sourced SDK factory and keep Client availability live-gated.**
 
 **Level** `Intermediate` · **Time** `10 min` · **Needs** `Guide 05`

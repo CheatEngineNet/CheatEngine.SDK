@@ -69,12 +69,9 @@ workflow's own "submit" step text against a mocked `gh`, offline.
   decides from a required result per job; the `ci.yml` jobs, inputs and secret are exactly the contract's
   (`Callers_invoke_ci_through_job_ci_named_CI`, `Gate_job_is_named_Gate_runs_always_and_has_no_permissions`,
   `Gate_needs_every_other_ci_job_except_the_advisory_allowlist`, `Ci_jobs_match_the_frozen_contract_ids_and_names`,
-  `Ci_declares_exactly_the_contract_inputs_and_secret`).
-- Sonar is required exactly when `SONAR_EXPECTED` says so: the job condition and the gate expression are the same text,
-  the quality gate is awaited outside push events, and non-product trees are excluded
-  (`Sonar_condition_equals_the_gate_sonar_expected_expression`, `Sonar_waits_for_the_quality_gate_outside_push_events`,
-  `Sonar_excludes_non_product_trees_from_analysis_and_coverage`,
-  `Pull_request_and_main_callers_request_sonar_and_the_release_run_never_does`).
+  `Ci_declares_exactly_the_contract_inputs`).
+- Sonda is required for pull requests and main CI. The workflow verifies the binary, consumes Debug coverage and
+  reports the gate without analysis credentials (`Sonda_consumes_coverage_and_enforces_the_quality_gate_without_secrets`).
 - No workflow listens to `pull_request_target` or `merge_group`, the pull-request workflow filters no path,
   main keeps every run and pull requests cancel superseded ones
   (`No_workflow_uses_pull_request_target_or_a_merge_group_trigger`,
@@ -92,10 +89,9 @@ workflow's own "submit" step text against a mocked `gh`, offline.
   `Every_native_command_in_a_workflow_script_checks_its_exit_code`, `No_run_script_interpolates_an_expression`,
   `Pipeline_workflows_and_composite_actions_run_scripts_in_pwsh`).
 - Every dotnet job installs the pinned SDK through the composite action, every restore is locked, and no job reachable
-  from a release, Sonar or CodeQL run uses a package cache (`Every_dotnet_job_uses_the_composite_setup_action`,
+  from a release, Sonda or CodeQL run uses a package cache (`Every_dotnet_job_uses_the_composite_setup_action`,
   `Composite_setup_restores_in_locked_mode`, `Every_restore_in_the_pipeline_is_locked`,
-  `Release_reachable_workflows_never_enable_a_package_cache`,
-  `Sonar_restores_locked_from_nuget_org_before_the_scanner_begins`).
+  `Release_reachable_workflows_never_enable_a_package_cache`).
 - The Release leg packs before it tests and hands the exact nupkg to the packaging tests, with an inlined pre-publish
   sanity check (one package, its nuspec identity, the embedded SBOM and the CI-built native bridge); the Debug leg
   excludes packaging tests by trait, never by skip; every module runs once with hang and crash dumps well inside the
@@ -106,9 +102,9 @@ workflow's own "submit" step text against a mocked `gh`, offline.
   `Hang_dump_timeout_is_well_below_the_build_test_job_timeout`,
   `Build_test_runs_both_configurations_without_fail_fast`).
 - Artifacts use the reserved names and retentions only, binary logs and dumps are uploaded on failure only and never
-  from Sonar or release runs, jobs that version a package fetch full history, the Native AOT probes are published, and
+  from Sonda or release runs, jobs that version a package fetch full history, the Native AOT probes are published, and
   the live probe is compiled exactly once and never shipped (`Every_uploaded_artifact_name_is_reserved`,
-  `Binlogs_are_uploaded_only_on_failure_and_never_from_sonar_or_release`, `Jobs_that_pack_or_test_fetch_full_history`,
+  `Binlogs_are_uploaded_only_on_failure_and_never_from_sonda_or_release`, `Jobs_that_pack_or_test_fetch_full_history`,
   `Aot_job_publishes_the_native_aot_probes`, `Live_probe_is_compiled_by_the_ci_solution_build`).
 - actionlint and zizmor are pinned by version and checksum, every zizmor exception carries its reason, and the format
   job verifies whitespace without a restore (`Lint_job_checks_out_the_repository_and_runs_every_linter`,
@@ -124,9 +120,9 @@ workflow's own "submit" step text against a mocked `gh`, offline.
 - The release workflow is draft-first (`verify → ci → attest → draft-release → publish → verify-publication →
   finalize-release`), runs for `v*.*.*` tags and manual dry runs without cancelling a run in progress, and calls
   `ci.yml`
-  with the tag version, a 90-day retention and no Sonar (`Release_jobs_form_the_draft_first_chain`,
+  with the tag version, a 90-day retention and no Sonda (`Release_jobs_form_the_draft_first_chain`,
   `Release_runs_for_version_tags_and_manual_dry_runs_without_cancelling`,
-  `Release_calls_ci_with_the_tag_version_ninety_day_retention_and_no_sonar`).
+  `Release_calls_ci_with_the_tag_version_ninety_day_retention_and_without_analysis_secrets`).
 - Publication jobs and every attestation step run only for tags of this repository; the attest job attests the package
   provenance and its SPDX 2.2 SBOM extracted from the package's own embedded manifest; only `publish` uses the `nuget`
   environment, with the NuGet login right before the push; `id-token`, `attestations` and `contents` write scopes are

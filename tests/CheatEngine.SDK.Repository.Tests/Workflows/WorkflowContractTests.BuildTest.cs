@@ -130,7 +130,7 @@ public sealed partial class WorkflowContractTests
 					 "'--solution', 'CheatEngine.SDK.slnx'", "'--no-build'", "'--results-directory', $env:RESULTS",
 					 "'--report-trx'", "'--report-gh', '--report-gh-groups', 'off'",
 					 "'--hangdump', '--hangdump-timeout'", "'--crashdump'",
-					 "'--coverage', '--coverage-output-format', 'xml'"
+					 "'--coverage', '--coverage-output-format', 'cobertura'"
 				 })
 		{
 			Assert.Contains(option, run, StringComparison.Ordinal);
@@ -217,16 +217,16 @@ public sealed partial class WorkflowContractTests
 	}
 
 	[Fact]
-	public void Binlogs_are_uploaded_only_on_failure_and_never_from_sonar_or_release()
+	public void Binlogs_are_uploaded_only_on_failure_and_never_from_sonda_or_release()
 	{
 		foreach (WorkflowFile workflow in WorkflowFile.LoadWorkflows())
 		{
-			bool mayLogBuilds = workflow.FileName is not (WorkflowContract.Sonar or "release.yml");
+			bool mayLogBuilds = workflow.FileName is not (WorkflowContract.Sonda or "release.yml");
 			foreach (WorkflowJob job in workflow.Jobs())
 			{
 				// A binary log records the environment the build saw: never where a token or a signing step lives.
 				Assert.True(mayLogBuilds || !BinaryLogSwitch().IsMatch(job.RunText()),
-					$"{job.Location} writes a binary log; sonar.yml and release.yml never do.");
+					$"{job.Location} writes a binary log; sonda.yml and release.yml never do.");
 				foreach (YamlMappingNode step in job.StepsUsing("actions/upload-artifact@"))
 				{
 					string name = WorkflowJob.With(step, "name") ?? "";
@@ -234,7 +234,7 @@ public sealed partial class WorkflowContractTests
 						name.StartsWith("test-dumps-", StringComparison.Ordinal))
 					{
 						Assert.True(mayLogBuilds,
-							$"{job.Location} uploads '{name}'; sonar.yml and release.yml never do.");
+							$"{job.Location} uploads '{name}'; sonda.yml and release.yml never do.");
 						Assert.True(
 							string.Equals(WorkflowFile.Scalar(step, "if"), "failure()", StringComparison.Ordinal),
 							$"{job.Location} uploads '{name}' outside 'if: failure()'.");
@@ -261,8 +261,7 @@ public sealed partial class WorkflowContractTests
 			foreach (WorkflowJob job in workflow.Jobs())
 			{
 				string run = job.RunText();
-				bool packs = VersionedPack().IsMatch(run) ||
-							 run.Contains("dotnet-sonarscanner", StringComparison.Ordinal);
+				bool packs = VersionedPack().IsMatch(run);
 				bool builds = VersionedBuild().IsMatch(run);
 				if (!packs && !builds)
 				{

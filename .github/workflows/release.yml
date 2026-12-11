@@ -145,7 +145,7 @@ jobs:
           retention-days: 90
 
   # Build and test on the tag commit: MinVer stamps the tag version at compile time, so a main build cannot be
-  # promoted. Sonar already analysed this commit on main.
+  # promoted. Main CI already runs Sonda.
   ci:
     name: CI
     needs: verify

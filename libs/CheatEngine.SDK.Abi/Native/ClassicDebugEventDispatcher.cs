@@ -22,7 +22,7 @@ namespace CheatEngine.SDK.Abi.Native;
 ///     </para>
 /// </remarks>
 internal sealed unsafe class
-	ClassicDebugEventDispatcher : IDisposable // NOSONAR: this type is the native debug-event ABI boundary.
+	ClassicDebugEventDispatcher : IDisposable // this type is the native debug-event ABI boundary.
 {
 	private static readonly Lock SRegistrationGate = new();
 	private static ClassicDebugEventDispatcher? s_active;

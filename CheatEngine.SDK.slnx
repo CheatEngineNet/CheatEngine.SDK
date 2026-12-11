@@ -40,7 +40,7 @@
     <File Path=".github/workflows/release.yml"/>
     <File Path=".github/workflows/scorecard.yml"/>
     <File Path=".github/workflows/pull-request-ci.yml"/>
-    <File Path=".github/workflows/sonar.yml"/>
+    <File Path=".github/workflows/sonda.yml"/>
     <File Path=".github/workflows/zizmor-online.yml"/>
   </Folder>
   <Folder Name="/eng/">

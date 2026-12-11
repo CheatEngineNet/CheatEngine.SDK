@@ -1,7 +1,7 @@
 namespace CheatEngine.SDK.Repository.Tests.Workflows;
 
 /// <summary>
-///     The frozen CI interface (shared contract section 1): job ids and names, runners, timeouts, the Sonar expectation,
+///     The frozen CI interface (shared contract section 1): job ids and names, runners, timeouts, the Sonda expectation,
 ///     the reserved artifact names. Changing a value here is a contract change, reviewed with the workflow it describes.
 /// </summary>
 internal static class WorkflowContract
@@ -9,8 +9,8 @@ internal static class WorkflowContract
 	/// <summary>The reusable pipeline.</summary>
 	public const string Pipeline = "ci.yml";
 
-	/// <summary>The reusable Sonar workflow.</summary>
-	public const string Sonar = "sonar.yml";
+	/// <summary>The reusable Sonda workflow.</summary>
+	public const string Sonda = "sonda.yml";
 
 	/// <summary>The composite action every dotnet job uses.</summary>
 	public const string SetupAction = "./.github/actions/setup-dotnet";
@@ -30,10 +30,8 @@ internal static class WorkflowContract
 	/// <summary>The gate job name.</summary>
 	public const string GateJobName = "Gate";
 
-	/// <summary>SONAR_EXPECTED (contract 1.7), whitespace-normalized.</summary>
-	public const string SonarExpected =
-		"${{ inputs.sonar && github.event_name != 'merge_group' && github.actor != 'dependabot[bot]' && " +
-		"(github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}";
+	/// <summary>SONDA_EXPECTED (contract 1.7), whitespace-normalized.</summary>
+	public const string SondaExpected = "${{ inputs.sonda }}";
 
 	/// <summary>The environment variable naming the exact nupkg the Release leg packed (contract 1.8).</summary>
 	public const string ExactPackageVariable = "CESDK_PACKAGED_UMBRELLA_NUPKG";
@@ -55,10 +53,10 @@ internal static class WorkflowContract
 	public static readonly string[] Callers = ["pull-request-ci.yml", "main-ci.yml", "release.yml"];
 
 	/// <summary>The workflows of the pipeline itself, which declare <c>defaults.run.shell: pwsh</c>.</summary>
-	public static readonly string[] PipelineWorkflows = [Pipeline, Sonar, "main-ci.yml", "pull-request-ci.yml"];
+	public static readonly string[] PipelineWorkflows = [Pipeline, "main-ci.yml", "pull-request-ci.yml"];
 
-	/// <summary>Workflows whose every job is reachable from a release, Sonar or CodeQL run: no package cache there.</summary>
-	public static readonly string[] CacheFreeWorkflows = [Pipeline, Sonar, "codeql.yml", "release.yml"];
+	/// <summary>Workflows whose every job is reachable from a release, Sonda or CodeQL run: no package cache there.</summary>
+	public static readonly string[] CacheFreeWorkflows = [Pipeline, Sonda, "codeql.yml", "release.yml"];
 
 	/// <summary>Jobs that may be absent from <c>gate.needs</c>: advisory, <c>continue-on-error: true</c>.</summary>
 	public static readonly HashSet<string> AdvisoryJobs = new(StringComparer.Ordinal) { "client-canary" };
@@ -69,7 +67,7 @@ internal static class WorkflowContract
 		new("native", "Build native bridge", "windows-2025", 15),
 		new("build-test", "Build and test (${{ matrix.configuration }})", "windows-2025", 45),
 		new("aot", "Native AOT publication probe", "windows-2025", 25),
-		new("sonar", "Sonar", null, null),
+		new("sonda", "Sonda", null, null),
 		new("lint", "Lint", "ubuntu-24.04", 10),
 		new("format", "Format", "ubuntu-24.04", 10),
 		new("dependency-review", "Dependency review", "ubuntu-24.04", 10),
@@ -98,6 +96,7 @@ internal static class WorkflowContract
 		["classic-abi-fixture-facts"] = "14",
 		["nuget-package"] = "${{ inputs.package-retention-days }}",
 		["coverage"] = "7",
+		["sonda-report"] = "7",
 		["nuget-lockfiles"] = "5",
 		["test-results-{configuration}"] = "7",
 		["test-dumps-{configuration}"] = "5",

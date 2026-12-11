@@ -12,7 +12,7 @@ inputs:
   cache:
     description: >-
       Cache the NuGet package folder, keyed on every packages.lock.json. Keep 'false' in every job reachable from a
-      release, Sonar or CodeQL run (ci.yml, sonar.yml, codeql.yml, release.yml): a cache written by a pull request run
+      release or CodeQL run (ci.yml, codeql.yml, release.yml): a cache written by a pull request run
       must never feed a published build. WorkflowContractTests enforces it.
     default: 'false'
 

@@ -1,5 +1,7 @@
 # CheatEngine.SDK.Lua.FailureProbe
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/)**
+
 Separate-process regression probe for Lua failures that would terminate the test runner if a native `longjmp` crossed a
 managed frame. `CheatEngine.SDK.Lua.Tests` launches it with the bundled Cheat Engine Lua DLL and checks its exit
 code.

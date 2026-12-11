@@ -2,6 +2,8 @@
 
 # Recipe · Assembly
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/guides/)**
+
 **Apply one reversible Auto Assembler patch, then inspect or assemble individual instructions through an explicit target
 profile.**
 

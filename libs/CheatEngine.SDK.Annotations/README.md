@@ -1,5 +1,7 @@
 # CheatEngine.SDK.Annotations
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/reference/cheatengine-sdk-annotations/)**
+
 Attributes that tell the CheatEngine.SDK generators and analyzers what a plugin class, a Lua function or an SDK API is.
 
 ## Objective

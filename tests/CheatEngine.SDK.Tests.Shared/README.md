@@ -1,5 +1,7 @@
 # CheatEngine.SDK.Tests.Shared
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/)**
+
 Test support that gives tests and benchmarks a real Lua 5.3 library, or a precise reason why none exists.
 
 ## Objective

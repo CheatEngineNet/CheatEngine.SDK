@@ -1,5 +1,7 @@
 # CheatEngine.SDK Lua bridge
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/)**
+
 This deliberately tiny **C11**, Windows x64 micro-kernel puts host Lua operations that can allocate, invoke a finalizer,
 or call `lua_error` beneath a native `lua_pcallk` boundary. Lua 5.3 uses `setjmp`/`longjmp` for those
 failures; [Microsoft documents that .NET does not support that interop and a

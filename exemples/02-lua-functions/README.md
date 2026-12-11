@@ -2,6 +2,8 @@
 
 # 02 · Lua functions
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/guides/)**
+
 **Turn any static C# method into a Lua global, with no glue code.**
 
 **Level** `Beginner` · **Time** `15 min` · **Needs** `Guide 01`

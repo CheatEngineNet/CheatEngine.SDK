@@ -2,6 +2,8 @@
 
 # 03 · Calling Cheat Engine
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/guides/)**
+
 **Declare a Cheat Engine Lua function as a typed C# method and let the generator write the call.**
 
 **Level** `Beginner` · **Time** `20 min` · **Needs** `Guide 02`

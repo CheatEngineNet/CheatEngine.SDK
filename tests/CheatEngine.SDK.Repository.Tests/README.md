@@ -1,5 +1,7 @@
 # CheatEngine.SDK.Repository.Tests
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/)**
+
 ## Objective
 
 Keep the repository's own contracts true: the solution inventory, the CI workflow contract, lock files, the public

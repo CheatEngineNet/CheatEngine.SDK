@@ -1,5 +1,7 @@
 # CheatEngine.SDK.Benchmarks
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/)**
+
 BenchmarkDotNet console application that measures the calls a plugin makes into Lua, on a real Lua 5.3 state.
 
 ## Objective

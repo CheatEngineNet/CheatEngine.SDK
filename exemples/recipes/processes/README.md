@@ -2,6 +2,8 @@
 
 # Recipe · Processes
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/guides/)**
+
 **Attach to the game, launch it when it is not running, and take a consistent snapshot while it is paused.**
 
 **Level** `Beginner` · **Time** `15 min` · **Needs** `Guide 03`

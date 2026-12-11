@@ -1,5 +1,7 @@
 # CheatEngine.SDK.NativeAotLibraryProbe
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/)**
+
 An inert `win-x64` NativeAOT shared library, the fixture of the NativeAOT loader harness (scenario Q41).
 
 ## Objective

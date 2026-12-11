@@ -1,5 +1,7 @@
 # Cheat Engine Lua
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/)**
+
 The 64-bit Lua 5.3 library of Cheat Engine 7.7, kept as a test fixture.
 
 ## Objective

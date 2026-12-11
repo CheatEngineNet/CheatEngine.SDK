@@ -1,5 +1,7 @@
 # CheatEngine.SDK.Analyzers.CodeFixes
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/reference/diagnostics/)**
+
 Code fixes for the `CheatEngine.SDK` diagnostics, in an assembly that only IDEs load.
 
 ## Objective

@@ -1,5 +1,7 @@
 # CheatEngine.SDK.SourceGenerators.LuaBridgeContract.Tests
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/)**
+
 Pure managed contract tests for the repository-only `LuaBridgeContractGenerator`.
 
 ## Objective

@@ -2,6 +2,8 @@
 
 # Recipe · Slow motion and file fingerprints
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/guides/)**
+
 **Slow the game down and bring it back exactly as it was, then check that the binary is the one you tested against.**
 
 **Level** `Beginner` · **Time** `15 min` · **Needs** `Guide 03`

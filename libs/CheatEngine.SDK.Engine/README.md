@@ -1,5 +1,7 @@
 # CheatEngine.SDK.Engine
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/reference/cheatengine-sdk-engine/)**
+
 The typed Cheat Engine object model for CheatEngine.SDK plugins: object handles, explicit ownership, addresses,
 zero-based indices and Cheat Engine's numeric constants.
 

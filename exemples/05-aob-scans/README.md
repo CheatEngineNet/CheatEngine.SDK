@@ -2,6 +2,8 @@
 
 # 05 · AOB scans
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/guides/)**
+
 **Find a byte signature in a running process, list every match, and patch code that moves between game updates.**
 
 **Level** `Intermediate` · **Time** `30 min` · **Needs** `Guide 04`

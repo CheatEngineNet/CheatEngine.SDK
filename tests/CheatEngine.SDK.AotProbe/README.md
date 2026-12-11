@@ -1,5 +1,7 @@
 # CheatEngine.SDK.AotProbe
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/)**
+
 This small `net10.0` executable is the repository's **Native AOT publication probe** for the shipping SDK graph. It
 references both `CheatEngine.SDK.Engine` and `CheatEngine.SDK.Hosting`, which transitively cover the six shipping
 libraries, and publishes for the supported `win-x64` architecture.

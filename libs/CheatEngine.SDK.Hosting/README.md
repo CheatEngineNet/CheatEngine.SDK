@@ -1,5 +1,7 @@
 # CheatEngine.SDK.Hosting
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/reference/cheatengine-sdk-hosting/)**
+
 The plugin lifecycle runtime: it answers Cheat Engine's version, enable and disable callbacks and runs `OnEnable` and
 `OnDisable` on the plugin class.
 

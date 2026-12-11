@@ -1,5 +1,7 @@
 # CheatEngine.SDK.Engine.Tests
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/)**
+
 Tests for `CheatEngine.SDK.Engine`: object handles, ownership, value conventions and enums, driven by a fake Cheat
 Engine object model on a real Lua 5.3 library.
 

@@ -1,5 +1,7 @@
 # CheatEngine.SDK.Lua.Interop.Tests
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/)**
+
 Conformance tests for `CheatEngine.SDK.Lua.Interop`, the raw Lua 5.3 function-pointer table.
 
 ## Objective

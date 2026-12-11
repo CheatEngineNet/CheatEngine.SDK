@@ -1,5 +1,7 @@
 # CE 7.7 native ABI fixture
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/)**
+
 This directory contains a small **Windows x64 C++ fixture**, not a Cheat Engine plugin and not a replacement SDK. It
 compiles a deliberately local transcription of the classic- and managed-plugin records, builds a DLL with the three
 classic plugin exports, loads that DLL back through `GetProcAddress`, and emits 318 stable `key=value` ABI facts

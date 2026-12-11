@@ -1,5 +1,7 @@
 # CheatEngine.SDK diagnostics
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/reference/diagnostics/)**
+
 One page per rule. The help link of every diagnostic
 (`https://github.com/CheatEngineNet/CheatEngine.SDK/blob/main/analyzers/docs/<ID>.md`) lands on the page of that rule.
 Each page is

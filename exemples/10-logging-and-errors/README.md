@@ -2,6 +2,8 @@
 
 # 10 · Logging and errors
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/guides/)**
+
 **See what your plugin does, and know which signal each failure sends.**
 
 **Level** `Beginner` · **Time** `20 min` · **Needs** `Guide 03`

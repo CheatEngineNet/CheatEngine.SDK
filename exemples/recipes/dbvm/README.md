@@ -2,6 +2,8 @@
 
 # Recipe · DBVM status and physical memory
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/guides/)**
+
 **Ask whether DBVM is available without ever failing loudly, then read physical memory and watch writes when it is.**
 
 **Level** `Advanced` · **Time** `30 min` · **Needs** `Guide 08`

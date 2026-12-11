@@ -2,6 +2,8 @@
 
 # The CheatEngine.SDK API, end to end
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/reference/)**
+
 **Every type a plugin author touches, in the order you meet it, with the rule that keeps Cheat Engine alive.**
 
 **Level** `Reference` · **Time** `Read as needed` · **Needs** `Guide 01`

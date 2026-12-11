@@ -2,6 +2,8 @@
 
 # Recipe · Debugger hit counter
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/guides/)**
+
 **Find out how often the game writes to an address, and from where, with one breakpoint and one handler.**
 
 **Level** `Intermediate` · **Time** `25 min` · **Needs** `Guide 03`

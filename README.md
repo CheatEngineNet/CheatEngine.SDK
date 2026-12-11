@@ -2,6 +2,8 @@
 
 # CheatEngine.SDK
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/)**
+
 **An unofficial .NET SDK for Cheat Engine plugins.**
 
 [![CI](https://img.shields.io/github/actions/workflow/status/CheatEngineNet/CheatEngine.SDK/main-ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/CheatEngineNet/CheatEngine.SDK/actions/workflows/main-ci.yml)

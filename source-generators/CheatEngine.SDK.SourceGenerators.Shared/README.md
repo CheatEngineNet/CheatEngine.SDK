@@ -1,5 +1,7 @@
 # CheatEngine.SDK.SourceGenerators.Shared
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/guides/)**
+
 The code that more than one CheatEngine.SDK Roslyn component needs, in one project that builds an assembly of its own.
 
 ## Objective

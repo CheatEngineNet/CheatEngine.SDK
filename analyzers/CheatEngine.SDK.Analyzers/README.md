@@ -1,5 +1,7 @@
 # CheatEngine.SDK.Analyzers
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/reference/diagnostics/)**
+
 Roslyn analyzers that explain in the editor why Cheat Engine would refuse a CheatEngine.SDK plugin.
 
 ## Objective

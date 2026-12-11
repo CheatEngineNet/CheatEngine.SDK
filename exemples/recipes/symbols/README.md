@@ -2,6 +2,8 @@
 
 # Recipe · Symbols
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/guides/)**
+
 **Give addresses friendly names, resolve them later, and wait for a module that has not loaded yet.**
 
 **Level** `Intermediate` · **Time** `20 min` · **Needs** `Guide 03`

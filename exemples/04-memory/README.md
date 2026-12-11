@@ -2,6 +2,8 @@
 
 # 04 · Memory
 
+**[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/guides/)**
+
 **Open a process, resolve an address, read and write typed values, and walk a pointer chain.**
 
 **Level** `Beginner` · **Time** `25 min` · **Needs** `Guide 03`

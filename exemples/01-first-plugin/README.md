@@ -36,10 +36,13 @@ as a compiler message before Cheat Engine ever starts.
 
 ### 1. Create the project
 
+This example targets .NET 11 with SDK 11.0.100. The published 2.0.2 package supplies compatible .NET 10 assemblies.
+Packages built from `main` include assemblies for both targets. For a .NET 10 host, use `net10.0` throughout.
+
 ```powershell
 dotnet new classlib -n MyPlugin -f net11.0
 cd MyPlugin
-dotnet add package CheatEngine.SDK --version 1.0.0
+dotnet add package CheatEngine.SDK --version 2.0.2
 Remove-Item Class1.cs
 ```
 
@@ -56,7 +59,7 @@ this:
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="CheatEngine.SDK" Version="1.0.0" />
+    <PackageReference Include="CheatEngine.SDK" Version="2.0.2" />
   </ItemGroup>
 </Project>
 ```
@@ -71,6 +74,7 @@ Engine hosts plugins in an x64 process, so an `x86` target stops the build with 
 using CheatEngine.SDK.Annotations.Lua;
 using CheatEngine.SDK.Annotations.Plugin;
 using CheatEngine.SDK.Hosting.Plugin;
+using CheatEngine.SDK.Lua.Registration;
 using CheatEngine.SDK.Lua.Runtime;
 
 namespace MyPlugin;
@@ -78,9 +82,21 @@ namespace MyPlugin;
 [CheatEnginePlugin("My Plugin")]
 public sealed class HelloPlugin : CheatEnginePlugin
 {
-    protected override void OnEnable() => Commands.RegisterLuaFunctions(LuaRuntime.AcquireState());
+    private LuaRegistrationLease? _commands;
 
-    protected override void OnDisable() => Commands.UnregisterLuaFunctions(LuaRuntime.AcquireState());
+    protected override void OnEnable()
+    {
+        using var operation = LuaRuntime.AcquireOperation();
+        var registration = Commands.TryRegisterLuaFunctions(operation.State);
+        if (!registration.IsSuccess)
+        {
+            _ = registration.Lease?.ReleaseWithOutcome(operation.State);
+            throw new InvalidOperationException(registration.Kind.ToString());
+        }
+        _commands = registration.Lease;
+    }
+
+    protected override void OnDisable() => _commands?.Dispose();
 }
 
 internal static partial class Commands
@@ -94,9 +110,9 @@ internal static partial class Commands
 |------------------------------------|--------------------------------------------------------------------------------------------------|
 | `[CheatEnginePlugin("My Plugin")]` | Marks the one plugin class and sets the name Cheat Engine lists in its plugin settings           |
 | `CheatEnginePlugin`                | The base class. `OnEnable` and `OnDisable` are abstract and run on the captured lifecycle thread |
-| `LuaRuntime.AcquireState()`        | Acquires the host state for this operation. Call it once per operation and never store it        |
+| `LuaRuntime.AcquireOperation()`        | Acquires the host state for this operation. Call it once per operation and never store it        |
 | `[LuaFunction("greet")]`           | Exports a static method as the Lua global `greet`                                                |
-| `partial` on `Commands`            | Lets the generator add `RegisterLuaFunctions` and `UnregisterLuaFunctions` to your type          |
+| `partial` on `Commands`            | Generates `TryRegisterLuaFunctions`. Dispose the returned lease when the plugin stops.          |
 
 > [!IMPORTANT]
 > Do not touch CheatEngine.SDK from a constructor, a field initializer or a static constructor. The Lua runtime attaches
@@ -185,10 +201,10 @@ sequenceDiagram
     CE->>Host: enable, on the captured lifecycle thread
     Host->>Plugin: new HelloPlugin() on the first enable
     Host->>Plugin: OnEnable()
-    Plugin->>CE: RegisterLuaFunctions defines greet
+    Plugin->>CE: TryRegisterLuaFunctions defines greet
     CE->>Host: disable
     Host->>Plugin: OnDisable()
-    Plugin->>CE: UnregisterLuaFunctions sets greet to nil
+    Plugin->>CE: Disposing the registration lease removes greet
 ```
 
 The plugin object is created once. Every later enable calls `OnDisable` and `OnEnable` on the same instance. Each

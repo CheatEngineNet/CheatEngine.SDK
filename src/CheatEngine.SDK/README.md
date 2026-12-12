@@ -9,7 +9,7 @@ Write a Cheat Engine plugin as an ordinary C# class.
 CheatEngine.SDK lets a C# developer write a Cheat Engine plugin as an ordinary .NET class, from one NuGet package. You
 derive one class from `CheatEnginePlugin`, mark it `[CheatEnginePlugin("Name")]`, and override `OnEnable` and
 `OnDisable`. Static methods marked `[LuaFunction("name")]` become Lua globals once `OnEnable` calls the generated
-`RegisterLuaFunctions`.
+`TryRegisterLuaFunctions`.
 
 ## Why it exists
 
@@ -21,11 +21,11 @@ because the parts are built and packed together.
 
 ## How to use it
 
-1. Create a class library and add the package.
+1. Create a class library for .NET 11 and add the package. For a .NET 10 host, replace `net11.0` with `net10.0` in the command and output path.
    ```powershell
    dotnet new classlib -n MyPlugin -f net11.0
    cd MyPlugin
-   dotnet add package CheatEngine.SDK --version 1.0.0
+   dotnet add package CheatEngine.SDK
    ```
 2. Add the following to the `PropertyGroup` of `MyPlugin.csproj`, then delete `Class1.cs`:
    ```xml
@@ -41,6 +41,7 @@ because the parts are built and packed together.
    using CheatEngine.SDK.Annotations.Lua;
    using CheatEngine.SDK.Annotations.Plugin;
    using CheatEngine.SDK.Hosting.Plugin;
+   using CheatEngine.SDK.Lua.Registration;
    using CheatEngine.SDK.Lua.Runtime;
 
    namespace MyPlugin;
@@ -48,9 +49,21 @@ because the parts are built and packed together.
    [CheatEnginePlugin("My Plugin")]
    public sealed class HelloPlugin : CheatEnginePlugin
    {
-       protected override void OnEnable() => Commands.RegisterLuaFunctions(LuaRuntime.AcquireState());
+       private LuaRegistrationLease? _commands;
 
-       protected override void OnDisable() => Commands.UnregisterLuaFunctions(LuaRuntime.AcquireState());
+       protected override void OnEnable()
+       {
+           using var operation = LuaRuntime.AcquireOperation();
+           var registration = Commands.TryRegisterLuaFunctions(operation.State);
+           if (!registration.IsSuccess)
+           {
+               _ = registration.Lease?.ReleaseWithOutcome(operation.State);
+               throw new InvalidOperationException(registration.Kind.ToString());
+           }
+           _commands = registration.Lease;
+       }
+
+       protected override void OnDisable() => _commands?.Dispose();
    }
 
    internal static partial class Commands

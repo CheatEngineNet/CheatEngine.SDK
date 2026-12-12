@@ -33,15 +33,16 @@ an independent project and is not affiliated with Cheat Engine.
 **Using the NuGet package on .NET 10?** Keep your existing `net10.0` plugin project.
 The repository builds the package with SDK 11.0.100. CI then installs the same package in an isolated
 SDK 10.0.405 environment, builds a .NET 10 consumer and runs its generated Lua bindings.
-SDK 11 consumers default to `net11.0` and select the .NET 11 assemblies. The host must support the plugin runtime.
+New examples target `net11.0`. NuGet selects the matching assemblies from packages built from `main`.
+The published 2.0.2 package contains `net10.0` assets. A `net11.0` project can consume them, but needs a .NET 11 host.
 
 The minimum host for SDK support is Cheat Engine 7.7 x64 loading managed plugins through `hostfxr`.
 The qualification harness pins 7.7.0.10621 as the minimum profile and 7.7.3.10978 as the newest profile.
 These are exact test targets. SDK runtime support depends on the host's available ABI and Lua capabilities.
-No exact-host scenario (C3/C4) has been executed on either profile yet. The .NET 10
-`ce.runtimeconfig.json` observed on the maintainer's host is a local modification, not an installer default, and it
-affects every managed plugin of that host: record your host's runtime policy and do not edit an installed Cheat Engine
-configuration just to run a plugin. See the
+For `net11.0`, verify that the host selects .NET 11 and that `dotnet --list-runtimes` lists x64 versions of
+`Microsoft.NETCore.App`, `Microsoft.WindowsDesktop.App` and `Microsoft.AspNetCore.App` at 11.0.x.
+The setting in `ce.runtimeconfig.json` applies to every managed plugin in that installation. Check the
+[host compatibility guide](https://cheatenginenet.github.io/docs/compatibility/) and the
 [live-plugin guide](tests/CheatEngine.SDK.LivePlugin/README.md#run-it-in-cheat-engine).
 
 A NativeAOT plugin DLL is not a supported profile: Cheat Engine unloads a plugin with `FreeLibrary`, which .NET does
@@ -55,7 +56,7 @@ Create a class library and add the package:
 ```powershell
 dotnet new classlib -n MyPlugin -f net11.0
 cd MyPlugin
-dotnet add package CheatEngine.SDK --prerelease
+dotnet add package CheatEngine.SDK
 ```
 
 Set `<PlatformTarget>x64</PlatformTarget>` and `<AllowUnsafeBlocks>true</AllowUnsafeBlocks>` in the project file. A

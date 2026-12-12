@@ -89,12 +89,12 @@ public sealed class LuaUniverseQualificationTests
 		LuaTest.RequireNativeLua();
 		using NativeLuaState state = new();
 		LuaState main = LuaTest.View(state);
+		// Detach reads the current state's registry. Both native states must outlive the runtime scope.
+		using NativeLuaState replacementState = new();
+		LuaState replacementMain = LuaTest.View(replacementState);
 		// ObservePostResetWorkerCore below acquires a Lua operation from a real worker thread.
 		using RuntimeScope scope = new(state, admitWorkerThreads: true);
 		using RootedCoroutine worker = RootedCoroutine.Create(main);
-		using NativeLuaState replacementState = new();
-		LuaState replacementMain = LuaTest.View(replacementState);
-		using RootedCoroutine replacementWorker = RootedCoroutine.Create(replacementMain);
 		main.PushString("before reset"u8);
 		LuaRef reference = main.CreateRef();
 		Assert.True(
@@ -105,7 +105,7 @@ public sealed class LuaUniverseQualificationTests
 
 		using (LuaRuntime.BeginStateReset())
 		{
-			HostDouble.SetStateForCurrentThread(replacementWorker.State.Handle);
+			HostDouble.SetStateForCurrentThread(replacementMain.Handle);
 		}
 
 		LuaStateIdentity after = LuaRuntime.CurrentStateIdentity;
@@ -115,6 +115,7 @@ public sealed class LuaUniverseQualificationTests
 		Assert.False(reference.IsCurrent);
 		Assert.True(callback.IsReleased);
 		Assert.False(callback.IsCurrent);
+		using RootedCoroutine replacementWorker = RootedCoroutine.Create(replacementMain);
 		PostResetWorkerObservation observation = ObservePostResetWorker(replacementWorker, reference, callback);
 
 		Assert.Null(observation.Failure);

@@ -9,6 +9,9 @@
 
   <ItemGroup>
     <Using Include="System.Xml.Linq"/>
+    <!-- SDK 11 builds both shipping targets. Select the net10.0 leg for this test host, even in a reused checkout. -->
+    <AssemblyMetadata Include="ShippingOutputSuffix" Value="_net10.0"
+                      Condition="$([MSBuild]::VersionGreaterThanOrEquals('$(NETCoreSdkVersion)', '11.0.100'))"/>
   </ItemGroup>
 
   <ItemGroup>

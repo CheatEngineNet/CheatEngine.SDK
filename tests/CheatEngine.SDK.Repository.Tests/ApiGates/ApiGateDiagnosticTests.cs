@@ -18,9 +18,8 @@ namespace CheatEngine.SDK.Repository.Tests.ApiGates;
 ///     to one namespace it has a <c>ProjectReference</c> to. This project has none, by design (its own top-of-file
 ///     comment: it only reads committed files and never builds, packs or restores), so it cannot reflect over a
 ///     referenced assembly. Instead it loads the shipping assemblies' own build output with
-///     <see cref="Assembly.LoadFrom(string)" /> from <c>artifacts/bin/CheatEngine.SDK/&lt;configuration&gt;</c> — the one
-///     folder <c>src/CheatEngine.SDK</c> copies every <c>libs/</c> assembly into (its csproj comment "Libraries embedded
-///     under lib/net10.0") alongside its own — which the solution build that runs before this test module (shared
+///     <see cref="Assembly.LoadFrom(string)" /> from the matching net10.0 output of <c>src/CheatEngine.SDK</c>.
+///     That folder also contains every library the SDK packs. The solution build before this test module (shared
 ///     contracts section 1.8: build, then pack, then test) has already populated. This is still a from-disk load, never
 ///     a compile-time reference, so the "no ProjectReference" design holds; unlike a source-text scan it cannot be
 ///     fooled by a documentation example or a comment, and it sees exactly what the compiler bound.
@@ -148,7 +147,10 @@ public sealed class ApiGateDiagnosticTests
 	private static List<Assembly> LoadShippingAssemblies()
 	{
 		string configuration = new DirectoryInfo(AppContext.BaseDirectory).Name;
-		string directory = Path.Combine(RepositoryRoot.Path, "artifacts", "bin", "CheatEngine.SDK", configuration);
+		string suffix = typeof(ApiGateDiagnosticTests).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
+			.SingleOrDefault(attribute =>
+				string.Equals(attribute.Key, "ShippingOutputSuffix", StringComparison.Ordinal))?.Value ?? string.Empty;
+		string directory = Path.Combine(RepositoryRoot.Path, "artifacts", "bin", "CheatEngine.SDK", configuration + suffix);
 		if (!Directory.Exists(directory))
 		{
 			throw new InvalidOperationException(
@@ -162,6 +164,11 @@ public sealed class ApiGateDiagnosticTests
 					 SearchOption.TopDirectoryOnly))
 		{
 			assemblies.Add(Assembly.LoadFrom(dll));
+		}
+
+		if (assemblies.Count == 0)
+		{
+			throw new InvalidOperationException($"No SDK assemblies in '{RepositoryRoot.ToRelative(directory)}'.");
 		}
 
 		return assemblies;

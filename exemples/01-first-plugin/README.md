@@ -90,13 +90,24 @@ public sealed class HelloPlugin : CheatEnginePlugin
         var registration = Commands.TryRegisterLuaFunctions(operation.State);
         if (!registration.IsSuccess)
         {
-            _ = registration.Lease?.ReleaseWithOutcome(operation.State);
-            throw new InvalidOperationException(registration.Kind.ToString());
+            var cleanup = registration.Lease?.ReleaseWithOutcome(operation.State);
+            throw new InvalidOperationException(
+                $"Cannot register greet ({registration.Kind}, {registration.Failure}). " +
+                $"Rollback {registration.Rollback.Kind}, cleanup {cleanup?.Kind}, " +
+                $"unconfirmed entries {cleanup?.RemainingCount ?? 0}.");
         }
         _commands = registration.Lease;
     }
 
-    protected override void OnDisable() => _commands?.Dispose();
+    protected override void OnDisable()
+    {
+        var cleanup = _commands?.ReleaseWithOutcome();
+        _commands = null;
+        if (cleanup is { RemainingCount: > 0 } or { IsComplete: false })
+        {
+            System.Diagnostics.Trace.TraceWarning($"Cleanup of greet was incomplete ({cleanup.Value.Kind}).");
+        }
+    }
 }
 
 internal static partial class Commands

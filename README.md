@@ -63,6 +63,13 @@ Set `<PlatformTarget>x64</PlatformTarget>` and `<AllowUnsafeBlocks>true</AllowUn
 `[LuaFunction]` export needs the explicit unsafe opt-in for its generated registration thunk; the package supplies the
 dynamic-loading default and copies its bundled Lua bridge into the plugin output on Windows.
 
+## API compatibility
+
+Both framework targets include XML documentation for IntelliSense. Existing .NET 10 projects can keep their target.
+The .NET 11 update introduces no new deprecations. If you see [CESDK7001](analyzers/docs/CESDK7001.md),
+replace `PointerSize.FromArchitecture` with `TargetArchitectureObservation.ConfiguredPointerSize` for the
+configured width or `TargetArchitectureObservation.Bitness` for the target bitness. The old method remains callable.
+
 ## Quick start
 
 Replace the generated class with a plugin class and a Lua-callable method:
@@ -87,13 +94,24 @@ public sealed class HelloPlugin : CheatEnginePlugin
         var registration = Commands.TryRegisterLuaFunctions(operation.State);
         if (!registration.IsSuccess)
         {
-            _ = registration.Lease?.ReleaseWithOutcome(operation.State);
-            throw new InvalidOperationException(registration.Kind.ToString());
+            var cleanup = registration.Lease?.ReleaseWithOutcome(operation.State);
+            throw new InvalidOperationException(
+                $"Cannot register greet ({registration.Kind}, {registration.Failure}). " +
+                $"Rollback {registration.Rollback.Kind}, cleanup {cleanup?.Kind}, " +
+                $"unconfirmed entries {cleanup?.RemainingCount ?? 0}.");
         }
         _commands = registration.Lease;
     }
 
-    protected override void OnDisable() => _commands?.Dispose();
+    protected override void OnDisable()
+    {
+        var cleanup = _commands?.ReleaseWithOutcome();
+        _commands = null;
+        if (cleanup is { RemainingCount: > 0 } or { IsComplete: false })
+        {
+            System.Diagnostics.Trace.TraceWarning($"Cleanup of greet was incomplete ({cleanup.Value.Kind}).");
+        }
+    }
 }
 
 internal static partial class Commands

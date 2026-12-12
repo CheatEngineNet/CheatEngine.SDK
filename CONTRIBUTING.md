@@ -169,6 +169,10 @@ rules and their fixes.
   published 1.0.0 package, and `PublicAPI.Unshipped.txt`, the delta. A public API change updates
   `PublicAPI.Unshipped.txt` in the same commit (RS0016 and RS0017 fail the build otherwise). `PublicAPI.Shipped.txt`
   changes only at a release.
+- Preserve shipped signatures and behavior when adding a replacement. Document parameters, results, errors and
+  ownership in XML. For a planned deprecation, name the replacement in the XML summary and changelog, provide a
+  migration example, and check existing consumers with warnings as errors before introducing a warning-only
+  `[Obsolete]` diagnostic with a stable ID and help link. Keep the old implementation callable until a major release.
 - Every pack is validated against CheatEngine.SDK 1.0.0. An intentional break is declared in
   `src/CheatEngine.SDK/CompatibilitySuppressions.xml`, with its `*REMOVED*` line and a CHANGELOG entry. The file is
   regenerated locally by the maintainer who integrates the change, never by CI.

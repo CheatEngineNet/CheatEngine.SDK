@@ -20,7 +20,8 @@ namespace CheatEngine.SDK.Engine.Values;
 /// </remarks>
 public static class LuaSequence
 {
-	/// <param name="state">The state.</param>
+	/// <summary>Provides zero-based access to sequences on the current Lua stack.</summary>
+	/// <param name="state">The Lua state whose stack contains the sequence.</param>
 	extension(LuaState state)
 	{
 		/// <summary>

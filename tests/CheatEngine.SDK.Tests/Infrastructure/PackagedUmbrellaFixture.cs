@@ -663,8 +663,11 @@ public sealed class PackagedUmbrellaFixture : IAsyncLifetime
 		ProcessResult selectedSdk = await ProcessRunner.RunAsync("dotnet", "--version", tempRoot, BuildTimeout)
 			.ConfigureAwait(false);
 		EnsureSucceeded(selectedSdk, "dotnet --version", tempRoot);
-		ExpectNet11Assets = PackageOrigin == UmbrellaPackageOrigin.Prebuilt || selectedSdk.StandardOutput.Trim().StartsWith("11.", StringComparison.Ordinal);
-		if (selectedSdk.StandardOutput.Trim().StartsWith("11.", StringComparison.Ordinal))
+		bool usingSdk11 = selectedSdk.StandardOutput.Trim().StartsWith("11.", StringComparison.Ordinal);
+		// Both CI legs consume the dual-target Release package. A local SDK 10 pack can be single-target.
+		ExpectNet11Assets = usingSdk11 || string.Equals(Environment.GetEnvironmentVariable("CI"), "true", StringComparison.OrdinalIgnoreCase)
+			|| PackageEntries.Any(static entry => entry.StartsWith("lib/net11.0/", StringComparison.Ordinal));
+		if (usingSdk11)
 		{
 			ThrowawayConsumer net11Consumer = ThrowawayConsumer.Create(tempRoot, "Net11Consumer", PackageVersion,
 				feedDirectory, new ThrowawayConsumer.CreateOptions

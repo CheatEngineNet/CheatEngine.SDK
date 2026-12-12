@@ -71,13 +71,15 @@
     <File Path="analyzers/docs/CESDK5010.md"/>
     <File Path="analyzers/docs/CESDK5011.md"/>
   </Folder>
-  <Folder Name="/libs/">
-    <Project Path="libs/CheatEngine.SDK.Abi/CheatEngine.SDK.Abi.csproj"/>
-    <Project Path="libs/CheatEngine.SDK.Annotations/CheatEngine.SDK.Annotations.csproj"/>
-    <Project Path="libs/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj"/>
-    <Project Path="libs/CheatEngine.SDK.Hosting/CheatEngine.SDK.Hosting.csproj"/>
-    <Project Path="libs/CheatEngine.SDK.Lua.Interop/CheatEngine.SDK.Lua.Interop.csproj"/>
-    <Project Path="libs/CheatEngine.SDK.Lua/CheatEngine.SDK.Lua.csproj"/>
+  <Folder Name="/src/">
+    <Project Path="src/CheatEngine.SDK.Abi/CheatEngine.SDK.Abi.csproj"/>
+    <Project Path="src/CheatEngine.SDK.Annotations/CheatEngine.SDK.Annotations.csproj"/>
+    <Project Path="src/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj"/>
+    <Project Path="src/CheatEngine.SDK.Hosting/CheatEngine.SDK.Hosting.csproj"/>
+    <Project Path="src/CheatEngine.SDK.Lua.Interop/CheatEngine.SDK.Lua.Interop.csproj"/>
+    <Project Path="src/CheatEngine.SDK.Lua/CheatEngine.SDK.Lua.csproj"/>
+    <File Path="src/CheatEngine.SDK/build/CheatEngine.SDK.props"/>
+    <Project Path="src/CheatEngine.SDK/CheatEngine.SDK.csproj"/>
   </Folder>
   <Folder Name="/source-generators/">
     <Project
@@ -90,10 +92,6 @@
       Path="source-generators/CheatEngine.SDK.SourceGenerators.LuaBindings/CheatEngine.SDK.SourceGenerators.LuaBindings.csproj"/>
     <Project
       Path="source-generators/CheatEngine.SDK.SourceGenerators.Shared/CheatEngine.SDK.SourceGenerators.Shared.csproj"/>
-  </Folder>
-  <Folder Name="/src/">
-    <File Path="src/CheatEngine.SDK/build/CheatEngine.SDK.props"/>
-    <Project Path="src/CheatEngine.SDK/CheatEngine.SDK.csproj"/>
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/CheatEngine.SDK.Abi.Tests/CheatEngine.SDK.Abi.Tests.csproj"/>
@@ -142,76 +140,76 @@
     <Project Path="tests/CheatEngine.SDK.Tests/CheatEngine.SDK.Tests.csproj"/>
     <Project Path="tests/CheatEngine.SDK.Tests.Shared/CheatEngine.SDK.Tests.Shared.csproj"/>
   </Folder>
-  <Folder Name="/exemples/">
-    <File Path="exemples/README.md"/>
+  <Folder Name="/samples/">
+    <File Path="samples/README.md"/>
   </Folder>
-  <Folder Name="/exemples/01-first-plugin/">
-    <File Path="exemples/01-first-plugin/README.md"/>
+  <Folder Name="/samples/01-first-plugin/">
+    <File Path="samples/01-first-plugin/README.md"/>
   </Folder>
-  <Folder Name="/exemples/02-lua-functions/">
-    <File Path="exemples/02-lua-functions/README.md"/>
+  <Folder Name="/samples/02-lua-functions/">
+    <File Path="samples/02-lua-functions/README.md"/>
   </Folder>
-  <Folder Name="/exemples/03-calling-cheat-engine/">
-    <File Path="exemples/03-calling-cheat-engine/README.md"/>
+  <Folder Name="/samples/03-calling-cheat-engine/">
+    <File Path="samples/03-calling-cheat-engine/README.md"/>
   </Folder>
-  <Folder Name="/exemples/04-memory/">
-    <File Path="exemples/04-memory/README.md"/>
+  <Folder Name="/samples/04-memory/">
+    <File Path="samples/04-memory/README.md"/>
   </Folder>
-  <Folder Name="/exemples/05-aob-scans/">
-    <File Path="exemples/05-aob-scans/README.md"/>
+  <Folder Name="/samples/05-aob-scans/">
+    <File Path="samples/05-aob-scans/README.md"/>
   </Folder>
-  <Folder Name="/exemples/06-value-scans/">
-    <File Path="exemples/06-value-scans/README.md"/>
+  <Folder Name="/samples/06-value-scans/">
+    <File Path="samples/06-value-scans/README.md"/>
   </Folder>
-  <Folder Name="/exemples/07-address-list/">
-    <File Path="exemples/07-address-list/README.md"/>
+  <Folder Name="/samples/07-address-list/">
+    <File Path="samples/07-address-list/README.md"/>
   </Folder>
-  <Folder Name="/exemples/08-running-lua/">
-    <File Path="exemples/08-running-lua/README.md"/>
+  <Folder Name="/samples/08-running-lua/">
+    <File Path="samples/08-running-lua/README.md"/>
   </Folder>
-  <Folder Name="/exemples/09-main-thread/">
-    <File Path="exemples/09-main-thread/README.md"/>
+  <Folder Name="/samples/09-main-thread/">
+    <File Path="samples/09-main-thread/README.md"/>
   </Folder>
-  <Folder Name="/exemples/10-logging-and-errors/">
-    <File Path="exemples/10-logging-and-errors/README.md"/>
+  <Folder Name="/samples/10-logging-and-errors/">
+    <File Path="samples/10-logging-and-errors/README.md"/>
   </Folder>
-  <Folder Name="/exemples/11-diagnostics/">
-    <File Path="exemples/11-diagnostics/README.md"/>
+  <Folder Name="/samples/11-diagnostics/">
+    <File Path="samples/11-diagnostics/README.md"/>
   </Folder>
-  <Folder Name="/exemples/12-trainer/">
-    <File Path="exemples/12-trainer/README.md"/>
+  <Folder Name="/samples/12-trainer/">
+    <File Path="samples/12-trainer/README.md"/>
   </Folder>
-  <Folder Name="/exemples/api/">
-    <File Path="exemples/api/README.md"/>
+  <Folder Name="/samples/api/">
+    <File Path="samples/api/README.md"/>
   </Folder>
-  <Folder Name="/exemples/recipes/">
-    <File Path="exemples/recipes/README.md"/>
+  <Folder Name="/samples/recipes/">
+    <File Path="samples/recipes/README.md"/>
   </Folder>
-  <Folder Name="/exemples/recipes/assembly/">
-    <File Path="exemples/recipes/assembly/README.md"/>
+  <Folder Name="/samples/recipes/assembly/">
+    <File Path="samples/recipes/assembly/README.md"/>
   </Folder>
-  <Folder Name="/exemples/recipes/cheat-tables/">
-    <File Path="exemples/recipes/cheat-tables/README.md"/>
+  <Folder Name="/samples/recipes/cheat-tables/">
+    <File Path="samples/recipes/cheat-tables/README.md"/>
   </Folder>
-  <Folder Name="/exemples/recipes/dbvm/">
-    <File Path="exemples/recipes/dbvm/README.md"/>
+  <Folder Name="/samples/recipes/dbvm/">
+    <File Path="samples/recipes/dbvm/README.md"/>
   </Folder>
-  <Folder Name="/exemples/recipes/debugger/">
-    <File Path="exemples/recipes/debugger/README.md"/>
+  <Folder Name="/samples/recipes/debugger/">
+    <File Path="samples/recipes/debugger/README.md"/>
   </Folder>
-  <Folder Name="/exemples/recipes/injection/">
-    <File Path="exemples/recipes/injection/README.md"/>
+  <Folder Name="/samples/recipes/injection/">
+    <File Path="samples/recipes/injection/README.md"/>
   </Folder>
-  <Folder Name="/exemples/recipes/processes/">
-    <File Path="exemples/recipes/processes/README.md"/>
+  <Folder Name="/samples/recipes/processes/">
+    <File Path="samples/recipes/processes/README.md"/>
   </Folder>
-  <Folder Name="/exemples/recipes/speed-and-hashing/">
-    <File Path="exemples/recipes/speed-and-hashing/README.md"/>
+  <Folder Name="/samples/recipes/speed-and-hashing/">
+    <File Path="samples/recipes/speed-and-hashing/README.md"/>
   </Folder>
-  <Folder Name="/exemples/recipes/structures/">
-    <File Path="exemples/recipes/structures/README.md"/>
+  <Folder Name="/samples/recipes/structures/">
+    <File Path="samples/recipes/structures/README.md"/>
   </Folder>
-  <Folder Name="/exemples/recipes/symbols/">
-    <File Path="exemples/recipes/symbols/README.md"/>
+  <Folder Name="/samples/recipes/symbols/">
+    <File Path="samples/recipes/symbols/README.md"/>
   </Folder>
 </Solution>

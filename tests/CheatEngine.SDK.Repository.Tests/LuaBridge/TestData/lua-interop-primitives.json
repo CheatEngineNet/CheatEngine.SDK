@@ -26,17 +26,17 @@
   "productionExceptions": [
     {
       "member": "lua_pushcclosure",
-      "file": "libs/CheatEngine.SDK.Lua/State/LuaState.Callbacks.cs",
+      "file": "src/CheatEngine.SDK.Lua/State/LuaState.Callbacks.cs",
       "justification": "PushUncheckedFunction pushes a light C function (zero upvalues) in the statement right after lua_checkstack(Pointer, 1) succeeded; LuaDirectApiBoundaryGuardTests pins that exact shape."
     },
     {
       "member": "lua_tolstring",
-      "file": "libs/CheatEngine.SDK.Lua/Calls/LuaError.cs",
+      "file": "src/CheatEngine.SDK.Lua/Calls/LuaError.cs",
       "justification": "FromStack reads the error value with lua_tolstring only in its LuaType.String case, so a string is returned as is and nothing is allocated."
     },
     {
       "member": "lua_tolstring",
-      "file": "libs/CheatEngine.SDK.Lua/State/LuaState.Read.cs",
+      "file": "src/CheatEngine.SDK.Lua/State/LuaState.Read.cs",
       "justification": "TryReadUtf8 returns false unless lua_type is LUA_TSTRING, so a string is returned as is, nothing is allocated and the stack slot is never rewritten."
     }
   ],

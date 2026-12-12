@@ -1,4 +1,4 @@
-// Banned APIs for the shipping net10.0 assemblies (src/, libs/), wired in eng/Shipping.props. Every use is RS0030.
+// Banned APIs for the shipping net10.0 assemblies (src/), wired in eng/Shipping.props. Every use is RS0030.
 // Format: <documentation comment ID>;<message>. An entry that does not resolve is silently ignored.
 
 // Delegate marshalling: thunks allocate, need rooting and break under Native AOT.

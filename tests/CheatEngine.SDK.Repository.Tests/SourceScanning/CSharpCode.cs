@@ -13,7 +13,7 @@ namespace CheatEngine.SDK.Repository.Tests.SourceScanning;
 ///     <c>LuaApi</c> call in <c>$"{LuaApi.lua_gettop(state)}"</c>, is invisible to every scan built on this class.
 ///     Second, a non-raw interpolated string whose hole contains its own string literal (<c>$"{Name("x")}"</c>) ends at
 ///     the first nested quote, so the rest of that line is split at the wrong places. The first shape does not occur in
-///     <c>libs/**</c> today. The second occurs once, in an error message of <c>LuaApi</c>, where the mis-split stays on
+///     <c>src/**</c> today. The second occurs once, in an error message of <c>LuaApi</c>, where the mis-split stays on
 ///     that line and exposes no identifier a rule looks for. A rule that must see such uses needs a Roslyn-based scan.
 /// </remarks>
 internal static class CSharpCode

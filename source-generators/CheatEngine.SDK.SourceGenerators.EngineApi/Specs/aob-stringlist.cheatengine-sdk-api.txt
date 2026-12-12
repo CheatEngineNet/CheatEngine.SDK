@@ -6,7 +6,7 @@
 #
 # AOBScan returns a caller-owned StringList object. The current EngineApi grammar deliberately has no host-object
 # result kind or ownership declaration, therefore no scalar entry is emitted from this manifest. The manual bindings
-# in libs/CheatEngine.SDK.Engine/Scanning/Aob and Objects/StringList*.cs own the vertical slice until the object-result
+# in src/CheatEngine.SDK.Engine/Scanning/Aob and Objects/StringList*.cs own the vertical slice until the object-result
 # grammar and collision diagnostics are implemented. Keep this header so the future generated file has one owner.
 
 namespace: CheatEngine.SDK.Engine.Generated

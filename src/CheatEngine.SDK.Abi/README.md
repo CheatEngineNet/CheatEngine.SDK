@@ -100,7 +100,7 @@ classic records in this assembly (the internal 144-byte `ExportedFunctionsPrefix
 layouts and source-contract code, never a way for a managed plugin to reach a classic slot.
 `AbiRouteSeparationTests.Managed_exports_are_never_converted_to_the_classic_prefix` and
 `AbiRouteSeparationTests.Only_the_classic_dispatcher_and_readers_consume_the_prefix`
-(`tests/CheatEngine.SDK.Repository.Tests/Abi/`) enforce the separation in `libs/**`. The 159-slot classic table itself
+(`tests/CheatEngine.SDK.Repository.Tests/Abi/`) enforce the separation in `src/**`. The 159-slot classic table itself
 — its authority, mirrors and divergences from the C and Pascal kits — is committed test data, never a top-level
 `docs/` page: `tests/CheatEngine.SDK.Repository.Tests/Abi/TestData/classic-slot-registry.json`, read only by
 `ClassicSlotRegistryDocumentTests` and `ClassicSlotRegistryPrefixTests`.

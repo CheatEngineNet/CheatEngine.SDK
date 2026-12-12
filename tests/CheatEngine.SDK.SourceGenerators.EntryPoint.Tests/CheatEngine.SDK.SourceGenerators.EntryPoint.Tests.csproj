@@ -13,13 +13,13 @@
       Real contract, used only by Generator/RealAssemblyCompilationTests.cs. Every other test compiles against
       ContractStubs, which expose instrumentation the real PluginHost does not.
     -->
-    <ProjectReference Include="../../libs/CheatEngine.SDK.Annotations/CheatEngine.SDK.Annotations.csproj"/>
-    <ProjectReference Include="../../libs/CheatEngine.SDK.Hosting/CheatEngine.SDK.Hosting.csproj"/>
+    <ProjectReference Include="../../src/CheatEngine.SDK.Annotations/CheatEngine.SDK.Annotations.csproj"/>
+    <ProjectReference Include="../../src/CheatEngine.SDK.Hosting/CheatEngine.SDK.Hosting.csproj"/>
     <!--
       Used only by the parity test in Generator/NominalOutputTests.cs, which checks the generator's ManagedEntryPointNames
       (from CheatEngine.SDK.SourceGenerators.Shared) against CheatEngine.SDK.Abi.Managed.ManagedEntryPoint.
     -->
-    <ProjectReference Include="../../libs/CheatEngine.SDK.Abi/CheatEngine.SDK.Abi.csproj"/>
+    <ProjectReference Include="../../src/CheatEngine.SDK.Abi/CheatEngine.SDK.Abi.csproj"/>
   </ItemGroup>
 
 </Project>

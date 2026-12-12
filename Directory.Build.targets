@@ -41,7 +41,7 @@
   -->
   <Target Name="CheatEngineSdkRequirePublicApiFiles"
           BeforeTargets="BeforeBuild"
-          Condition="$(_CheatEngineSdkFolder.StartsWith('libs/'))">
+          Condition="$(_CheatEngineSdkFolder.StartsWith('src/')) and '$(MSBuildProjectName)' != 'CheatEngine.SDK'">
     <Error Condition="!Exists('$(MSBuildProjectDirectory)/PublicAPI.Shipped.txt') or !Exists('$(MSBuildProjectDirectory)/PublicAPI.Unshipped.txt')"
            Code="CESDK9003"
            Text="$(MSBuildProjectName) needs PublicAPI.Shipped.txt and PublicAPI.Unshipped.txt next to its project file: every shipping library tracks its public API."/>

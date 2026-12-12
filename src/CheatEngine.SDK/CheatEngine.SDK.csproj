@@ -67,12 +67,12 @@
 
   <!-- PrivateAssets="all" keeps the embedded libraries out of the nuspec dependency group, so no phantom CheatEngine.SDK.Lua package is ever resolved. -->
   <ItemGroup Label="Libraries embedded under each target framework">
-    <ProjectReference Include="../../libs/CheatEngine.SDK.Abi/CheatEngine.SDK.Abi.csproj" PrivateAssets="all"/>
-    <ProjectReference Include="../../libs/CheatEngine.SDK.Annotations/CheatEngine.SDK.Annotations.csproj" PrivateAssets="all"/>
-    <ProjectReference Include="../../libs/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj" PrivateAssets="all"/>
-    <ProjectReference Include="../../libs/CheatEngine.SDK.Hosting/CheatEngine.SDK.Hosting.csproj" PrivateAssets="all"/>
-    <ProjectReference Include="../../libs/CheatEngine.SDK.Lua.Interop/CheatEngine.SDK.Lua.Interop.csproj" PrivateAssets="all"/>
-    <ProjectReference Include="../../libs/CheatEngine.SDK.Lua/CheatEngine.SDK.Lua.csproj" PrivateAssets="all"/>
+    <ProjectReference Include="../CheatEngine.SDK.Abi/CheatEngine.SDK.Abi.csproj" PrivateAssets="all"/>
+    <ProjectReference Include="../CheatEngine.SDK.Annotations/CheatEngine.SDK.Annotations.csproj" PrivateAssets="all"/>
+    <ProjectReference Include="../CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj" PrivateAssets="all"/>
+    <ProjectReference Include="../CheatEngine.SDK.Hosting/CheatEngine.SDK.Hosting.csproj" PrivateAssets="all"/>
+    <ProjectReference Include="../CheatEngine.SDK.Lua.Interop/CheatEngine.SDK.Lua.Interop.csproj" PrivateAssets="all"/>
+    <ProjectReference Include="../CheatEngine.SDK.Lua/CheatEngine.SDK.Lua.csproj" PrivateAssets="all"/>
   </ItemGroup>
 
   <!--

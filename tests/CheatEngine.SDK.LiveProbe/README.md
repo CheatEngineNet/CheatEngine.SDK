@@ -104,7 +104,7 @@ actually threw. The runner writes and deletes the file in the bundle folder; it 
 defines `LIVEPROBE_NON_ASCII_NAME`, and the bootstrap then registers the name `CheatEngine.SDK Live Probe é 日本` (one
 Latin-1 character and two characters outside code page 1252). It settles, by observation, whether Cheat Engine 7.7
 decodes the name the SDK converts to the process ANSI code page ([
-`AnsiNameBuffer`](../../libs/CheatEngine.SDK.Hosting/Bootstrap/AnsiNameBuffer.cs)). The default build keeps the ASCII
+`AnsiNameBuffer`](../../src/CheatEngine.SDK.Hosting/Bootstrap/AnsiNameBuffer.cs)). The default build keeps the ASCII
 name `CheatEngine.SDK CE 7.7 Live Probe`. The switch writes to the same output folder, so rebuild without it afterwards.
 
 ## Build and load

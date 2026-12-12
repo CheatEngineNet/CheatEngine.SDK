@@ -239,13 +239,11 @@ public readonly struct Address :
 		foreach (byte b in digits)
 		{
 			int digit = HexDigitValue(b);
-			if (digit < 0 || value >> 60 != 0)
+			if (!TryAppendHexDigit(ref value, digit))
 			{
 				address = default;
 				return false;
 			}
-
-			value = (value << 4) | (uint) digit;
 		}
 
 		address = new Address(value);
@@ -277,13 +275,11 @@ public readonly struct Address :
 		foreach (char c in digits)
 		{
 			int digit = c <= 0x7F ? HexDigitValue((byte) c) : -1;
-			if (digit < 0 || value >> 60 != 0)
+			if (!TryAppendHexDigit(ref value, digit))
 			{
 				address = default;
 				return false;
 			}
-
-			value = (value << 4) | (uint) digit;
 		}
 
 		address = new Address(value);
@@ -551,6 +547,17 @@ public readonly struct Address :
 	private static bool IsAsciiWhitespace(byte b)
 	{
 		return b is (byte) ' ' or (byte) '\t' or (byte) '\n' or (byte) '\r' or (byte) '\f' or (byte) '\v';
+	}
+
+	private static bool TryAppendHexDigit(ref ulong value, int digit)
+	{
+		if (digit < 0 || value >> 60 != 0)
+		{
+			return false;
+		}
+
+		value = (value << 4) | (uint) digit;
+		return true;
 	}
 
 	private static int HexDigitValue(byte b)

@@ -14,11 +14,11 @@ public sealed partial class RuntimeCapabilitySpecTests
 	private const string SpecPath =
 		"source-generators/CheatEngine.SDK.SourceGenerators.EngineApi/Specs/runtime-capabilities.cheatengine-sdk-api.txt";
 
-	private const string EngineProjectPath = "libs/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj";
+	private const string EngineProjectPath = "src/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj";
 
-	private const string TargetBackendPath = "libs/CheatEngine.SDK.Engine/Runtime/TargetBackend.cs";
+	private const string TargetBackendPath = "src/CheatEngine.SDK.Engine/Runtime/TargetBackend.cs";
 
-	private const string EngineReadmePath = "libs/CheatEngine.SDK.Engine/README.md";
+	private const string EngineReadmePath = "src/CheatEngine.SDK.Engine/README.md";
 
 	/// <summary>
 	///     The read-only globals the runtime observations may call (the allowlist of

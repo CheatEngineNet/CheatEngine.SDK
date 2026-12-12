@@ -20,10 +20,10 @@ public sealed partial class AbiRouteSeparationTests
 	/// <summary>The declaration of the prefix and the only code allowed to consume it.</summary>
 	private static readonly string[] PrefixConsumers =
 	[
-		"libs/CheatEngine.SDK.Abi/Native/ExportedFunctionsPrefix.cs",
-		"libs/CheatEngine.SDK.Abi/Native/ClassicDebugEventDispatcher.cs",
-		"libs/CheatEngine.SDK.Abi/Native/ClassicExportedFunctionsPrefixReader.cs",
-		"libs/CheatEngine.SDK.Abi/Native/ClassicExportedFunctionsSlotReader.cs"
+		"src/CheatEngine.SDK.Abi/Native/ExportedFunctionsPrefix.cs",
+		"src/CheatEngine.SDK.Abi/Native/ClassicDebugEventDispatcher.cs",
+		"src/CheatEngine.SDK.Abi/Native/ClassicExportedFunctionsPrefixReader.cs",
+		"src/CheatEngine.SDK.Abi/Native/ClassicExportedFunctionsSlotReader.cs"
 	];
 
 	[Fact]
@@ -58,11 +58,11 @@ public sealed partial class AbiRouteSeparationTests
 		];
 
 		Assert.All(consumers, file => Assert.Contains(file, PrefixConsumers, StringComparer.Ordinal));
-		Assert.Contains("libs/CheatEngine.SDK.Abi/Native/ClassicDebugEventDispatcher.cs", consumers,
+		Assert.Contains("src/CheatEngine.SDK.Abi/Native/ClassicDebugEventDispatcher.cs", consumers,
 			StringComparer.Ordinal);
 		Assert.All(PrefixConsumers, file => Assert.True(RepositoryDocument.Exists(file), $"{file} no longer exists."));
 		Assert.DoesNotContain(consumers,
-			static file => file.StartsWith("libs/CheatEngine.SDK.Hosting/", StringComparison.Ordinal));
+			static file => file.StartsWith("src/CheatEngine.SDK.Hosting/", StringComparison.Ordinal));
 	}
 
 	[Fact]
@@ -86,7 +86,7 @@ public sealed partial class AbiRouteSeparationTests
 	private static IEnumerable<(string File, string Code)> ProductionCode()
 	{
 		return RepositoryRoot.EnumerateSourceFiles("*.cs")
-			.Where(static file => file.StartsWith("libs/", StringComparison.Ordinal))
+			.Where(static file => file.StartsWith("src/", StringComparison.Ordinal))
 			.Order(StringComparer.Ordinal)
 			.Select(static file => (file, CSharpCode.BlankCommentsAndLiterals(
 				File.ReadAllText(RepositoryDocument.Absolute(file), Encoding.UTF8))));

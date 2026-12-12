@@ -17,7 +17,7 @@ namespace CheatEngine.SDK.Abi.Tests.Support;
 ///         <c>TPluginDotNetInitResult</c> L29-36 packed, <c>TExportedFunctionsDotNetV1</c> L38-45,
 ///         <c>TPlugin0_SelectedRecord</c> L726-735, <c>TExportedFunctions5</c> L47-226), the C header
 ///         <c>cepluginsdk.h</c> for the registration records and <c>REGISTERMODIFICATIONINFO</c>, and the x64 natural
-///         alignment rule; see <c>libs/CheatEngine.SDK.Abi/README.md</c>. The <c>PluginType0Record</c> rows are identical
+///         alignment rule; see <c>src/CheatEngine.SDK.Abi/README.md</c>. The <c>PluginType0Record</c> rows are identical
 ///         to the host
 ///         type table of the audit's annex 05 (the oracle of <c>Native.SelectedRecordOracleTests</c>).
 ///     </para>

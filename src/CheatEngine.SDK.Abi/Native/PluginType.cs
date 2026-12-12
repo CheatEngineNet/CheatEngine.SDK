@@ -17,7 +17,7 @@ namespace CheatEngine.SDK.Abi.Native;
 ///     </para>
 ///     <para>
 ///         Classic native load path only; not a supported CheatEngine.SDK profile (a NativeAOT plugin DLL cannot be
-///         unloaded by Cheat Engine, see <c>libs/CheatEngine.SDK.Abi/README.md</c>). A managed plugin has no
+///         unloaded by Cheat Engine, see <c>src/CheatEngine.SDK.Abi/README.md</c>). A managed plugin has no
 ///         <c>RegisterFunction</c> slot. The registry's <c>callbackCategories</c> keep values, contexts and host forms of
 ///         all nine members in lockstep with this enumeration.
 ///     </para>

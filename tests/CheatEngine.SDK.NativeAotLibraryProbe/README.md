@@ -13,7 +13,7 @@ export surface is known exactly: two deliberately non-Cheat-Engine names and not
 
 A NativeAOT publish that succeeds proves nothing about Cheat Engine: Cheat Engine unloads plugins with `FreeLibrary`,
 which .NET does not support for NativeAOT libraries, so a NativeAOT plugin DLL is not a supported profile (see the
-[NativeAOT plugin profile](../../libs/CheatEngine.SDK.Abi/README.md#nativeaot-plugin-profile-f02)). What can be
+[NativeAOT plugin profile](../../src/CheatEngine.SDK.Abi/README.md#nativeaot-plugin-profile-f02)). What can be
 checked is what such a publish exports. This probe is the controlled input of that check. It is not a plugin, has no
 `CEPlugin_*` export and does not reference the SDK shipping graph.
 

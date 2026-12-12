@@ -15,7 +15,7 @@
   <PropertyGroup Label="Quality gates">
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <!--
-      Pinned so a newer SDK band cannot add CA/IDE errors; raise together with global.json. 'latest' would follow the
+      Pinned so a newer SDK cannot add CA/IDE errors; update in a separate reviewed change. 'latest' would follow the
       SDK's own notion of the newest level, which is exactly what rollForward: disable is meant to freeze. CESDK9004
       (Directory.Build.targets) fails a project or command line that overrides the pin.
     -->
@@ -64,6 +64,7 @@
   -->
   <PropertyGroup Label="Lock files">
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <NuGetLockFilePath Condition="'$(NETCoreSdkVersion)' == '11.0.101' and Exists('$(MSBuildProjectDirectory)/packages.sdk11.lock.json')">$(MSBuildProjectDirectory)/packages.sdk11.lock.json</NuGetLockFilePath>
   </PropertyGroup>
 
   <PropertyGroup Label="Determinism and symbols">

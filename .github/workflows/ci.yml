@@ -9,8 +9,8 @@ name: CI
 #   lint, format, dependency-review, lock-files ───────────────────┴─► gate
 #
 # Artifacts (the only names this workflow may upload; WorkflowContractTests holds the list):
-#   lua-protection-bridge, classic-abi-fixture-facts   native → build-test, aot
-#   nuget-package                                      build-test (Release) → release.yml, reviewers
+#   lua-protection-bridge, classic-abi-fixture-facts   native → build-test, aot, sdk10 (bridge only)
+#   nuget-package                                      build-test (Release) → sdk10, release.yml, reviewers
 #   coverage                                           build-test (Debug) → sonda
 #   test-results-<configuration>                       build-test → reviewers
 #   test-dumps-<configuration>, binlogs-<job>[-<cfg>]  on failure only
@@ -617,11 +617,69 @@ jobs:
             CheatEngine.SDK.slnx
             tests/CheatEngine.SDK.AotProbe/CheatEngine.SDK.AotProbe.csproj
 
+  sdk10:
+    name: .NET 10 compatibility
+    needs: [ build-test ]
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # MinVer
+          persist-credentials: false
+      - name: Select .NET 10 SDK
+        run: |
+          $json = Get-Content global.json -Raw | ConvertFrom-Json
+          $json.sdk.version = '10.0.405'
+          $json.sdk.errorMessage = 'Install .NET SDK 10.0.405 with --version 10.0.405'
+          $json | ConvertTo-Json -Depth 10 | Set-Content global.json
+      - name: Setup .NET
+        uses: ./.github/actions/setup-dotnet
+        with:
+          additional-sdk: ''
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet-sdk10
+      - name: Verify isolated SDK
+        run: |
+          $sdks = @(dotnet --list-sdks)
+          if ($LASTEXITCODE -ne 0 -or $sdks.Count -ne 1 -or $sdks[0] -notmatch '^10\.0\.405\s') {
+            throw "Expected only SDK 10.0.405, found: $($sdks -join ', ')"
+          }
+      # The packaging audit compares the consumer output with the exact bridge used by the Release job.
+      - name: Use CI-built native bridge
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: lua-protection-bridge
+          path: native/cheatengine-sdk-lua-bridge/runtimes/win-x64/native
+      - name: Download SDK 11-built package
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: nuget-package
+          path: artifacts/sdk11-package
+      - name: Restore, build and test
+        run: |
+          dotnet restore CheatEngine.SDK.slnx --locked-mode
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet restore tests/CheatEngine.SDK.AotProbe/CheatEngine.SDK.AotProbe.csproj --locked-mode
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet build CheatEngine.SDK.slnx -c Debug --no-restore
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet test --solution CheatEngine.SDK.slnx -c Debug --no-build --fail-skips on --filter-not-trait Category=Packaging
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Test SDK 11 package with SDK 10
+        run: |
+          $packages = @(Get-ChildItem artifacts/sdk11-package/*.nupkg)
+          if ($packages.Count -ne 1) { throw 'Expected exactly one SDK 11-built package.' }
+          $env:CESDK_PACKAGED_UMBRELLA_NUPKG = $packages[0].FullName
+          dotnet test --project tests/CheatEngine.SDK.Tests -c Debug --no-build --fail-skips on --filter-trait Category=Packaging
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
   gate:
     name: Gate
     # always(): a failed or cancelled job must turn the required check red instead of skipping it.
     if: always()
-    needs: [ native, build-test, aot, native-host-emulator, sonda, lint, format, dependency-review, lock-files ]
+    needs: [ native, build-test, aot, native-host-emulator, sonda, lint, format, dependency-review, lock-files, sdk10 ]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions: { }

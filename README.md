@@ -9,7 +9,7 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/CheatEngineNet/CheatEngine.SDK/main-ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/CheatEngineNet/CheatEngine.SDK/actions/workflows/main-ci.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/CheatEngineNet/CheatEngine.SDK/badge)](https://scorecard.dev/viewer/?uri=github.com/CheatEngineNet/CheatEngine.SDK)
 [![NuGet](https://img.shields.io/nuget/vpre/CheatEngine.SDK?style=flat-square&logo=nuget&logoColor=white&label=NuGet)](https://www.nuget.org/packages/CheatEngine.SDK)
-[![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?style=flat-square&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/download/dotnet/10.0)
+[![.NET 11](https://img.shields.io/badge/.NET-11.0-512BD4?style=flat-square&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/download/dotnet/11.0)
 [![Windows x64](https://img.shields.io/badge/platform-Windows%20x64-0078D4?style=flat-square)](#requirements)
 [![MIT license](https://img.shields.io/badge/license-MIT-6e7781?style=flat-square)](LICENSE)
 
@@ -25,18 +25,24 @@ an independent project and is not affiliated with Cheat Engine.
 
 | Requirement   | Supported version                                                                                                      |
 |---------------|------------------------------------------------------------------------------------------------------------------------|
-| .NET SDK      | 10.0.401 or later to build a plugin; exactly 10.0.405 to build this repository (`global.json`, `rollForward: disable`) |
-| .NET runtimes | .NET 10 `Microsoft.NETCore.App`, `Microsoft.WindowsDesktop.App`, and `Microsoft.AspNetCore.App`                        |
+| .NET SDK      | 11.0.101 recommended for new plugins; 10.0.401 or later for net10.0; exactly 11.0.101 for this repository (`global.json`, `rollForward: disable`) |
+| .NET runtimes | .NET 11 frameworks for a `net11.0` plugin; .NET 10 frameworks for a `net10.0` plugin                        |
 | Cheat Engine  | 7.7                                                                                                                    |
 | Platform      | Windows x64                                                                                                            |
+
+**Using the NuGet package on .NET 10?** Keep your existing `net10.0` plugin project.
+The repository builds the package with SDK 11.0.101. CI then installs the same package in an isolated
+SDK 10.0.405 environment, builds a .NET 10 consumer and runs its generated Lua bindings.
+New examples target `net11.0`. NuGet selects the matching assemblies from packages built from `main`.
+The published 2.0.2 package contains `net10.0` assets. A `net11.0` project can consume them, but needs a .NET 11 host.
 
 The minimum host for SDK support is Cheat Engine 7.7 x64 loading managed plugins through `hostfxr`.
 The qualification harness pins 7.7.0.10621 as the minimum profile and 7.7.3.10978 as the newest profile.
 These are exact test targets. SDK runtime support depends on the host's available ABI and Lua capabilities.
-No exact-host scenario (C3/C4) has been executed on either profile yet. The .NET 10
-`ce.runtimeconfig.json` observed on the maintainer's host is a local modification, not an installer default, and it
-affects every managed plugin of that host: record your host's runtime policy and do not edit an installed Cheat Engine
-configuration just to run a plugin. See the
+For `net11.0`, verify that the host selects .NET 11 and that `dotnet --list-runtimes` lists x64 versions of
+`Microsoft.NETCore.App`, `Microsoft.WindowsDesktop.App` and `Microsoft.AspNetCore.App` at 11.0.x.
+The setting in `ce.runtimeconfig.json` applies to every managed plugin in that installation. Check the
+[host compatibility guide](https://cheatenginenet.github.io/docs/compatibility/) and the
 [live-plugin guide](tests/CheatEngine.SDK.LivePlugin/README.md#run-it-in-cheat-engine).
 
 A NativeAOT plugin DLL is not a supported profile: Cheat Engine unloads a plugin with `FreeLibrary`, which .NET does
@@ -48,14 +54,21 @@ See [load profiles and limits](src/CheatEngine.SDK/README.md#load-profiles-and-l
 Create a class library and add the package:
 
 ```powershell
-dotnet new classlib -n MyPlugin
+dotnet new classlib -n MyPlugin -f net11.0
 cd MyPlugin
-dotnet add package CheatEngine.SDK --prerelease
+dotnet add package CheatEngine.SDK
 ```
 
 Set `<PlatformTarget>x64</PlatformTarget>` and `<AllowUnsafeBlocks>true</AllowUnsafeBlocks>` in the project file. A
 `[LuaFunction]` export needs the explicit unsafe opt-in for its generated registration thunk; the package supplies the
 dynamic-loading default and copies its bundled Lua bridge into the plugin output on Windows.
+
+## API compatibility
+
+Both framework targets include XML documentation for IntelliSense. Existing .NET 10 projects can keep their target.
+The .NET 11 update introduces no new deprecations. If you see [CESDK7001](analyzers/docs/CESDK7001.md),
+replace `PointerSize.FromArchitecture` with `TargetArchitectureObservation.ConfiguredPointerSize` for the
+configured width or `TargetArchitectureObservation.Bitness` for the target bitness. The old method remains callable.
 
 ## Quick start
 
@@ -81,13 +94,24 @@ public sealed class HelloPlugin : CheatEnginePlugin
         var registration = Commands.TryRegisterLuaFunctions(operation.State);
         if (!registration.IsSuccess)
         {
-            _ = registration.Lease?.ReleaseWithOutcome(operation.State);
-            throw new InvalidOperationException(registration.Kind.ToString());
+            var cleanup = registration.Lease?.ReleaseWithOutcome(operation.State);
+            throw new InvalidOperationException(
+                $"Cannot register greet ({registration.Kind}, {registration.Failure}). " +
+                $"Rollback {registration.Rollback.Kind}, cleanup {cleanup?.Kind}, " +
+                $"unconfirmed entries {cleanup?.RemainingCount ?? 0}.");
         }
         _commands = registration.Lease;
     }
 
-    protected override void OnDisable() => _commands?.Dispose();
+    protected override void OnDisable()
+    {
+        var cleanup = _commands?.ReleaseWithOutcome();
+        _commands = null;
+        if (cleanup is { RemainingCount: > 0 } or { IsComplete: false })
+        {
+            System.Diagnostics.Trace.TraceWarning($"Cleanup of greet was incomplete ({cleanup.Value.Kind}).");
+        }
+    }
 }
 
 internal static partial class Commands

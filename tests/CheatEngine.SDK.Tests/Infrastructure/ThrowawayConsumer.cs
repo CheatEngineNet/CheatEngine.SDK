@@ -571,6 +571,9 @@ internal sealed class ThrowawayConsumer
 		get;
 	}
 
+	/// <summary>The dotnet host used for this consumer.</summary>
+	public string DotnetExecutable { get; set; } = "dotnet";
+
 	/// <summary>The native protection bridge copied beside the built plugin.</summary>
 	public string NativeBridgePath =>
 		Path.Combine(Path.GetDirectoryName(AssemblyPath)!, "cheatengine-sdk-lua-bridge.dll");
@@ -656,10 +659,10 @@ internal sealed class ThrowawayConsumer
 	///     explicitly opts into the unsafe compilation generated <c>[LuaFunction]</c> thunks require.
 	/// </summary>
 	public static ThrowawayConsumer CreateRuntimeExecutable(string parentDirectory, string name,
-		string cheatEngineSdkVersion, string localFeedDirectory, string extraProperties)
+		string cheatEngineSdkVersion, string localFeedDirectory, string extraProperties, string targetFramework = "net10.0")
 	{
 		return CreateExecutable(parentDirectory, name, cheatEngineSdkVersion, localFeedDirectory, extraProperties,
-			"Program.cs", RuntimeProgramSource);
+			"Program.cs", RuntimeProgramSource, targetFramework);
 	}
 
 	/// <summary>
@@ -719,7 +722,7 @@ internal sealed class ThrowawayConsumer
 	}
 
 	private static ThrowawayConsumer CreateExecutable(string parentDirectory, string name, string cheatEngineSdkVersion,
-		string localFeedDirectory, string extraProperties, string sourceFileName, string source)
+		string localFeedDirectory, string extraProperties, string sourceFileName, string source, string targetFramework = "net10.0")
 	{
 		string directory = Path.Combine(parentDirectory, name);
 		System.IO.Directory.CreateDirectory(directory);
@@ -728,7 +731,7 @@ internal sealed class ThrowawayConsumer
 		File.WriteAllText(projectPath, $"""
 		                                <Project Sdk="Microsoft.NET.Sdk">
 		                                  <PropertyGroup>
-		                                    <TargetFramework>net10.0</TargetFramework>
+		                                    <TargetFramework>{targetFramework}</TargetFramework>
 		                                    <OutputType>Exe</OutputType>
 		                                    <Nullable>enable</Nullable>
 		                                {extraProperties}  </PropertyGroup>
@@ -740,7 +743,7 @@ internal sealed class ThrowawayConsumer
 		File.WriteAllText(Path.Combine(directory, sourceFileName), source);
 		WriteNuGetConfig(directory, localFeedDirectory, UmbrellaPackage.Id);
 
-		string assemblyPath = Path.Combine(directory, "bin", "Release", "net10.0", $"{name}.dll");
+		string assemblyPath = Path.Combine(directory, "bin", "Release", targetFramework, $"{name}.dll");
 		return new ThrowawayConsumer(directory, projectPath, assemblyPath);
 	}
 
@@ -789,7 +792,7 @@ internal sealed class ThrowawayConsumer
 	public Task<ProcessResult> RestoreAsync(TimeSpan timeout, string packagesDirectory)
 	{
 		return ProcessRunner.RunAsync(
-			"dotnet",
+			DotnetExecutable,
 			$"restore \"{ProjectPath}\" --configfile \"{Path.Combine(Directory, "NuGet.Config")}\" --packages \"{packagesDirectory}\" --no-http-cache --force-evaluate --nologo",
 			Directory,
 			timeout);
@@ -798,7 +801,7 @@ internal sealed class ThrowawayConsumer
 	/// <summary>A real Release build: what produces <see cref="AssemblyPath" /> and runs the packaged generators/analyzers.</summary>
 	public Task<ProcessResult> BuildAsync(TimeSpan timeout)
 	{
-		return ProcessRunner.RunAsync("dotnet", $"build \"{ProjectPath}\" -c Release --no-restore --nologo", Directory,
+		return ProcessRunner.RunAsync(DotnetExecutable, $"build \"{ProjectPath}\" -c Release --no-restore --nologo", Directory,
 			timeout);
 	}
 
@@ -806,7 +809,7 @@ internal sealed class ThrowawayConsumer
 	public Task<ProcessResult> RunAsync(string luaLibraryPath, TimeSpan timeout)
 	{
 		ArgumentException.ThrowIfNullOrWhiteSpace(luaLibraryPath);
-		return ProcessRunner.RunAsync("dotnet", $"\"{AssemblyPath}\" \"{luaLibraryPath}\"", Directory, timeout);
+		return ProcessRunner.RunAsync(DotnetExecutable, $"\"{AssemblyPath}\" \"{luaLibraryPath}\"", Directory, timeout);
 	}
 
 	/// <summary>Cleans the consumer output without restoring, so the following build validates normal SDK copy bookkeeping.</summary>

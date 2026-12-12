@@ -4,6 +4,9 @@ description: >-
   locked mode.
 
 inputs:
+  additional-sdk:
+    description: Additional .NET SDK version to install alongside the global.json pin; empty installs only the pin.
+    default: '10.0.405'
   restore:
     description: >-
       Newline-separated solutions or projects to restore, each with --locked-mode against its committed
@@ -25,6 +28,7 @@ runs:
       uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
       with:
         global-json-file: global.json
+        dotnet-version: ${{ inputs.additional-sdk }}
         cache: ${{ inputs.cache }}
         cache-dependency-path: '**/packages.lock.json'
 

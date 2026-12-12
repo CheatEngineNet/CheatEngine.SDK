@@ -10,7 +10,7 @@ pointers you bind to a loaded module.
 Give managed code the Lua 5.3 C API with its C names and exact C signatures. Every call site can be checked against the
 Lua manual. The project owns no policy: [`CheatEngine.SDK.Lua`](../CheatEngine.SDK.Lua/README.md) owns stack
 discipline, error handling, marshalling and string encoding. It ships in the `CheatEngine.SDK` package under
-`lib/net10.0`.
+`lib/net11.0` and `lib/net10.0`.
 
 ## Why it exists
 

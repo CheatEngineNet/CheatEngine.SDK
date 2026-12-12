@@ -40,12 +40,16 @@ public readonly struct PointerSize : IEquatable<PointerSize>
 	/// <summary>Gets a value indicating whether the width has been established.</summary>
 	public bool IsKnown => _bytes != 0;
 
-	/// <summary>Returns the natural instruction-set width of an architecture: 4 bytes for x86 and ARM32, 8 for x64 and ARM64.</summary>
+	/// <summary>
+	///     Obsolete (<c>CESDK7001</c>). Returns the natural instruction-set width. Use
+	///     <see cref="TargetArchitectureObservation.ConfiguredPointerSize" /> for the configured width or
+	///     <see cref="TargetArchitectureObservation.Bitness" /> for the target bitness.
+	/// </summary>
 	/// <param name="architecture">The architecture.</param>
 	/// <returns>The natural ISA width, or <see cref="Unknown" /> when <paramref name="architecture" /> is unknown.</returns>
 	/// <remarks>
 	///     <para>
-	///         Obsolete (<c>CESDK7001</c>). An architecture determines neither Cheat Engine's configured pointer size nor
+	///         An architecture determines neither Cheat Engine's configured pointer size nor
 	///         the target bitness: on CE 7.7.0.10621 x64, <c>getPointerSize</c> reported 4 on a 64-bit x64 target after
 	///         <c>setPointerSize(4)</c>, and <c>readPointer</c> kept following the 64-bit flag (spike C3 D3, Lua-only,
 	///         ObservedHost design input). Use <see cref="TargetArchitectureObservation.ConfiguredPointerSize" /> for the

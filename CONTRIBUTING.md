@@ -1,14 +1,14 @@
 # Contributing to CheatEngine.SDK
 
-Thanks for contributing. CheatEngine.SDK is a Windows x64, .NET 10 SDK for Cheat Engine 7.7 plugins. Keep changes
+Thanks for contributing. CheatEngine.SDK is a Windows x64 SDK for .NET 11 and .NET 10 Cheat Engine 7.7 plugins. Keep changes
 focused, preserve existing patterns, and update documentation when behavior or public APIs change.
 
 ## Prerequisites
 
 - Windows x64
-- .NET SDK 10.0.405 exactly. [`global.json`](global.json) sets `rollForward: disable`, because the NuGet lock files
+- .NET SDK 11.0.101 exactly, plus SDK 10.0.405 for the compatibility lane and .NET 10 runtime. [`global.json`](global.json) sets `rollForward: disable`, because the NuGet lock files
   record the packages that the SDK adds implicitly. Install it with
-  `winget install Microsoft.DotNet.SDK.10 --version 10.0.405`.
+  `winget install Microsoft.DotNet.SDK.11 --version 11.0.101`.
 - PowerShell 7 (`pwsh`): every workflow step runs in it (`defaults.run.shell: pwsh`); useful for rehearsing a CI step
   locally.
 - Git
@@ -62,6 +62,7 @@ a bespoke script: run the commands in a job's steps locally to rehearse it.
 | `format`                      | Verifies the whitespace formatting of every C# file, including projects outside the solution.                                                                                                                                                                                                                                                                                                                        |
 | `dependency-review`           | Reviews dependency changes of pull requests against `.github/dependency-review-config.yml`; other events record a notice.                                                                                                                                                                                                                                                                                            |
 | `lock-files`                  | Restores the solution and every out-of-solution project with `--locked-mode`: the committed lock files must equal a fresh restore.                                                                                                                                                                                                                                                                                    |
+| `sdk10`                       | Restores, builds and runs portable tests with an isolated SDK 10.0.405, then tests the SDK 11-built package with that SDK. The package runtime consumer executes generated Lua bindings. |
 | `gate`                        | Produces `CI / Gate` from the results of every job above.                                                                                                                                                                                                                                                                                                                                                             |
 
 Both `build-test` legs run every `tests/**/*.Tests` module in a single `dotnet test --solution` call with
@@ -155,7 +156,7 @@ SDK was not told about is detected deterministically and refuses old owners; the
 - Use file-scoped namespaces, explicit accessibility, PascalCase public members, and the local naming patterns already
   present.
 - Public APIs require XML documentation. Builds treat compiler and analyzer diagnostics as errors, except for configured
-  exceptions. The analysis level is pinned (`10.0-recommended`) and moves only with the SDK.
+  exceptions. The analysis level stays pinned to `10.0-recommended` across both SDK lanes.
 - Do not use LINQ, including query expressions or `System.Linq` operators. Prefer explicit loops and collection APIs.
 - Preserve native Lua identifiers and ABI layouts. Avoid unrelated refactors.
 
@@ -168,6 +169,10 @@ rules and their fixes.
   published 1.0.0 package, and `PublicAPI.Unshipped.txt`, the delta. A public API change updates
   `PublicAPI.Unshipped.txt` in the same commit (RS0016 and RS0017 fail the build otherwise). `PublicAPI.Shipped.txt`
   changes only at a release.
+- Preserve shipped signatures and behavior when adding a replacement. Document parameters, results, errors and
+  ownership in XML. For a planned deprecation, name the replacement in the XML summary and changelog, provide a
+  migration example, and check existing consumers with warnings as errors before introducing a warning-only
+  `[Obsolete]` diagnostic with a stable ID and help link. Keep the old implementation callable until a major release.
 - Every pack is validated against CheatEngine.SDK 1.0.0. An intentional break is declared in
   `src/CheatEngine.SDK/CompatibilitySuppressions.xml`, with its `*REMOVED*` line and a CHANGELOG entry. The file is
   regenerated locally by the maintainer who integrates the change, never by CI.
@@ -179,7 +184,7 @@ rules and their fixes.
 
 ## Lock files and Dependabot
 
-- Every project restores against a committed `packages.lock.json`. Regenerate one with
+- Every project restores against a committed `packages.lock.json`; projects with SDK-specific implicit ILLink or ILCompiler dependencies also use `packages.sdk11.lock.json` under SDK 11. Regenerate one with
   `dotnet restore <project> --force-evaluate` (never combined with `--locked-mode`, NU1005), on Windows with the pinned
   SDK, after any change to `Directory.Packages.props`, a package reference, a project file or `global.json`, and commit
   the result on its own (`Regenerate lock files after <reason>`). Never edit a lock file by hand; on a merge conflict,
@@ -189,7 +194,7 @@ rules and their fixes.
 - For a Dependabot `dotnet-sdk` pull request, install the new SDK, restore every project with `--force-evaluate`,
   make the `global.json` `errorMessage` name the new version, and update the documentation that names the SDK.
 
-For SDK or package updates, run `pwsh -File eng/Update-NuGetLocks.ps1` from the repository root on Windows.
+For SDK or package updates, run `pwsh -File eng/Update-NuGetLocks.ps1` from the repository root on Windows under both SDKs: first with the committed SDK 11 pin, then temporarily select SDK 10.0.405 in `global.json` and run it again. Restore the committed SDK 11 pin afterward. Each run regenerates and checks the lock files selected for that SDK.
 The **Generate NuGet lockfile patch** workflow also runs when a PR changes the SDK or central
 package pins and can be dispatched on a branch for other dependency updates. If it produces a `nuget-lockfiles` artifact, download it, review
 the diff, apply `nuget-lockfiles.patch` to the same checkout with `git apply`, and commit the regenerated locks.

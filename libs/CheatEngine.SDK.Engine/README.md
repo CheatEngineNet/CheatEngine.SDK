@@ -363,7 +363,7 @@ internal static class EngineDemo
 The library references [`CheatEngine.SDK.Lua`](../CheatEngine.SDK.Lua/README.md), `CheatEngine.SDK.Lua.Interop` and
 `CheatEngine.SDK.Annotations`, and not [`CheatEngine.SDK.Hosting`](../CheatEngine.SDK.Hosting/README.md). It reaches
 Cheat Engine through `LuaRuntime`, which `CheatEngine.SDK.Hosting` attaches when the plugin is enabled. The assembly
-ships in the `CheatEngine.SDK` package under `lib/net10.0`.
+ships in the `CheatEngine.SDK` package under `lib/net11.0` and `lib/net10.0`.
 
 ### Runtime facts and target backends
 

@@ -40,7 +40,7 @@ namespace CheatEngine.SDK.Lua.Protected;
 ///         may be relocated by a compacting collection (Microsoft Learn, <c>FixedAddressValueTypeAttribute</c> remarks); a
 ///         moved block would silently install a second helper set and, worse, make
 ///         <see cref="LuaThunk.Fail(LuaState,System.ReadOnlySpan{byte})" />
-///         push a sentinel that no wrapper recognizes. <see cref="RuntimeHelpers.AllocateTypeAssociatedMemory" /> returns
+///         push a sentinel that no wrapper recognizes. <see cref="RuntimeHelpers.AllocateTypeAssociatedMemory(System.Type,int)" /> returns
 ///         memory that is tied to this type's load context, never moves and is freed only if the context unloads: one
 ///         allocation of <see cref="KeyBlockSize" /> bytes per SDK copy, never dereferenced, only addressed. A second
 ///         plugin

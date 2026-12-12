@@ -62,16 +62,11 @@ public sealed partial class ToolchainPinTests
 	}
 
 	[Fact]
-	public void Analysis_level_pin_moves_with_the_pinned_sdk_major_and_minor()
+	public void Analysis_level_stays_on_the_reviewed_net10_rule_set()
 	{
-		string sdkVersion = ReadGlobalJsonSdk().GetProperty("version").GetString()!;
 		string pin = Assert.Single(PropertyValues(XDocument.Load(RepositoryFile(DirectoryBuildProps)),
 			AnalysisLevelPinProperty));
-
-		string sdkMajorMinor = string.Join('.', sdkVersion.Split('.')[..2]);
-		string pinMajorMinor = pin[..pin.IndexOf('-', StringComparison.Ordinal)];
-		Assert.True(string.Equals(sdkMajorMinor, pinMajorMinor, StringComparison.Ordinal),
-			$"global.json pins SDK {sdkVersion} but Directory.Build.props pins AnalysisLevel {pin}: raise both together.");
+		Assert.Equal("10.0-recommended", pin);
 	}
 
 	[Fact]

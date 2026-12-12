@@ -3,7 +3,7 @@
   <PropertyGroup>
     <IsPackable>true</IsPackable>
     <PackageId>CheatEngine.SDK</PackageId>
-    <Description>Write Cheat Engine plugins in C# on .NET 10. Generated plugin entry point, Lua function bindings, typed Cheat Engine objects and addresses, and analyzers in one package.</Description>
+    <Description>Write Cheat Engine plugins in C# on .NET 11 or .NET 10. Generated plugin entry point, Lua function bindings, typed Cheat Engine objects and addresses, and analyzers in one package.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/CheatEngineNet/CheatEngine.SDK</PackageProjectUrl>
     <RepositoryType>git</RepositoryType>
@@ -49,6 +49,12 @@
     <PackageReference Include="Microsoft.Sbom.Targets" PrivateAssets="all"/>
   </ItemGroup>
 
+  <!-- Cross-targeting outer builds do not evaluate the SDK's default None globs. -->
+  <ItemGroup Condition="'$(TargetFramework)' == '' and '$(TargetFrameworks)' != ''">
+    <None Include="README.md" Pack="true" PackagePath="/"/>
+    <None Include="build/CheatEngine.SDK.props" Pack="true" PackagePath="build/CheatEngine.SDK.props"/>
+    <None Include="build/CheatEngine.SDK.targets" Pack="true" PackagePath="build/CheatEngine.SDK.targets"/>
+  </ItemGroup>
   <ItemGroup>
     <!-- Build assets are intentionally direct-reference only: package consumers opt into generated bootstrap and defaults. -->
     <None Update="build/CheatEngine.SDK.props" Pack="true" PackagePath="build/CheatEngine.SDK.props"/>
@@ -60,7 +66,7 @@
   </ItemGroup>
 
   <!-- PrivateAssets="all" keeps the embedded libraries out of the nuspec dependency group, so no phantom CheatEngine.SDK.Lua package is ever resolved. -->
-  <ItemGroup Label="Libraries embedded under lib/net10.0">
+  <ItemGroup Label="Libraries embedded under each target framework">
     <ProjectReference Include="../../libs/CheatEngine.SDK.Abi/CheatEngine.SDK.Abi.csproj" PrivateAssets="all"/>
     <ProjectReference Include="../../libs/CheatEngine.SDK.Annotations/CheatEngine.SDK.Annotations.csproj" PrivateAssets="all"/>
     <ProjectReference Include="../../libs/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj" PrivateAssets="all"/>
@@ -103,7 +109,7 @@
   </Target>
 
   <!-- Only each component's own DLL is packed, so a component must not take a runtime dependency. -->
-  <Target Name="_CheatEngineSdkPackRoslynComponents" DependsOnTargets="ResolveProjectReferences">
+  <Target Name="_CheatEngineSdkPackRoslynComponents" DependsOnTargets="ResolveProjectReferences" Condition="'$(TargetFramework)' == 'net10.0'">
     <ItemGroup>
       <TfmSpecificPackageFile Include="@(Analyzer->WithMetadataValue('PackAsAnalyzer', 'true'))" PackagePath="analyzers/dotnet/cs"/>
     </ItemGroup>

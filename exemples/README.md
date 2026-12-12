@@ -6,7 +6,7 @@
 
 **Learn to build Cheat Engine plugins in C#, one small and working example at a time.**
 
-`Cheat Engine 7.7` · `.NET 10` · `C# 14` · `Windows x64`
+`Cheat Engine 7.7` · `.NET 11` · `C# 14` · `Windows x64`
 
 [Start here](#start-here) · [Guides](#guides) · [Recipes](#recipes) · [API guide](api/README.md) · [Complete trainer](12-trainer/README.md)
 

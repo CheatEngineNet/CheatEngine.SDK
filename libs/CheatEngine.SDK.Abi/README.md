@@ -82,7 +82,7 @@ the pinned Pascal host implementation passes `PBool`. Its effective write width 
 x64 live canary verifies it, so the callback slot is an opaque pointer rather than a callable managed signature. Do not
 write a one-byte flag, and do not invoke this callback slot from a production plugin, before that proof exists.
 
-The `CheatEngine.SDK` package embeds the assembly and its XML documentation under `lib/net10.0`. It is not a package of
+The `CheatEngine.SDK` package embeds the assembly and its XML documentation under `lib/net11.0` and `lib/net10.0`. It is not a package of
 its own.
 
 ## Two tables, two routes

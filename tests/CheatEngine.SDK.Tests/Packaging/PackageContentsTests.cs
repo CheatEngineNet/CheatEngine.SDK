@@ -4,7 +4,7 @@ namespace CheatEngine.SDK.Tests.Packaging;
 
 /// <summary>
 ///     What is physically inside the packed <c>.nupkg</c>: the six embedded libs plus their XML docs under
-///     <c>lib/net10.0</c>, the four active shipping Roslyn components and their shared loader dependency under
+///     <c>lib/net10.0</c> and <c>lib/net11.0</c>, the four active shipping Roslyn components and their shared loader dependency under
 ///     <c>analyzers/dotnet/cs</c> - never <c>CheatEngine.SDK.SourceGenerators.EngineApi</c>, which is
 ///     repository-internal and does not ship.
 /// </summary>
@@ -34,9 +34,28 @@ public sealed class PackageContentsTests(PackagedUmbrellaFixture fixture)
 	[MemberData(nameof(LibraryNames))]
 	public void Every_embedded_library_is_under_lib_net10_0_with_its_xml_docs(string libraryName)
 	{
-		Assert.Contains($"lib/net10.0/{libraryName}", fixture.PackageEntries, StringComparer.Ordinal);
-		Assert.Contains($"lib/net10.0/{Path.GetFileNameWithoutExtension(libraryName)}.xml", fixture.PackageEntries,
-			StringComparer.Ordinal);
+		string[] frameworks = fixture.ExpectNet11Assets ? ["net10.0", "net11.0"] : ["net10.0"];
+		string assembly = Path.GetFileNameWithoutExtension(libraryName);
+		foreach (string framework in frameworks)
+		{
+			Assert.Contains($"lib/{framework}/{libraryName}", fixture.PackageEntries, StringComparer.Ordinal);
+			using MemoryStream stream = new(NupkgInspector.ReadEntryBytes(fixture.PackagePath, $"lib/{framework}/{assembly}.xml"));
+			XDocument docs = XDocument.Load(stream);
+			Assert.Equal(assembly, docs.Root?.Element("assembly")?.Element("name")?.Value);
+			if (!string.Equals(assembly, UmbrellaPackage.Id, StringComparison.Ordinal))
+			{
+				Assert.NotEmpty(docs.Descendants("member"));
+			}
+			if (string.Equals(assembly, "CheatEngine.SDK.Engine", StringComparison.Ordinal))
+			{
+				XElement method = Assert.Single(docs.Descendants("member"), static member =>
+					((string?) member.Attribute("name"))?.StartsWith("M:CheatEngine.SDK.Engine.Runtime.PointerSize.FromArchitecture(", StringComparison.Ordinal) == true);
+				string summary = method.Element("summary")?.ToString() ?? string.Empty;
+				Assert.Contains("CESDK7001", summary, StringComparison.Ordinal);
+				Assert.Contains("TargetArchitectureObservation.ConfiguredPointerSize", summary, StringComparison.Ordinal);
+				Assert.Contains("TargetArchitectureObservation.Bitness", summary, StringComparison.Ordinal);
+			}
+		}
 	}
 
 	[Theory]

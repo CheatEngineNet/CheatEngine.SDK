@@ -6,7 +6,7 @@ This deliberately tiny **C11**, Windows x64 micro-kernel puts host Lua operation
 or call `lua_error` beneath a native `lua_pcallk` boundary. Lua 5.3 uses `setjmp`/`longjmp` for those
 failures; [Microsoft documents that .NET does not support that interop and a
 `longjmp` must not cross or skip a managed frame](https://learn.microsoft.com/dotnet/standard/native-interop/exceptions-interoperability#setjmplongjmp-behaviors).
-The public SDK remains C# 14/.NET 10 and AOT-friendly; this source exists only for the native control-flow boundary.
+The public SDK targets .NET 11 and .NET 10 with C# 14. This C source handles the native control-flow boundary.
 
 The bridge receives function pointers from Cheat Engine's already-loaded Lua module. It includes neither `lua.h` nor a
 Lua import library and has no `LoadLibrary`/`GetProcAddress` path, so it cannot create or load a second Lua runtime.

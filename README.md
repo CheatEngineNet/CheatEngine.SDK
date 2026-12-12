@@ -25,13 +25,13 @@ an independent project and is not affiliated with Cheat Engine.
 
 | Requirement   | Supported version                                                                                                      |
 |---------------|------------------------------------------------------------------------------------------------------------------------|
-| .NET SDK      | 11.0.100 recommended for new plugins; 10.0.401 or later for net10.0; exactly 11.0.100 for this repository (`global.json`, `rollForward: disable`) |
+| .NET SDK      | 11.0.101 recommended for new plugins; 10.0.401 or later for net10.0; exactly 11.0.101 for this repository (`global.json`, `rollForward: disable`) |
 | .NET runtimes | .NET 11 frameworks for a `net11.0` plugin; .NET 10 frameworks for a `net10.0` plugin                        |
 | Cheat Engine  | 7.7                                                                                                                    |
 | Platform      | Windows x64                                                                                                            |
 
 **Using the NuGet package on .NET 10?** Keep your existing `net10.0` plugin project.
-The repository builds the package with SDK 11.0.100. CI then installs the same package in an isolated
+The repository builds the package with SDK 11.0.101. CI then installs the same package in an isolated
 SDK 10.0.405 environment, builds a .NET 10 consumer and runs its generated Lua bindings.
 New examples target `net11.0`. NuGet selects the matching assemblies from packages built from `main`.
 The published 2.0.2 package contains `net10.0` assets. A `net11.0` project can consume them, but needs a .NET 11 host.

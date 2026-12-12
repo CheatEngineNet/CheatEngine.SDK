@@ -64,7 +64,7 @@
   -->
   <PropertyGroup Label="Lock files">
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
-    <NuGetLockFilePath Condition="'$(NETCoreSdkVersion)' == '11.0.100' and Exists('$(MSBuildProjectDirectory)/packages.sdk11.lock.json')">$(MSBuildProjectDirectory)/packages.sdk11.lock.json</NuGetLockFilePath>
+    <NuGetLockFilePath Condition="'$(NETCoreSdkVersion)' == '11.0.101' and Exists('$(MSBuildProjectDirectory)/packages.sdk11.lock.json')">$(MSBuildProjectDirectory)/packages.sdk11.lock.json</NuGetLockFilePath>
   </PropertyGroup>
 
   <PropertyGroup Label="Determinism and symbols">

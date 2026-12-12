@@ -18,7 +18,7 @@
 |---------------|------------------------------------------------------------------------------------|
 | **You build** | A plugin that exports one Lua function, `greet`                                    |
 | **You learn** | The project file, the plugin class, the build output and how Cheat Engine loads it |
-| **You need**  | .NET SDK 11.0.100, Cheat Engine 7.7, Windows x64                          |
+| **You need**  | .NET SDK 11.0.101, Cheat Engine 7.7, Windows x64                          |
 
 ## Objective
 
@@ -36,7 +36,7 @@ as a compiler message before Cheat Engine ever starts.
 
 ### 1. Create the project
 
-This example targets .NET 11 with SDK 11.0.100. The published 2.0.2 package supplies compatible .NET 10 assemblies.
+This example targets .NET 11 with SDK 11.0.101. The published 2.0.2 package supplies compatible .NET 10 assemblies.
 Packages built from `main` include assemblies for both targets. For a .NET 10 host, use `net10.0` throughout.
 
 ```powershell

@@ -6,9 +6,9 @@ focused, preserve existing patterns, and update documentation when behavior or p
 ## Prerequisites
 
 - Windows x64
-- .NET SDK 11.0.100 exactly, plus SDK 10.0.405 for the compatibility lane and .NET 10 runtime. [`global.json`](global.json) sets `rollForward: disable`, because the NuGet lock files
+- .NET SDK 11.0.101 exactly, plus SDK 10.0.405 for the compatibility lane and .NET 10 runtime. [`global.json`](global.json) sets `rollForward: disable`, because the NuGet lock files
   record the packages that the SDK adds implicitly. Install it with
-  `winget install Microsoft.DotNet.SDK.11 --version 11.0.100`.
+  `winget install Microsoft.DotNet.SDK.11 --version 11.0.101`.
 - PowerShell 7 (`pwsh`): every workflow step runs in it (`defaults.run.shell: pwsh`); useful for rehearsing a CI step
   locally.
 - Git

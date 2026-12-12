@@ -164,7 +164,7 @@ the [full restrictions, evidence and diagnostics](https://github.com/CheatEngine
 
 | Requirement   | Version                                                                                                                       |
 |---------------|-------------------------------------------------------------------------------------------------------------------------------|
-| .NET SDK      | 11.0.100 for `net11.0`; 10.0.401 or later for `net10.0`                                                                                                             |
+| .NET SDK      | 11.0.101 for `net11.0`; 10.0.401 or later for `net10.0`                                                                                                             |
 | .NET runtimes | .NET 11 frameworks for `net11.0` plugins, or .NET 10 frameworks for `net10.0` plugins (see `dotnet --list-runtimes`) |
 | Cheat Engine  | 7.7, Windows, x64                                                                                                             |
 

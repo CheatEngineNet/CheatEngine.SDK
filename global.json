@@ -1,9 +1,9 @@
 {
   "sdk": {
-    "version": "11.0.100",
+    "version": "11.0.101",
     "rollForward": "disable",
     "allowPrerelease": false,
-    "errorMessage": "CheatEngine.SDK builds only with .NET SDK 11.0.100 exactly (global.json rollForward: disable, NuGet lock files). Install it with: winget install Microsoft.DotNet.SDK.11 --version 11.0.100"
+    "errorMessage": "CheatEngine.SDK builds only with .NET SDK 11.0.101 exactly (global.json rollForward: disable, NuGet lock files). Install it with: winget install Microsoft.DotNet.SDK.11 --version 11.0.101"
   },
   "test": {
     "runner": "Microsoft.Testing.Platform"

@@ -84,7 +84,7 @@ dotnet add package CheatEngine.SDK --version 1.0.0
 
 | Requirement  | Version                                                                                                                                                                 |
 |--------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| .NET SDK     | 11.0.100 for the default `net11.0` examples, or 10.0.401 or later for `net10.0`                                                                                             |
+| .NET SDK     | 11.0.101 for the default `net11.0` examples, or 10.0.401 or later for `net10.0`                                                                                             |
 | Runtimes     | x64 .NET 11 frameworks for `net11.0` plugins, or .NET 10 for `net10.0`                                                                                       |
 | Cheat Engine | Exact baseline: `7.7.0.10621`, Windows x64. The captured `ce.runtimeconfig.json` is `LocalModified`, not an installer contract (see [01](../01-first-plugin/README.md)) |
 

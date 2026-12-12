@@ -21,7 +21,7 @@ internal sealed class PublicApiLibrary
 		UnshippedFile = ReadLines(UnshippedPath);
 	}
 
-	/// <summary>Repository-relative directory of the library, for example <c>libs/CheatEngine.SDK.Engine</c>.</summary>
+	/// <summary>Repository-relative directory of the library, for example <c>src/CheatEngine.SDK.Engine</c>.</summary>
 	public string LibraryDirectory
 	{
 		get;
@@ -91,13 +91,13 @@ internal sealed class PublicApiLibrary
 		}
 	}
 
-	/// <summary>Every repository-relative <c>libs/&lt;name&gt;</c> directory that holds a project file.</summary>
+	/// <summary>Every repository-relative <c>src/&lt;name&gt;</c> directory that holds a project file.</summary>
 	public static IReadOnlyList<string> EnumerateLibraryDirectories()
 	{
 		SortedSet<string> directories = new(StringComparer.Ordinal);
 		foreach (string project in RepositoryRoot.EnumerateSourceFiles("*.csproj"))
 		{
-			if (project.StartsWith("libs/", StringComparison.Ordinal))
+			if (project.StartsWith("src/", StringComparison.Ordinal) && !string.Equals(project, "src/CheatEngine.SDK/CheatEngine.SDK.csproj", StringComparison.Ordinal))
 			{
 				directories.Add(project[..project.LastIndexOf('/')]);
 			}

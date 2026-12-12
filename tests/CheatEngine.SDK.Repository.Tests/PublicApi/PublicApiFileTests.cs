@@ -42,7 +42,7 @@ public sealed class PublicApiFileTests
 			}
 		}
 
-		Assert.True(strays.Count == 0, $"PublicAPI files outside libs/<library>/: {string.Join(", ", strays)}");
+		Assert.True(strays.Count == 0, $"PublicAPI files outside src/<library>/: {string.Join(", ", strays)}");
 	}
 
 	[Fact]

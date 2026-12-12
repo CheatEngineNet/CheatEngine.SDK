@@ -7,7 +7,7 @@
 
 # Native authority: the protection bridge, the ABI layouts and the build assets consumers import.
 /native/                      @AriusII
-/libs/CheatEngine.SDK.Abi/    @AriusII
+/src/CheatEngine.SDK.Abi/    @AriusII
 /src/CheatEngine.SDK/build/   @AriusII
 
 # Build, release and governance: workflows, the PR policy code and repository settings.

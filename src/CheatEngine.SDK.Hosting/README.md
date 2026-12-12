@@ -168,7 +168,7 @@ scheduling has been observed.
    worker performs exactly one Lua global read, one closure and one protected call on the worker's own coroutine,
    through `LuaRuntime.AcquireOperationForMainThreadDispatch()`. This is Cheat Engine's designed cross-thread
    primitive, fixed and SDK-owned — never arbitrary plugin Lua — and the only route a worker has to the GUI thread
-   (see [`exemples/09-main-thread`](../../exemples/09-main-thread/README.md)). It stays admitted under the
+   (see [`samples/09-main-thread`](../../samples/09-main-thread/README.md)). It stays admitted under the
    conservative default; making it experimental would break the shipped 1.0.0 `MainThread.Invoke` contract. Its heap
    safety is in the Q19 C3/C4 evidence scope, not its admission.
 9. **The experimental worker-thread opt-in.** `LuaRuntime.AdmitWorkerThreads()`, marked

@@ -181,9 +181,9 @@ Each project of the repository carries a README with its design and guarantees.
 | Project                                                                                            | Read it for                                                |
 |----------------------------------------------------------------------------------------------------|------------------------------------------------------------|
 | [`src/CheatEngine.SDK`](../src/CheatEngine.SDK/README.md)                                          | The package: what ships, build properties, requirements    |
-| [`libs/CheatEngine.SDK.Hosting`](../libs/CheatEngine.SDK.Hosting/README.md)                        | The plugin lifecycle, the main thread and logging          |
-| [`libs/CheatEngine.SDK.Lua`](../libs/CheatEngine.SDK.Lua/README.md)                                | The Lua state, protected calls, marshallers and callbacks  |
-| [`libs/CheatEngine.SDK.Engine`](../libs/CheatEngine.SDK.Engine/README.md)                          | Object handles, ownership, addresses and enums             |
+| [`src/CheatEngine.SDK.Hosting`](../src/CheatEngine.SDK.Hosting/README.md)                        | The plugin lifecycle, the main thread and logging          |
+| [`src/CheatEngine.SDK.Lua`](../src/CheatEngine.SDK.Lua/README.md)                                | The Lua state, protected calls, marshallers and callbacks  |
+| [`src/CheatEngine.SDK.Engine`](../src/CheatEngine.SDK.Engine/README.md)                          | Object handles, ownership, addresses and enums             |
 | [`source-generators`](../source-generators/CheatEngine.SDK.SourceGenerators.LuaBindings/README.md) | How the generators read your attributes                    |
 | [`analyzers`](../analyzers/docs/README.md)                                                         | One page per diagnostic                                    |
 | [`tests/CheatEngine.SDK.LivePlugin`](../tests/CheatEngine.SDK.LivePlugin/README.md)                | A plugin to load into Cheat Engine, with the log to expect |

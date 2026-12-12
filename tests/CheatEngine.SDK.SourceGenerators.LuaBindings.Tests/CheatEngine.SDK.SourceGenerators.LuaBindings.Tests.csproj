@@ -14,10 +14,10 @@
     <!-- Normal reference: the tests need the generator type, not the generator running on the test code. -->
     <ProjectReference Include="../../source-generators/CheatEngine.SDK.SourceGenerators.LuaBindings/CheatEngine.SDK.SourceGenerators.LuaBindings.csproj"/>
     <!-- Real assemblies the generated code is compiled against and executed with. -->
-    <ProjectReference Include="../../libs/CheatEngine.SDK.Annotations/CheatEngine.SDK.Annotations.csproj"/>
-    <ProjectReference Include="../../libs/CheatEngine.SDK.Lua.Interop/CheatEngine.SDK.Lua.Interop.csproj"/>
-    <ProjectReference Include="../../libs/CheatEngine.SDK.Lua/CheatEngine.SDK.Lua.csproj"/>
-    <ProjectReference Include="../../libs/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj"/>
+    <ProjectReference Include="../../src/CheatEngine.SDK.Annotations/CheatEngine.SDK.Annotations.csproj"/>
+    <ProjectReference Include="../../src/CheatEngine.SDK.Lua.Interop/CheatEngine.SDK.Lua.Interop.csproj"/>
+    <ProjectReference Include="../../src/CheatEngine.SDK.Lua/CheatEngine.SDK.Lua.csproj"/>
+    <ProjectReference Include="../../src/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj"/>
   </ItemGroup>
 
   <ItemGroup>

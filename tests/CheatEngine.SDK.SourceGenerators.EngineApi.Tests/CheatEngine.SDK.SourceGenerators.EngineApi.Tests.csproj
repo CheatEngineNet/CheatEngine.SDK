@@ -15,9 +15,9 @@
     <!-- Normal reference: the tests need the generator type, not the generator running on the test code. -->
     <ProjectReference Include="../../source-generators/CheatEngine.SDK.SourceGenerators.EngineApi/CheatEngine.SDK.SourceGenerators.EngineApi.csproj"/>
     <!-- Real assemblies the generated code is compiled against and executed with. -->
-    <ProjectReference Include="../../libs/CheatEngine.SDK.Annotations/CheatEngine.SDK.Annotations.csproj"/>
-    <ProjectReference Include="../../libs/CheatEngine.SDK.Lua.Interop/CheatEngine.SDK.Lua.Interop.csproj"/>
-    <ProjectReference Include="../../libs/CheatEngine.SDK.Lua/CheatEngine.SDK.Lua.csproj"/>
+    <ProjectReference Include="../../src/CheatEngine.SDK.Annotations/CheatEngine.SDK.Annotations.csproj"/>
+    <ProjectReference Include="../../src/CheatEngine.SDK.Lua.Interop/CheatEngine.SDK.Lua.Interop.csproj"/>
+    <ProjectReference Include="../../src/CheatEngine.SDK.Lua/CheatEngine.SDK.Lua.csproj"/>
   </ItemGroup>
 
   <ItemGroup>
@@ -25,7 +25,7 @@
          (https://learn.microsoft.com/dotnet/core/resources/manifest-file-names#logicalname-metadata). -->
     <EmbeddedResource Include="../../source-generators/CheatEngine.SDK.SourceGenerators.EngineApi/Specs/*.cheatengine-sdk-api.txt"
                       LogicalName="CheatEngine.SDK.EngineApi.Tests.Specs.%(Filename)%(Extension)" WithCulture="false"/>
-    <EmbeddedResource Include="../../libs/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj"
+    <EmbeddedResource Include="../../src/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj"
                       LogicalName="CheatEngine.SDK.EngineApi.Tests.EngineProject.xml" WithCulture="false"/>
     <!-- The committed text of the generated MemoryScalars file (the generator version is a placeholder). -->
     <EmbeddedResource Include="Expected/*.txt" LogicalName="CheatEngine.SDK.EngineApi.Tests.Expected.%(Filename)%(Extension)"

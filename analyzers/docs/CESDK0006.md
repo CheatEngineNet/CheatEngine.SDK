@@ -40,7 +40,7 @@ That route is not a supported CheatEngine.SDK profile:
 - Replacing the managed bootstrap by three native exports is not a complete solution: it changes the load profile, the
   table the plugin receives and the unload contract all at once.
 
-See the [NativeAOT plugin profile](../../libs/CheatEngine.SDK.Abi/README.md) page for the profile table.
+See the [NativeAOT plugin profile](../../src/CheatEngine.SDK.Abi/README.md) page for the profile table.
 
 ## What is checked
 

@@ -84,7 +84,7 @@ namespace CESDK
 4. Write the file. Name the factory `PluginFactory`, or `GeneratedPluginFactory` when the plugin class is, or sits
    inside, `CESDK.PluginFactory`. The entry point only forwards to `PluginHost.InitializeManaged<TFactory>`, because
    Cheat Engine calls it more than once per load. The init record and idempotency live in [
-   `CheatEngine.SDK.Hosting`](../../libs/CheatEngine.SDK.Hosting/README.md).
+   `CheatEngine.SDK.Hosting`](../../src/CheatEngine.SDK.Hosting/README.md).
 
 | Group        | Requirement of the plugin class                                                                                                                                                                        |
 |--------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|

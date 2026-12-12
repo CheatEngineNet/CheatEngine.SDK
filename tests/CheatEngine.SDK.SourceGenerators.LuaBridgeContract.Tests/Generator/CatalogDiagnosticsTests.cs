@@ -14,7 +14,7 @@ public sealed class CatalogDiagnosticsTests
 	{
 		string text = CatalogSources.ReverseOpcodeOrder.Replace("0x0000000000000401", "0x0000000000000001",
 			StringComparison.Ordinal);
-		const string Path = "libs/CheatEngine.SDK.Lua.Interop/Protected/protected-operations.json";
+		const string Path = "src/CheatEngine.SDK.Lua.Interop/Protected/protected-operations.json";
 		GeneratorRun run = RoslynFixture.Run(Path, text);
 
 		Assert.Empty(run.GeneratedSources);
@@ -35,7 +35,7 @@ public sealed class CatalogDiagnosticsTests
 			.Replace("\"opcode\": 10", "\"opcode\": 0", StringComparison.Ordinal)
 			.Replace("0x0000000000000401", "0x0000000000000001", StringComparison.Ordinal);
 		GeneratorRun run =
-			RoslynFixture.Run("libs/CheatEngine.SDK.Lua.Interop/Protected/protected-operations.json", text);
+			RoslynFixture.Run("src/CheatEngine.SDK.Lua.Interop/Protected/protected-operations.json", text);
 
 		Assert.Empty(run.GeneratedSources);
 		Assert.Equal(2, run.GeneratorDiagnostics.Length);
@@ -91,7 +91,7 @@ public sealed class CatalogDiagnosticsTests
 	[Fact]
 	public void Malformed_json_reports_the_additional_file_and_emits_nothing()
 	{
-		const string Path = "libs/CheatEngine.SDK.Lua.Interop/Protected/protected-operations.json";
+		const string Path = "src/CheatEngine.SDK.Lua.Interop/Protected/protected-operations.json";
 		GeneratorRun run = RoslynFixture.Run(Path, "{ \"schemaVersion\":");
 
 		Assert.Empty(run.GeneratedSources);
@@ -104,7 +104,7 @@ public sealed class CatalogDiagnosticsTests
 	[Fact]
 	public void A_duplicate_json_property_reports_the_second_property_and_emits_nothing()
 	{
-		const string Path = "libs/CheatEngine.SDK.Lua.Interop/Protected/protected-operations.json";
+		const string Path = "src/CheatEngine.SDK.Lua.Interop/Protected/protected-operations.json";
 		const string Text = "{\n  \"schemaVersion\": 1,\n  \"schemaVersion\": 1\n}";
 		GeneratorRun run = RoslynFixture.Run(Path, Text);
 

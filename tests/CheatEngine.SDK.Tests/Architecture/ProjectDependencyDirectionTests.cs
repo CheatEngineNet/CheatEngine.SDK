@@ -18,26 +18,26 @@ public sealed class ProjectDependencyDirectionTests
 	private static readonly IReadOnlyDictionary<string, string[]> ExpectedLibraryRuntimeDependencies =
 		new Dictionary<string, string[]>(StringComparer.Ordinal)
 		{
-			["libs/CheatEngine.SDK.Abi/CheatEngine.SDK.Abi.csproj"] = [],
-			["libs/CheatEngine.SDK.Annotations/CheatEngine.SDK.Annotations.csproj"] = [],
-			["libs/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj"] =
+			["src/CheatEngine.SDK.Abi/CheatEngine.SDK.Abi.csproj"] = [],
+			["src/CheatEngine.SDK.Annotations/CheatEngine.SDK.Annotations.csproj"] = [],
+			["src/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj"] =
 			[
-				"libs/CheatEngine.SDK.Annotations/CheatEngine.SDK.Annotations.csproj",
-				"libs/CheatEngine.SDK.Lua.Interop/CheatEngine.SDK.Lua.Interop.csproj",
-				"libs/CheatEngine.SDK.Lua/CheatEngine.SDK.Lua.csproj"
+				"src/CheatEngine.SDK.Annotations/CheatEngine.SDK.Annotations.csproj",
+				"src/CheatEngine.SDK.Lua.Interop/CheatEngine.SDK.Lua.Interop.csproj",
+				"src/CheatEngine.SDK.Lua/CheatEngine.SDK.Lua.csproj"
 			],
-			["libs/CheatEngine.SDK.Hosting/CheatEngine.SDK.Hosting.csproj"] =
+			["src/CheatEngine.SDK.Hosting/CheatEngine.SDK.Hosting.csproj"] =
 			[
-				"libs/CheatEngine.SDK.Abi/CheatEngine.SDK.Abi.csproj",
-				"libs/CheatEngine.SDK.Annotations/CheatEngine.SDK.Annotations.csproj",
-				"libs/CheatEngine.SDK.Lua.Interop/CheatEngine.SDK.Lua.Interop.csproj",
-				"libs/CheatEngine.SDK.Lua/CheatEngine.SDK.Lua.csproj"
+				"src/CheatEngine.SDK.Abi/CheatEngine.SDK.Abi.csproj",
+				"src/CheatEngine.SDK.Annotations/CheatEngine.SDK.Annotations.csproj",
+				"src/CheatEngine.SDK.Lua.Interop/CheatEngine.SDK.Lua.Interop.csproj",
+				"src/CheatEngine.SDK.Lua/CheatEngine.SDK.Lua.csproj"
 			],
-			["libs/CheatEngine.SDK.Lua.Interop/CheatEngine.SDK.Lua.Interop.csproj"] = [],
-			["libs/CheatEngine.SDK.Lua/CheatEngine.SDK.Lua.csproj"] =
+			["src/CheatEngine.SDK.Lua.Interop/CheatEngine.SDK.Lua.Interop.csproj"] = [],
+			["src/CheatEngine.SDK.Lua/CheatEngine.SDK.Lua.csproj"] =
 			[
-				"libs/CheatEngine.SDK.Annotations/CheatEngine.SDK.Annotations.csproj",
-				"libs/CheatEngine.SDK.Lua.Interop/CheatEngine.SDK.Lua.Interop.csproj"
+				"src/CheatEngine.SDK.Annotations/CheatEngine.SDK.Annotations.csproj",
+				"src/CheatEngine.SDK.Lua.Interop/CheatEngine.SDK.Lua.Interop.csproj"
 			]
 		};
 
@@ -73,7 +73,7 @@ public sealed class ProjectDependencyDirectionTests
 		foreach (string projectPath in EnumerateRepositoryFiles("*.csproj"))
 		{
 			string projectRelativePath = GetRepositoryRelativePath(projectPath);
-			if (!projectRelativePath.StartsWith("libs/", StringComparison.Ordinal))
+			if (!projectRelativePath.StartsWith("src/", StringComparison.Ordinal) || string.Equals(projectRelativePath, UmbrellaProject, StringComparison.Ordinal))
 			{
 				continue;
 			}
@@ -128,10 +128,10 @@ public sealed class ProjectDependencyDirectionTests
 				continue;
 			}
 
-			if (!reference.TargetRelativePath.StartsWith("libs/", StringComparison.Ordinal))
+			if (!ExpectedLibraryRuntimeDependencies.ContainsKey(reference.TargetRelativePath))
 			{
 				violations.Add(
-					$"{UmbrellaProject}: runtime ProjectReference '{reference.Include}' targets '{reference.TargetRelativePath}', not libs/.");
+					$"{UmbrellaProject}: runtime ProjectReference '{reference.Include}' targets '{reference.TargetRelativePath}', which is not a declared shipping library.");
 			}
 		}
 
@@ -181,7 +181,7 @@ public sealed class ProjectDependencyDirectionTests
 	[Fact]
 	public void Hosting_applies_the_SDK_analyzer_without_a_runtime_reference()
 	{
-		const string hostingProject = "libs/CheatEngine.SDK.Hosting/CheatEngine.SDK.Hosting.csproj";
+		const string hostingProject = "src/CheatEngine.SDK.Hosting/CheatEngine.SDK.Hosting.csproj";
 		const string analyzerProject = "analyzers/CheatEngine.SDK.Analyzers/CheatEngine.SDK.Analyzers.csproj";
 		List<string> violations = [];
 		bool foundAnalyzer = false;
@@ -365,8 +365,7 @@ public sealed class ProjectDependencyDirectionTests
 
 	private static bool IsShippingProject(string projectRelativePath)
 	{
-		return projectRelativePath.StartsWith("libs/", StringComparison.Ordinal) ||
-			   string.Equals(projectRelativePath, UmbrellaProject, StringComparison.Ordinal);
+		return projectRelativePath.StartsWith("src/", StringComparison.Ordinal);
 	}
 
 	private static XmlDocument LoadProjectDocument(string projectPath)

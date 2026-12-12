@@ -8,6 +8,29 @@ namespace CheatEngine.SDK.Engine.Tests.Values;
 /// <summary>The address value type without any Lua: parsing, formatting, culture invariance, conversions and arithmetic.</summary>
 public sealed class AddressTests
 {
+	[Fact]
+	public void TryParse_bounded_generated_hex_values_match_for_utf8_and_utf16()
+	{
+		Random random = new(2047);
+		for (int i = 0; i < 2048; i++)
+		{
+			ulong expected = ((ulong) (uint) random.NextInt64(0, 1L << 32) << 32) |
+							 (uint) random.NextInt64(0, 1L << 32);
+			string digits = expected.ToString(i % 2 == 0 ? "X" : "x", CultureInfo.InvariantCulture);
+			string text = " \t0x" + new string('0', i % 8) + digits + "\r\n";
+			Assert.True(Address.TryParse(text, out Address fromChars));
+			Assert.True(Address.TryParse(Encoding.UTF8.GetBytes(text), out Address fromBytes));
+			Assert.Equal(expected, fromChars.Value);
+			Assert.Equal(fromChars, fromBytes);
+
+			string invalid = text.Trim() + "G";
+			Assert.False(Address.TryParse(invalid, out fromChars));
+			Assert.False(Address.TryParse(Encoding.UTF8.GetBytes(invalid), out fromBytes));
+			Assert.Equal(Address.Zero, fromChars);
+			Assert.Equal(Address.Zero, fromBytes);
+		}
+	}
+
 	[Theory]
 	[InlineData("00400000", 0x400000UL)]
 	[InlineData("400000", 0x400000UL)]

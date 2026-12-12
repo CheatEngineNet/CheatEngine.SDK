@@ -21,7 +21,7 @@ namespace CheatEngine.SDK.Abi.Tests.Native;
 ///         not create and has never seen before the call (the situation of a debug event delivered by a host thread). They
 ///         are C1 evidence of the dispatcher's thread contract only: on the managed-hostfxr profile no route reaches the
 ///         classic <c>RegisterFunction</c>, so Q38 at C3 stays NotApplicable (see
-///         <c>libs/CheatEngine.SDK.Abi/README.md</c>).
+///         <c>src/CheatEngine.SDK.Abi/README.md</c>).
 ///     </para>
 /// </remarks>
 public sealed unsafe partial class ClassicDebugEventDispatcherTests : IDisposable

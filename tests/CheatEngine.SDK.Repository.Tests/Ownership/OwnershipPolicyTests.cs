@@ -39,8 +39,7 @@ public sealed class OwnershipPolicyTests
 		List<string> offenders = [];
 		foreach (string file in RepositoryRoot.EnumerateSourceFiles("*"))
 		{
-			bool shippingCode = (file.StartsWith("libs/", StringComparison.Ordinal) ||
-								 file.StartsWith("src/", StringComparison.Ordinal)) &&
+			bool shippingCode = file.StartsWith("src/", StringComparison.Ordinal) &&
 								file.EndsWith(".cs", StringComparison.Ordinal);
 			bool generatorSpec = file.StartsWith("source-generators/", StringComparison.Ordinal) &&
 								 file.Contains("/Specs/", StringComparison.Ordinal);
@@ -73,14 +72,14 @@ public sealed class OwnershipPolicyTests
 			"}"
 		];
 
-		Assert.Equal(["libs/Sample/Holder.cs:3"], FindFinalizers("libs/Sample/Holder.cs", lines));
+		Assert.Equal(["src/Sample/Holder.cs:3"], FindFinalizers("src/Sample/Holder.cs", lines));
 	}
 
 	private static IEnumerable<string> ShippingSources()
 	{
 		foreach (string file in RepositoryRoot.EnumerateSourceFiles("*.cs"))
 		{
-			if (file.StartsWith("libs/", StringComparison.Ordinal) || file.StartsWith("src/", StringComparison.Ordinal))
+			if (file.StartsWith("src/", StringComparison.Ordinal))
 			{
 				yield return file;
 			}

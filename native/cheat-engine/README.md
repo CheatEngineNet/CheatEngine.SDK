@@ -11,7 +11,7 @@ Give every test and benchmark the Lua that a plugin binds in production, byte fo
 ## Why it exists
 
 A plugin never loads its own Lua. Cheat Engine keeps its Lua state inside its `lua53-64.dll`, and the plugin calls that
-copy (see [`libs/CheatEngine.SDK.Lua.Interop`](../../libs/CheatEngine.SDK.Lua.Interop/README.md)). A Lua built from
+copy (see [`src/CheatEngine.SDK.Lua.Interop`](../../src/CheatEngine.SDK.Lua.Interop/README.md)). A Lua built from
 the lua.org sources is a different library, and the differences show up in scripts:
 
 | Property                        | Cheat Engine 7.7                                | lua.org 5.3.6, default makefile flags |

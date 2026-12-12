@@ -10,6 +10,8 @@ under [1.0.0](#100---2026-09-20) before upgrading.
 
 ## [Unreleased]
 
+- Move runtime projects from `libs/` to `src/` and examples from `exemples/` to `samples/`. Package IDs and namespaces stay the same.
+
 - Ship .NET 11 and .NET 10 runtime assemblies, default new examples to .NET 11, and retain support for .NET 10 consumers.
 
 ## [2.0.2] - 2026-12-10

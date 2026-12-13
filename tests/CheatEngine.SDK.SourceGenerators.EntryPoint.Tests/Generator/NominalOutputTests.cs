@@ -77,7 +77,7 @@ public sealed class NominalOutputTests(RoslynFixture roslyn) : IClassFixture<Ros
 	[Fact]
 	public void ManagedEntryPointNames_matches_CheatEngine_SDK_Abi_ManagedEntryPoint()
 	{
-		// Parity check for the generator-side identity constants BootstrapEmitter writes (source-generators/CheatEngine.SDK.SourceGenerators.Shared/
+		// Parity check for the generator-side identity constants BootstrapEmitter writes (src/CheatEngine.SDK.SourceGenerators.Shared/
 		// ManagedEntryPointNames.cs) against their net10.0-side source of truth: the netstandard2.0 Roslyn component
 		// cannot reference CheatEngine.SDK.Abi directly, so this is what keeps the two copies from drifting.
 		Assert.Equal(ManagedEntryPoint.Namespace, ManagedEntryPointNames.Namespace);

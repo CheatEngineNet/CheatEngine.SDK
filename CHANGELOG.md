@@ -15,16 +15,19 @@ under [1.0.0](#100---2026-09-20) before upgrading.
 - **NuGet consumers** can keep their package IDs, namespaces and existing `net10.0` projects. The SDK includes
   runtime assemblies for both .NET 10 and .NET 11. No public API has been removed or renamed.
 - **New plugins** default to .NET 11 in the examples. Before targeting `net11.0`, check the host's
-  `ce.runtimeconfig.json` and the [x64 runtime requirements](README.md#requirements). A host configured
-  for .NET 10 needs a `net10.0` plugin. Changing the host affects every managed plugin it loads.
+  `ce.runtimeconfig.json` and the [x64 runtime requirements](https://github.com/CheatEngineNet/CheatEngine.SDK/blob/main/README.md#requirements).
+  A host configured for .NET 10 needs a `net10.0` plugin. Changing the host affects every managed plugin it loads.
 
 ### Updating a source checkout
 
+All C# product projects now live directly under `src/`. Replace the `analyzers/` and `source-generators/` prefixes
+in project references with `src/`. Keep `analyzers/docs/` links and NuGet analyzer asset paths unchanged.
+
 1. Change `libs/` to `src/` in direct project references, solution filters and build scripts. For example,
    `libs/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj` becomes
-   [`src/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj`](src/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj).
-2. Replace links to `exemples/` with [`samples/`](samples/README.md). If a script lists source files individually,
-   use `PluginDescriptorOfT.cs` and `LuaCallbackOfT.cs` for the generic implementations.
+   [`src/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj`](https://github.com/CheatEngineNet/CheatEngine.SDK/blob/main/src/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj).
+2. Replace links to `exemples/` with [`samples/`](https://github.com/CheatEngineNet/CheatEngine.SDK/blob/main/samples/README.md).
+   If a script lists source files individually, use `PluginDescriptorOfT.cs` and `LuaCallbackOfT.cs` for the generic implementations.
 3. Use SDK `11.0.101` from `global.json` and run `dotnet restore CheatEngine.SDK.slnx --locked-mode` at the
    repository root. This build pin does not change the target framework of a consuming project.
 

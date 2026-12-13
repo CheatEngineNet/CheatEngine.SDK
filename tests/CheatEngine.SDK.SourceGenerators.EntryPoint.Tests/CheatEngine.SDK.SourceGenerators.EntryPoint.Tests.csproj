@@ -8,7 +8,7 @@
 
   <ItemGroup>
     <!-- Normal reference: the tests need the generator type, not the generator running on the test code. -->
-    <ProjectReference Include="../../source-generators/CheatEngine.SDK.SourceGenerators.EntryPoint/CheatEngine.SDK.SourceGenerators.EntryPoint.csproj"/>
+    <ProjectReference Include="../../src/CheatEngine.SDK.SourceGenerators.EntryPoint/CheatEngine.SDK.SourceGenerators.EntryPoint.csproj"/>
     <!--
       Real contract, used only by Generator/RealAssemblyCompilationTests.cs. Every other test compiles against
       ContractStubs, which expose instrumentation the real PluginHost does not.

@@ -104,10 +104,10 @@ public sealed class DiagnosticCatalogTests
 
 		string unshipped =
 			File.ReadAllText(
-				RepositoryLayout.PathOf("analyzers/CheatEngine.SDK.Analyzers/AnalyzerReleases.Unshipped.md"));
+				RepositoryLayout.PathOf("src/CheatEngine.SDK.Analyzers/AnalyzerReleases.Unshipped.md"));
 		string shipped =
 			File.ReadAllText(
-				RepositoryLayout.PathOf("analyzers/CheatEngine.SDK.Analyzers/AnalyzerReleases.Shipped.md"));
+				RepositoryLayout.PathOf("src/CheatEngine.SDK.Analyzers/AnalyzerReleases.Shipped.md"));
 		Assert.True(
 			HasRow(unshipped, descriptor) || HasRow(shipped, descriptor),
 			$"No release-tracking row starts with '{id} | {descriptor.Category} | {descriptor.DefaultSeverity} |'.");
@@ -119,8 +119,8 @@ public sealed class DiagnosticCatalogTests
 		HashSet<string> ids = new(StringComparer.Ordinal);
 		string[] trackingFiles =
 		[
-			RepositoryLayout.PathOf("analyzers/CheatEngine.SDK.Analyzers/AnalyzerReleases.Shipped.md"),
-			RepositoryLayout.PathOf("analyzers/CheatEngine.SDK.Analyzers/AnalyzerReleases.Unshipped.md")
+			RepositoryLayout.PathOf("src/CheatEngine.SDK.Analyzers/AnalyzerReleases.Shipped.md"),
+			RepositoryLayout.PathOf("src/CheatEngine.SDK.Analyzers/AnalyzerReleases.Unshipped.md")
 		];
 
 		foreach (string trackingFile in trackingFiles)

@@ -42,7 +42,7 @@ The Roslyn components target `netstandard2.0` and never reference this assembly.
 its actual compilation symbol, using its metadata name such as
 `CheatEngine.SDK.Annotations.Plugin.CheatEnginePluginAttribute` only as the lookup key. A look-alike source type is
 not an SDK annotation.
-`source-generators/CheatEngine.SDK.SourceGenerators.Shared/AnnotationsMetadataNames.cs` spells the names once, and the
+`src/CheatEngine.SDK.SourceGenerators.Shared/AnnotationsMetadataNames.cs` spells the names once, and the
 components that need them use it.
 
 Each namespace matches its folder, so moving or renaming an attribute changes its metadata name and silences the

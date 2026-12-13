@@ -16,7 +16,7 @@
 # reconstructed from getCEVersion's floating-point result.
 #
 # The celua.txt line of each global is given as a locator only; the descriptions are written independently.
-# Format: source-generators/CheatEngine.SDK.SourceGenerators.EngineApi/README.md.
+# Format: src/CheatEngine.SDK.SourceGenerators.EngineApi/README.md.
 
 namespace: CheatEngine.SDK.Engine.Generated
 type: RuntimeCapabilityProbes

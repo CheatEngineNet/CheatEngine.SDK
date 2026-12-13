@@ -73,7 +73,12 @@ jobs:
             export GIT_INDEX_FILE="$RUNNER_TEMP/sonda-base-index"
             git read-tree "$base_commit"
             while IFS= read -r -d '' meta && IFS= read -r -d '' old && IFS= read -r -d '' new; do
-              [[ "${old%/*}" == "${new%/*}" || ( "$old" == libs/*.cs && "$new" == "src/${old#libs/}" ) ]] || continue
+              if [[ "${old%/*}" != "${new%/*}" ]]; then
+                case "$old" in
+                  libs/*.cs|analyzers/*.cs|source-generators/*.cs) [[ "$new" == "src/${old#*/}" ]] || continue ;;
+                  *) continue ;;
+                esac
+              fi
               read -r mode _ blob _ <<< "$meta"
               printf '0 %s\t%s\0' "${blob//?/0}" "$old"
               printf '%s %s\t%s\0' "${mode#:}" "$blob" "$new"

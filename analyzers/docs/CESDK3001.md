@@ -22,7 +22,7 @@ would remove an API from `CheatEngine.SDK.Engine` without anyone noticing. The g
 
 ## What is checked
 
-The grammar in [`source-generators/CheatEngine.SDK.SourceGenerators.EngineApi/README.md`](../../source-generators/CheatEngine.SDK.SourceGenerators.EngineApi/README.md#spec-file-format):
+The grammar in [`src/CheatEngine.SDK.SourceGenerators.EngineApi/README.md`](../../src/CheatEngine.SDK.SourceGenerators.EngineApi/README.md#spec-file-format):
 `key: value` lines, blocks separated by blank lines, the header keys, the entry keys and their counts, the value kinds,
 reserved generated locals, and generated-member collisions inside one file.
 

@@ -97,7 +97,10 @@ internal sealed class PublicApiLibrary
 		SortedSet<string> directories = new(StringComparer.Ordinal);
 		foreach (string project in RepositoryRoot.EnumerateSourceFiles("*.csproj"))
 		{
-			if (project.StartsWith("src/", StringComparison.Ordinal) && !string.Equals(project, "src/CheatEngine.SDK/CheatEngine.SDK.csproj", StringComparison.Ordinal))
+			if (project.StartsWith("src/", StringComparison.Ordinal) &&
+				!project.StartsWith("src/CheatEngine.SDK.Analyzers", StringComparison.Ordinal) &&
+				!project.StartsWith("src/CheatEngine.SDK.SourceGenerators.", StringComparison.Ordinal) &&
+				!string.Equals(project, "src/CheatEngine.SDK/CheatEngine.SDK.csproj", StringComparison.Ordinal))
 			{
 				directories.Add(project[..project.LastIndexOf('/')]);
 			}

@@ -7,7 +7,7 @@
 
   <ItemGroup>
     <!-- Normal reference: tests instantiate the generator; it must not run over the test project itself. -->
-    <ProjectReference Include="../../source-generators/CheatEngine.SDK.SourceGenerators.LuaBridgeContract/CheatEngine.SDK.SourceGenerators.LuaBridgeContract.csproj"/>
+    <ProjectReference Include="../../src/CheatEngine.SDK.SourceGenerators.LuaBridgeContract/CheatEngine.SDK.SourceGenerators.LuaBridgeContract.csproj"/>
   </ItemGroup>
 
   <ItemGroup>

@@ -96,11 +96,14 @@
 
   <PropertyGroup Label="Folder profiles">
     <_CheatEngineSdkFolder>$([MSBuild]::MakeRelative('$(RepoRoot)', '$(MSBuildProjectDirectory)').Replace('\', '/'))/</_CheatEngineSdkFolder>
+    <_CheatEngineSdkCompilerProject Condition="$(_CheatEngineSdkFolder.StartsWith('src/CheatEngine.SDK.Analyzers')) or
+                                              $(_CheatEngineSdkFolder.StartsWith('src/CheatEngine.SDK.SourceGenerators.'))">true</_CheatEngineSdkCompilerProject>
+    <_CheatEngineSdkShippingProject Condition="$(_CheatEngineSdkFolder.StartsWith('src/')) and '$(_CheatEngineSdkCompilerProject)' != 'true'">true</_CheatEngineSdkShippingProject>
   </PropertyGroup>
   <Import Project="$(RepoRoot)eng/Shipping.props"
-          Condition="$(_CheatEngineSdkFolder.StartsWith('src/'))"/>
+          Condition="'$(_CheatEngineSdkShippingProject)' == 'true'"/>
   <Import Project="$(RepoRoot)eng/RoslynComponent.props"
-          Condition="$(_CheatEngineSdkFolder.StartsWith('analyzers/')) or $(_CheatEngineSdkFolder.StartsWith('source-generators/'))"/>
+          Condition="'$(_CheatEngineSdkCompilerProject)' == 'true'"/>
   <Import Project="$(RepoRoot)eng/Tests.props"
           Condition="$(_CheatEngineSdkFolder.StartsWith('tests/'))"/>
 </Project>

@@ -152,27 +152,12 @@ public sealed class LocalDebuggerSession : IDisposable
 
 			if (command == Command.Pause)
 			{
-				if (current.IsBroken == true || current.IsPaused)
-				{
-					return current.IsBroken == false && _pausedBySession;
-				}
-
-				if (!HasCommand(state, "unpause"u8) || !PushCommand(state, "pause"u8) || !Current())
-				{
-					return false;
-				}
-
-				_pausedBySession = true;
-				return state.TryCall(0, 0).IsOk && TryObserve(out DebuggerObservation afterPause) &&
-					   afterPause.IsDebugging && afterPause.IsPaused && afterPause.IsBroken == false;
+				return Pause(state, current);
 			}
 
-			if (current.IsBroken == true || current.IsPaused)
+			if ((current.IsBroken == true || current.IsPaused) && !Resume(state, current))
 			{
-				if (!Resume(state, current))
-				{
-					return false;
-				}
+				return false;
 			}
 
 			_pausedBySession = false;
@@ -183,6 +168,23 @@ public sealed class LocalDebuggerSession : IDisposable
 		{
 			_busy = false;
 		}
+	}
+
+	private bool Pause(LuaState state, DebuggerObservation current)
+	{
+		if (current.IsBroken == true || current.IsPaused)
+		{
+			return current.IsBroken == false && _pausedBySession;
+		}
+
+		if (!HasCommand(state, "unpause"u8) || !PushCommand(state, "pause"u8) || !Current())
+		{
+			return false;
+		}
+
+		_pausedBySession = true;
+		return state.TryCall(0, 0).IsOk && TryObserve(out DebuggerObservation afterPause) &&
+			   afterPause.IsDebugging && afterPause.IsPaused && afterPause.IsBroken == false;
 	}
 
 	private bool Resume(LuaState state, DebuggerObservation current)

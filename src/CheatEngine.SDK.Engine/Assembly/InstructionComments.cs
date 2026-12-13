@@ -160,10 +160,11 @@ public static class InstructionComments
 			if (replacement is not null)
 			{
 				status = InstructionProfiles.TryVerifyCurrent(state, targetProfile.Target);
-				if (status != InstructionOperationStatus.Success)
-				{
-					return status;
-				}
+			}
+
+			if (status != InstructionOperationStatus.Success)
+			{
+				return status;
 			}
 
 			Address.Push(state, address);

@@ -257,15 +257,18 @@ public sealed partial class MemoryScanSession
 		}
 
 		int expected = entries.ContainsKey(0) ? 0 : 1;
-		foreach (int key in entries.Keys)
+		ImmutableArray<string>.Builder names = ImmutableArray.CreateBuilder<string>(entries.Count);
+		foreach ((int key, string name) in entries)
 		{
 			if (key != expected++)
 			{
 				throw InvalidDetail(operation);
 			}
+
+			names.Add(name);
 		}
 
-		return [.. entries.Values];
+		return names.MoveToImmutable();
 	}
 
 	private static void CheckCall(LuaState state, LuaStatus status, string operation)

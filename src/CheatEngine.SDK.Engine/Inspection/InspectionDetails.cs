@@ -201,7 +201,8 @@ public static class InspectionDetails
 			Address.Push(state, address.Value);
 		}
 
-		return state.TryCall(address.HasValue ? 1 : 0, 1).IsOk ? InspectionStatus.Success : InspectionStatus.LuaFailure;
+		int arguments = address.HasValue ? 1 : 0;
+		return state.TryCall(arguments, 1).IsOk ? InspectionStatus.Success : InspectionStatus.LuaFailure;
 	}
 
 	private static InspectionStatus Copy<T>(LuaRef cache, ReadOnlySpan<byte> name, ItemReader<T> read,

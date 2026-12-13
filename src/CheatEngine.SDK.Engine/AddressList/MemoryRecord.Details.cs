@@ -138,8 +138,12 @@ public readonly partial struct MemoryRecord
 			return false;
 		}
 
-		kind = addressGroup ? MemoryRecordGrouping.AddressGroup :
-			group ? MemoryRecordGrouping.Group : MemoryRecordGrouping.Record;
+		kind = (addressGroup, group) switch
+		{
+			(true, _) => MemoryRecordGrouping.AddressGroup,
+			(false, true) => MemoryRecordGrouping.Group,
+			_ => MemoryRecordGrouping.Record
+		};
 		return true;
 	}
 

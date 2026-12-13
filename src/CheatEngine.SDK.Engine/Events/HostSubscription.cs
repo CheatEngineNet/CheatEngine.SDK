@@ -1,7 +1,5 @@
 using System;
 using System.Diagnostics.CodeAnalysis;
-using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 
 using CheatEngine.SDK.Annotations.Lifetime;
 using CheatEngine.SDK.Engine.AddressList;
@@ -97,10 +95,10 @@ public sealed class HostSubscription : IDisposable
 
 	// Each fixed factory returns a cleanup closure before it creates any CE object. Root teardown before starting
 	// delivery so even a failed property assignment cannot leave an unowned registration.
-	private static unsafe Action<LuaState>? Install(LuaState state, Action callback, string factory, int[] arguments)
+	private static Action<LuaState>? Install(LuaState state, Action callback, string factory, int[] arguments)
 	{
 		using LuaFrame frame = new(state);
-		if (!LuaCallback.TryCreate(state, new LuaNativeFunction(&Notify), callback, out LuaCallback<Action>? bridge).IsOk || bridge is null)
+		if (!LuaCallback.TryCreate(state, LuaNativeFunction.Notification, callback, out LuaCallback<Action>? bridge).IsOk || bridge is null)
 		{
 			return null;
 		}
@@ -163,25 +161,6 @@ public sealed class HostSubscription : IDisposable
 			{
 				bridge.Release(state);
 			}
-		}
-	}
-
-	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
-	private static int Notify(nint handle)
-	{
-		LuaState state = new(handle);
-		try
-		{
-			if (LuaThunk.TryGetState(state, out Action? callback))
-			{
-				callback();
-			}
-
-			return 0;
-		}
-		catch (Exception exception)
-		{
-			return LuaThunk.Fail(state, exception);
 		}
 	}
 

@@ -87,7 +87,15 @@ public readonly partial struct MemoryRecord
 	{
 		ArgumentOutOfRangeException.ThrowIfNegative(index);
 		offset = default;
-		if (!TryGetOffsetCount(out int count) || count < 0)
+		using LuaRuntimeOperation operation = LuaRuntime.AcquireOperation();
+		LuaState state = operation.State;
+		using LuaFrame frame = new(state);
+		if (!Handle.TryGetPropertyLeavingObject(state, "OffsetCount"u8).IsOk)
+		{
+			return InspectionStatus.LuaFailure;
+		}
+
+		if (!Int32Marshaller.TryRead(state, -1, out int count) || count < 0)
 		{
 			return InspectionStatus.InvalidResult;
 		}
@@ -97,10 +105,8 @@ public readonly partial struct MemoryRecord
 			return InspectionStatus.NotFound;
 		}
 
-		using LuaRuntimeOperation operation = LuaRuntime.AcquireOperation();
-		LuaState state = operation.State;
-		using LuaFrame frame = new(state);
-		if (!Handle.TryGetPropertyLeavingObject(state, "Offset"u8).IsOk || !state.TryGetIndex(-1, index).IsOk)
+		state.Pop(1);
+		if (!state.TryGetField(-1, "Offset"u8).IsOk || !state.TryGetIndex(-1, index).IsOk)
 		{
 			return InspectionStatus.LuaFailure;
 		}

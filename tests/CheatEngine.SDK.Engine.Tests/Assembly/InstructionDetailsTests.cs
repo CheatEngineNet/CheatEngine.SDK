@@ -17,10 +17,10 @@ public sealed class InstructionDetailsTests
 		using HostScope scope = new(lua);
 		EngineTest.Run(scope.State, """
 		                            function disassembleBytes(hex, origin)
-		                              if hex == "90" then assert(origin == 0) return "nop" end
-		                              if hex == "0F" then return "" end
+		                              if hex == "90" then assert(origin == 0) return "nop", {bytes={144}} end
+		                              if hex == "0F" then return "", {bytes={15}} end
 		                              assert(hex == "90AB" and origin == -1)
-		                              return "λ"
+		                              return "λ", {bytes={144}}
 		                            end
 		                            """u8);
 		Assert.Equal(InstructionOperationStatus.Success,
@@ -34,6 +34,38 @@ public sealed class InstructionDetailsTests
 		Assert.Empty(rejected);
 		Assert.Equal(InstructionOperationStatus.InvalidResult,
 			InstructionDetails.TryDisassembleBytes([0x0F], null, 2, out _));
+		Assert.Equal(0, scope.State.Top);
+	}
+
+	[Fact]
+	public void Preview_rejects_replaced_missing_malformed_or_extended_instruction_bytes()
+	{
+		EngineTest.RequireNativeLua();
+		using NativeLuaState lua = new();
+		using HostScope scope = new(lua);
+		EngineTest.Run(scope.State, """
+		                            function disassembleBytes(hex, origin)
+		                              assert(hex == "CC")
+		                              if origin == 1 then return "nop", {bytes={144}} end
+		                              if origin == 2 then return "int3" end
+		                              if origin == 3 then return "int3", {} end
+		                              if origin == 4 then return "int3", {bytes={}} end
+		                              if origin == 5 then return "int3", {bytes={204, 0}} end
+		                              if origin == 6 then return "int3", {bytes={204, extra=true}} end
+		                              return "int3", {bytes={204}}
+		                            end
+		                            """u8);
+		for (ulong origin = 1; origin <= 6; origin++)
+		{
+			Assert.Equal(InstructionOperationStatus.InvalidResult,
+				InstructionDetails.TryDisassembleBytes([0xCC], new Address(origin), 64, out string rejected));
+			Assert.Empty(rejected);
+			Assert.Equal(0, scope.State.Top);
+		}
+
+		Assert.Equal(InstructionOperationStatus.Success,
+			InstructionDetails.TryDisassembleBytes([0xCC], null, 64, out string text));
+		Assert.Equal("int3", text);
 		Assert.Equal(0, scope.State.Top);
 	}
 
@@ -110,6 +142,7 @@ public sealed class InstructionDetailsTests
 			InstructionDetails.TryDecodeInstruction(profile, 88UL, 5, out DecodedInstruction next));
 		Assert.Equal(42UL, first.Address.Value);
 		Assert.Equal(88UL, next.Address.Value);
+		Assert.Equal(string.Empty, first.Prefix);
 		Assert.Equal("nop", first.Opcode);
 		Assert.Equal("λ", first.Description);
 		Assert.Equal<byte>([144], first.Bytes);
@@ -120,6 +153,39 @@ public sealed class InstructionDetailsTests
 		Assert.Equal(1, scope.State.Top);
 		Assert.Equal(17, EngineTest.ReadInteger(scope.State, -1));
 		scope.State.Pop(1);
+	}
+
+	[Fact]
+	public void Decode_distinguishes_unavailable_prefix_metadata_from_reported_prefix_text()
+	{
+		EngineTest.RequireNativeLua();
+		using NativeLuaState lua = new();
+		using HostScope scope = new(lua);
+		InstructionTargetProfile profile = Observe(scope.State);
+		EngineTest.Run(scope.State, """
+		                            function createDisassembler()
+		                              local data = {opcode="movsb", isRep=true, bytes={243,164}}
+		                              return {
+		                                disassemble=function(a)
+		                                  data.address=a
+		                                  if a == 2 then data.prefix="repe " end
+		                                end,
+		                                getLastDisassembleData=function() return data end,
+		                                destroy=function() end
+		                              }
+		                            end
+		                            """u8);
+		Assert.Equal(InstructionOperationStatus.Success,
+			InstructionDetails.TryDecodeInstruction(profile, 1UL, 5, out DecodedInstruction omitted));
+		Assert.Null(omitted.Prefix);
+		Assert.Equal("movsb", omitted.Opcode);
+		Assert.Equal<byte>([0xF3, 0xA4], omitted.Bytes);
+		Assert.Equal(InstructionOperationStatus.Success,
+			InstructionDetails.TryDecodeInstruction(profile, 2UL, 10, out DecodedInstruction reported));
+		Assert.Equal("repe ", reported.Prefix);
+		Assert.Equal(InstructionOperationStatus.OutputTooLong,
+			InstructionDetails.TryDecodeInstruction(profile, 2UL, 9, out _));
+		Assert.Equal(0, scope.State.Top);
 	}
 
 	[Fact]

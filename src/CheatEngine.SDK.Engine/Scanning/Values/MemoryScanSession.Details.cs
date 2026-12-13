@@ -22,6 +22,10 @@ public sealed partial class MemoryScanSession
 	private const string SaveOperation = "MemoryScan.SaveResults";
 	private const int MaximumNames = 1024;
 
+	// CE can list a name even if it failed to copy one of the files. A failed confirmation
+	// must never make that name available for comparison during this scan.
+	private HashSet<string>? _unconfirmedResults;
+
 	/// <summary>Samples this scanner without waiting, pumping messages or initializing the found list.</summary>
 	/// <returns>The counters at the time of the call. A sample is also valid if CE finished before it was read.</returns>
 	/// <exception cref="MemoryScanStateException">There is no outstanding scan or the session was reentered.</exception>
@@ -86,16 +90,18 @@ public sealed partial class MemoryScanSession
 	[RequiresPluginEnabled]
 	public ImmutableArray<string> GetSavedResults()
 	{
-		return WithScanner(ListOperation, MemoryScanState.ResultsReady,
+		ImmutableArray<string> names = WithScanner(ListOperation, MemoryScanState.ResultsReady,
 			static (state, scanner) => ReadNames(state, scanner, ListOperation));
+		return _unconfirmedResults is { Count: > 0 } ? names.RemoveAll(_unconfirmedResults.Contains) : names;
 	}
 
 	/// <summary>Checks a portable comparison name. CE can use names in its temporary scan files.</summary>
 	/// <param name="name">One to 64 ASCII letters, digits, underscores or hyphens.</param>
-	/// <returns>True for a valid name, including FIRST for comparison only.</returns>
+	/// <returns>True for a valid name, including FIRST for comparison only. TMP and UNDO are reserved.</returns>
 	public static bool IsValidResultName(string? name)
 	{
-		if (name is not { Length: > 0 and <= 64 })
+		if (name is not { Length: > 0 and <= 64 } || name.Equals("TMP", StringComparison.OrdinalIgnoreCase) ||
+			name.Equals("UNDO", StringComparison.OrdinalIgnoreCase))
 		{
 			return false;
 		}
@@ -111,7 +117,7 @@ public sealed partial class MemoryScanSession
 		return true;
 	}
 
-	/// <summary>Asks CE to save this completed scan and checks that the name appears in its list.</summary>
+	/// <summary>Saves a completed scan and checks that CE lists and can reopen the comparison.</summary>
 	/// <param name="name">A portable name accepted by <see cref="IsValidResultName" /> other than FIRST.</param>
 	/// <param name="cancellationToken">Observed before the save. An accepted save cannot be interrupted.</param>
 	/// <returns>True when confirmed, false for a duplicate name (case insensitive). No existing result is overwritten.</returns>
@@ -125,19 +131,24 @@ public sealed partial class MemoryScanSession
 	{
 		if (!IsValidResultName(name) || name.Equals("FIRST", StringComparison.OrdinalIgnoreCase))
 		{
-			throw new ArgumentException("Supply a portable saved result name other than FIRST.", nameof(name));
+			throw new ArgumentException("Choose a result name other than FIRST, TMP or UNDO.", nameof(name));
 		}
 
 		return WithScanner(SaveOperation, MemoryScanState.ResultsReady, (state, scanner) =>
 		{
 			cancellationToken.ThrowIfCancellationRequested();
 			ImmutableArray<string> before = ReadNames(state, scanner, SaveOperation);
+			if (_unconfirmedResults?.Contains(name) == true)
+			{
+				throw UnconfirmedResult();
+			}
+
 			if (before.Contains(name, StringComparer.OrdinalIgnoreCase))
 			{
 				return false;
 			}
 
-			if (before.Length >= MaximumNames)
+			if (before.Length >= MaximumNames || _unconfirmedResults?.Count >= MaximumNames)
 			{
 				throw InvalidDetail(SaveOperation);
 			}
@@ -147,6 +158,8 @@ public sealed partial class MemoryScanSession
 			EnsureDetailActive();
 			cancellationToken.ThrowIfCancellationRequested();
 			StringMarshaller.Push(state, name);
+			_unconfirmedResults ??= new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+			_unconfirmedResults.Add(name);
 			CheckCall(state, scanner.TryCallMethod(state, "saveCurrentResults"u8, 1, 0), SaveOperation);
 			EnsureDetailActive();
 			// A target switch after the write makes its outcome uncertain. Do not report the same refusal
@@ -157,15 +170,41 @@ public sealed partial class MemoryScanSession
 					"The target or runtime changed after the save. The saved name could not be confirmed.");
 			}
 
-			EnsureDetailActive();
-			if (!ReadNames(state, scanner, SaveOperation).Contains(name, StringComparer.OrdinalIgnoreCase))
-			{
-				throw InvalidDetail(SaveOperation);
-			}
-
+			ConfirmSavedResult(state, scanner, name);
+			_unconfirmedResults.Remove(name);
 			return true;
 		});
 	}
+
+	private void ConfirmSavedResult(LuaState state, CEObject scanner, string name)
+	{
+		EnsureDetailActive();
+		if (!ReadNames(state, scanner, SaveOperation).Contains(name, StringComparer.OrdinalIgnoreCase))
+		{
+			throw UnconfirmedResult();
+		}
+
+		// CE 7.7 LuaMemscan.pas creates a new TSavedScanHandler on each call. Its constructor opens
+		// both comparison files. A failed open returns nil and an error. Release our handler immediately.
+		EnsureDetailActive();
+		StringMarshaller.Push(state, name);
+		CheckCall(state, scanner.TryCallMethod(state, "getSavedResultHandler"u8, 1, 1), SaveOperation);
+		if (!CEObject.TryRead(state, -1, out CEObject handler))
+		{
+			throw UnconfirmedResult();
+		}
+
+		CheckCall(state, handler.TryDestroy(state), SaveOperation);
+		EnsureDetailActive();
+		if (TryEnsureCurrentContext(state) != MemoryScanMaterializationStatus.Success)
+		{
+			throw UnconfirmedResult();
+		}
+	}
+
+	private static MemoryScanException UnconfirmedResult() =>
+		new(MemoryScanFailureKind.UnexpectedResult, SaveOperation,
+			"Cheat Engine could not confirm a usable comparison. Choose a new name or reset the scan.");
 
 	private T WithScanner<T>(string operation, MemoryScanState expected, Func<LuaState, CEObject, T> read)
 	{

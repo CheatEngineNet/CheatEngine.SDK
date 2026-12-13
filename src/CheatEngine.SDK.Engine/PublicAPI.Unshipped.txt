@@ -224,8 +224,8 @@ CheatEngine.SDK.Engine.Assembly.DecodedInstruction.Address.init -> void
 CheatEngine.SDK.Engine.Assembly.DecodedInstruction.Bytes.get -> System.Collections.Immutable.ImmutableArray<byte>
 CheatEngine.SDK.Engine.Assembly.DecodedInstruction.Bytes.init -> void
 CheatEngine.SDK.Engine.Assembly.DecodedInstruction.DecodedInstruction() -> void
-CheatEngine.SDK.Engine.Assembly.DecodedInstruction.DecodedInstruction(CheatEngine.SDK.Engine.Values.Address Address, string! Prefix, string! Opcode, string! Parameters, string! Description, System.Collections.Immutable.ImmutableArray<byte> Bytes) -> void
-CheatEngine.SDK.Engine.Assembly.DecodedInstruction.Deconstruct(out CheatEngine.SDK.Engine.Values.Address Address, out string! Prefix, out string! Opcode, out string! Parameters, out string! Description, out System.Collections.Immutable.ImmutableArray<byte> Bytes) -> void
+CheatEngine.SDK.Engine.Assembly.DecodedInstruction.DecodedInstruction(CheatEngine.SDK.Engine.Values.Address Address, string? Prefix, string! Opcode, string! Parameters, string! Description, System.Collections.Immutable.ImmutableArray<byte> Bytes) -> void
+CheatEngine.SDK.Engine.Assembly.DecodedInstruction.Deconstruct(out CheatEngine.SDK.Engine.Values.Address Address, out string? Prefix, out string! Opcode, out string! Parameters, out string! Description, out System.Collections.Immutable.ImmutableArray<byte> Bytes) -> void
 CheatEngine.SDK.Engine.Assembly.DecodedInstruction.Description.get -> string!
 CheatEngine.SDK.Engine.Assembly.DecodedInstruction.Description.init -> void
 CheatEngine.SDK.Engine.Assembly.DecodedInstruction.Equals(CheatEngine.SDK.Engine.Assembly.DecodedInstruction other) -> bool
@@ -233,7 +233,7 @@ CheatEngine.SDK.Engine.Assembly.DecodedInstruction.Opcode.get -> string!
 CheatEngine.SDK.Engine.Assembly.DecodedInstruction.Opcode.init -> void
 CheatEngine.SDK.Engine.Assembly.DecodedInstruction.Parameters.get -> string!
 CheatEngine.SDK.Engine.Assembly.DecodedInstruction.Parameters.init -> void
-CheatEngine.SDK.Engine.Assembly.DecodedInstruction.Prefix.get -> string!
+CheatEngine.SDK.Engine.Assembly.DecodedInstruction.Prefix.get -> string?
 CheatEngine.SDK.Engine.Assembly.DecodedInstruction.Prefix.init -> void
 CheatEngine.SDK.Engine.Assembly.EstimatedFunctionRange
 CheatEngine.SDK.Engine.Assembly.EstimatedFunctionRange.Deconstruct(out CheatEngine.SDK.Engine.Values.Address Start, out CheatEngine.SDK.Engine.Values.Address End) -> void

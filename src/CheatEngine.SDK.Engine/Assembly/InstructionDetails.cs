@@ -24,17 +24,22 @@ public static class InstructionDetails
 	/// <summary>Maximum total UTF-8 bytes copied by one operation.</summary>
 	public const int MaximumUtf8Bytes = 1_048_576;
 
+	private const int MaximumInstructionBytes = 32;
+
 	private static readonly LuaRef SBytes = new();
 	private static readonly LuaRef SHeader = new();
 	private static readonly LuaRef SRange = new();
 	private static readonly LuaRef SCreate = new();
 
-	/// <summary>Decodes a supplied byte sequence in CE's current mode without reading target bytes.</summary>
+	/// <summary>Previews the first instruction in a supplied byte sequence using CE's current decoder mode.</summary>
 	/// <param name="bytes">Between one and <see cref="MaximumInputBytes" /> bytes.</param>
 	/// <param name="origin">The origin for relative operands, or null to use zero.</param>
 	/// <param name="maximumUtf8Bytes">Maximum copied output size, from zero to <see cref="MaximumUtf8Bytes" />.</param>
 	/// <param name="text">CE's full preview on success, otherwise an empty string.</param>
-	/// <returns>The query status. A preview is not a guarantee of valid or complete instruction boundaries.</returns>
+	/// <returns>
+	///     The query status. Missing instruction bytes or bytes that differ from the start of the supplied buffer
+	///     produce <see cref="InstructionOperationStatus.InvalidResult" />. Trailing input is allowed.
+	/// </returns>
 	/// <exception cref="ArgumentOutOfRangeException">The input or text limit lies outside its bounds.</exception>
 	/// <exception cref="InvalidOperationException">The plugin is disabled or this thread has no Lua state.</exception>
 	[RequiresPluginEnabled]
@@ -64,12 +69,41 @@ public static class InstructionDetails
 		}
 
 		Address.Push(state, origin.GetValueOrDefault());
-		if (!state.TryCall(2, 1).IsOk)
+		if (!state.TryCall(2, 2).IsOk)
 		{
 			return InstructionOperationStatus.LuaFailure;
 		}
 
+		status = VerifyPreview(state, hex);
+		if (status != InstructionOperationStatus.Success)
+		{
+			return status;
+		}
+
+		state.Pop(1);
 		return ReadText(state, ref maximumUtf8Bytes, false, out text);
+	}
+
+	private static InstructionOperationStatus VerifyPreview(LuaState state, ReadOnlySpan<byte> suppliedHex)
+	{
+		using LuaFrame frame = new(state);
+		if (!state.IsTable(-1))
+		{
+			return InstructionOperationStatus.InvalidResult;
+		}
+
+		InstructionOperationStatus status = ReadBytes(state, state.Top, out ImmutableArray<byte> decoded);
+		if (status != InstructionOperationStatus.Success)
+		{
+			return status;
+		}
+
+		// CE may substitute bytes during decoding. Compare with the exact input sent to Lua before publishing text.
+		Span<byte> decodedHex = stackalloc byte[MaximumInstructionBytes * 2];
+		bool encoded = Convert.TryToHexString(decoded.AsSpan(), decodedHex, out int written);
+		return encoded && suppliedHex.StartsWith(decodedHex[..written])
+			? InstructionOperationStatus.Success
+			: InstructionOperationStatus.InvalidResult;
 	}
 
 	/// <summary>Reads the user-defined address header separately from a line comment.</summary>
@@ -131,7 +165,10 @@ public static class InstructionDetails
 	/// <param name="profile">A profile observed for the selected process.</param>
 	/// <param name="address">The instruction address.</param>
 	/// <param name="maximumUtf8Bytes">Aggregate text limit, from zero to <see cref="MaximumUtf8Bytes" />.</param>
-	/// <param name="instruction">Copied fields and bytes on success, otherwise the default value.</param>
+	/// <param name="instruction">
+	///     Copied fields and bytes on success, otherwise the default value. The prefix is null when CE omitted
+	///     the metadata field, even when the instruction has a prefix.
+	/// </param>
 	/// <returns>The status of the decode, cleanup and target checks. No snapshot is returned on cleanup failure.</returns>
 	/// <exception cref="ArgumentOutOfRangeException">The text limit lies outside its bounds.</exception>
 	/// <exception cref="InvalidOperationException">The plugin is disabled or this thread has no Lua state.</exception>
@@ -258,6 +295,7 @@ public static class InstructionDetails
 			return status;
 		}
 
+		string? reportedPrefix = state.IsNil(-1) ? null : prefix;
 		status = ReadField(state, table, "opcode"u8, ref limit, false, out string opcode);
 		if (status != InstructionOperationStatus.Success)
 		{
@@ -279,7 +317,7 @@ public static class InstructionDetails
 		status = ReadBytes(state, table, out ImmutableArray<byte> bytes);
 		if (status == InstructionOperationStatus.Success)
 		{
-			instruction = new DecodedInstruction(address, prefix, opcode, parameters, description, bytes);
+			instruction = new DecodedInstruction(address, reportedPrefix, opcode, parameters, description, bytes);
 		}
 
 		return status;
@@ -293,14 +331,14 @@ public static class InstructionDetails
 			return InstructionOperationStatus.LuaFailure;
 		}
 
-		if (!state.IsTable(-1) || state.RawLength(-1) is 0 or > 32)
+		if (!state.IsTable(-1) || state.RawLength(-1) is 0 or > MaximumInstructionBytes)
 		{
 			return InstructionOperationStatus.InvalidResult;
 		}
 
 		int byteTable = state.Top;
 		int length = state.RawSequenceCount(byteTable);
-		Span<byte> buffer = stackalloc byte[32];
+		Span<byte> buffer = stackalloc byte[MaximumInstructionBytes];
 		int copied = 0;
 		state.PushNil();
 		while (true)

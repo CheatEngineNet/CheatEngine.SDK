@@ -73,7 +73,12 @@ public sealed class MemoryScanDetailsTests
 		using NativeLuaState state = new();
 		using HostScope scope = new(state);
 		using MemoryScanSession session = Complete(scope.State);
+		FakeHost.CreateObject(scope.State, "Object").Push(scope.State);
+		Assert.True(scope.State.TrySetGlobal("handler"u8).IsOk);
+		MemScanTestHost.Run(scope.State, "p.getSavedResultHandler = function(name) assert(name == 'Checkpoint_1') return handler end");
+		long destroyed = FakeHost.DestroyedCount(scope.State);
 		Assert.True(session.TrySaveResults("Checkpoint_1", TestContext.Current.CancellationToken));
+		Assert.Equal(destroyed + 1, FakeHost.DestroyedCount(scope.State));
 		Assert.False(session.TrySaveResults("checkpoint_1", TestContext.Current.CancellationToken));
 		Assert.Equal(["FIRST", "Checkpoint_1"], session.GetSavedResults());
 		MemScanTestHost.Run(scope.State, "p.saveCurrentResults = function() end");
@@ -81,6 +86,26 @@ public sealed class MemoryScanDetailsTests
 		Assert.Equal(MemoryScanState.ResultsReady, session.State);
 		session.Reset();
 		Assert.Throws<MemoryScanStateException>(() => session.GetSavedResults());
+	}
+
+	[Fact]
+	public void Unreadable_comparisons_are_not_offered_or_used_even_if_the_host_lists_them()
+	{
+		EngineTest.RequireNativeLua();
+		using NativeLuaState state = new();
+		using HostScope scope = new(state);
+		using MemoryScanSession session = Complete(scope.State);
+		MemScanTestHost.Run(scope.State, "p.getSavedResultHandler = function() return nil, 'missing file' end");
+		CancellationToken token = TestContext.Current.CancellationToken;
+		MemoryScanException error = Assert.Throws<MemoryScanException>(() => session.TrySaveResults("Broken", token));
+		Assert.Equal(MemoryScanFailureKind.UnexpectedResult, error.FailureKind);
+		Assert.Equal("FIRST", Assert.Single(session.GetSavedResults()));
+		Assert.Throws<MemoryScanException>(() => session.TrySaveResults("BROKEN", token));
+		NextScanRequest request = new(ScanOption.ExactValue, RoundingType.Rounded, "90", string.Empty, false,
+			false, false, false, false, "broken");
+		Assert.Throws<ArgumentException>(() => session.StartNextScan(request));
+		Assert.Equal(MemoryScanState.ResultsReady, session.State);
+		Assert.Equal(0, scope.State.Top);
 	}
 
 	[Theory]
@@ -108,6 +133,8 @@ public sealed class MemoryScanDetailsTests
 		using MemoryScanSession session = Complete(scope.State);
 		MemScanTestHost.Run(scope.State, "names = { [0] = 'FIRST' }");
 		Assert.Throws<ArgumentException>(() => session.TrySaveResults("first", TestContext.Current.CancellationToken));
+		Assert.Throws<ArgumentException>(() => session.TrySaveResults("TmP", TestContext.Current.CancellationToken));
+		Assert.Throws<ArgumentException>(() => session.TrySaveResults("unDO", TestContext.Current.CancellationToken));
 		Assert.Throws<ArgumentException>(() => session.TrySaveResults("../name", TestContext.Current.CancellationToken));
 		Assert.Throws<ArgumentException>(() => session.TrySaveResults(new string('a', 65), TestContext.Current.CancellationToken));
 		Assert.Throws<OperationCanceledException>(() => session.TrySaveResults("canceled", new CancellationToken(true)));

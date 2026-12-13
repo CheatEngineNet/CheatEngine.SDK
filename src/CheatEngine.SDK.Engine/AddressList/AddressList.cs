@@ -202,8 +202,17 @@ public readonly struct AddressList(CEObject handle) : IEquatable<AddressList>, I
 			return InspectionStatus.NotFound;
 		}
 
-		if (!MemoryRecord.TryRead(state, -1, out MemoryRecord candidate) ||
-			!candidate.TryGetId(out MemoryRecordId observed) || observed != id)
+		if (!MemoryRecord.TryRead(state, -1, out MemoryRecord candidate))
+		{
+			return InspectionStatus.InvalidResult;
+		}
+
+		if (!state.TryGetField(-1, "ID"u8).IsOk)
+		{
+			return InspectionStatus.LuaFailure;
+		}
+
+		if (!MemoryRecordId.TryRead(state, -1, out MemoryRecordId observed) || observed != id)
 		{
 			return InspectionStatus.InvalidResult;
 		}

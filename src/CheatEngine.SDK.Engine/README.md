@@ -492,7 +492,10 @@ Read progress only while the session is scanning. A sample can be taken between 
 Only a completed wait publishes the results. For a later comparison, set the optional
 `savedResultName` on the `NextScanRequest` to an available name and call `StartNextScan` followed by
 `WaitForCompletion`. CE reserves `FIRST` for the first scan. Choose 1–64 ASCII letters, digits, underscores
-or hyphens for your own name. An existing name returns false. Resetting the session ends its comparison history.
+or hyphens for your own name. CE also reserves `TMP` and `UNDO`, regardless of case. An existing confirmed
+name returns false. The SDK opens and releases a saved-result handler to check that CE can use the copy.
+If confirmation fails, CE may still list the name internally. The session hides that name and refuses
+comparisons against it. Choose a different name or reset the scan to clear its history.
 Release the session before changing targets.
 
 ### Symbol and instruction inspection
@@ -505,9 +508,11 @@ membership for a single address.
 
 Use `InstructionDetails.TryDisassembleBytes(bytes, origin, 4096, out string preview)` for a local buffer of
 1–65,536 bytes. The optional origin affects relative operands. Check for `InstructionOperationStatus.Success`.
+The preview fails if CE cannot confirm the first instruction's bytes or reports bytes that differ from your input.
 For a selected target, first obtain the instruction profile as shown below. `TryGetHeader` reads an address
 header independently of its line comment. `TryDecodeInstruction` copies the decoder fields into a managed
-value. `TryEstimateFunctionRange` returns a heuristic range that can be absent. Avoid treating it as a guaranteed
+value. A null `Prefix` means the host did not report this field. Only an explicit empty string means
+the host reported no prefix. `TryEstimateFunctionRange` returns a heuristic range that can be absent. Avoid treating it as a guaranteed
 function boundary.
 
 ### Own a local debugger session

@@ -530,6 +530,11 @@ public sealed partial class MemoryScanSession : IDisposable
 		RequireEnabledMainThread();
 		RequireState("StartNextScan", MemoryScanState.ResultsReady);
 		ValidateNextRequest(in request);
+		if (request.SavedResultName is { } name && _unconfirmedResults?.Contains(name) == true)
+		{
+			throw new ArgumentException("The saved comparison was not confirmed.", nameof(request));
+		}
+
 		BeginSessionCall("StartNextScan");
 		try
 		{
@@ -689,6 +694,7 @@ public sealed partial class MemoryScanSession : IDisposable
 			_scanMayBeRunning = false;
 			_terminationAttempted = false;
 			_termination = MemoryScanTerminationStatus.Unknown;
+			_unconfirmedResults = null;
 			CompleteTransition(MemoryScanState.New);
 			ObserveCancellationAfterNativeCall(cancellationToken);
 		}

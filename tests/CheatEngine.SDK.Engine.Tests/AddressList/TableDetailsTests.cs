@@ -26,6 +26,20 @@ public sealed class TableDetailsTests
 	}
 
 	[Theory]
+	[InlineData("o.getters.ID = function() error('unreadable') end", InspectionStatus.LuaFailure)]
+	[InlineData("o.props.ID = nil", InspectionStatus.InvalidResult)]
+	[InlineData("o.props.ID = false", InspectionStatus.InvalidResult)]
+	public void DetailedLookupDistinguishesFailedIdGetterFromInvalidId(string fields, InspectionStatus expected)
+	{
+		using AddressListTestHost host = new();
+		host.AddRecord(1, extra: fields);
+		Assert.True(AddressListAccess.TryGetCurrent(out EngineAddressList list));
+		Assert.Equal(expected, list.TryReadMemoryRecordById(new MemoryRecordId(1), out MemoryRecord record));
+		Assert.True(record.IsNull);
+		Assert.Equal(0, host.State.Top);
+	}
+
+	[Theory]
 	[InlineData("0", true, 0)]
 	[InlineData("3", true, 3)]
 	[InlineData("-1", false, 0)]
@@ -61,6 +75,20 @@ public sealed class TableDetailsTests
 		MemoryRecord record = new(host.AddRecord(1, extra: fields));
 		Assert.Equal(expected, record.TryReadScript(limit, out string? result));
 		Assert.Equal(text, result);
+		Assert.Equal(0, host.State.Top);
+	}
+
+	[Theory]
+	[InlineData("o.getters.OffsetCount = function() error('unreadable') end", InspectionStatus.LuaFailure)]
+	[InlineData("o.props.OffsetCount = nil", InspectionStatus.InvalidResult)]
+	[InlineData("o.props.OffsetCount = false", InspectionStatus.InvalidResult)]
+	[InlineData("o.props.OffsetCount = -1", InspectionStatus.InvalidResult)]
+	public void OffsetsDistinguishFailedCountGetterFromInvalidCount(string fields, InspectionStatus expected)
+	{
+		using AddressListTestHost host = new();
+		MemoryRecord record = new(host.AddRecord(1, extra: fields));
+		Assert.Equal(expected, record.TryReadOffset(0, out MemoryRecordOffset offset));
+		Assert.Equal(default, offset);
 		Assert.Equal(0, host.State.Top);
 	}
 

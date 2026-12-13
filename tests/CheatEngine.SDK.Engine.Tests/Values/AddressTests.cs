@@ -31,6 +31,51 @@ public sealed class AddressTests
 		}
 	}
 
+	[Fact]
+	public void TryParse_exhaustive_byte_and_char_boundaries_accept_only_ascii_whitespace_or_hex()
+	{
+		Span<char> text = stackalloc char[3];
+		Span<byte> bytes = stackalloc byte[3];
+		text[1] = '1';
+		bytes[1] = (byte) '1';
+		for (int value = 0; value <= char.MaxValue; value++)
+		{
+			char c = (char) value;
+			bool whitespace = c is ' ' or '\t' or '\n' or '\r' or '\f' or '\v';
+			text[0] = text[2] = c;
+			bool hex = char.IsAsciiHexDigit(c);
+			ulong expected = hex ? ulong.Parse(text, NumberStyles.HexNumber, CultureInfo.InvariantCulture)
+				: whitespace ? 1UL : 0UL;
+			bool success = Address.TryParse(text, out Address result);
+			Assert.Equal(whitespace || hex, success);
+			Assert.Equal(expected, result.Value);
+
+			if (value <= byte.MaxValue)
+			{
+				bytes[0] = bytes[2] = (byte) value;
+				Assert.Equal(success, Address.TryParse(bytes, out Address fromBytes));
+				Assert.Equal(result, fromBytes);
+			}
+		}
+	}
+
+	[Fact]
+	public void TryParse_whitespace_inside_digits_and_overflow_fail_with_zero_output()
+	{
+		string[] invalid = ["1 0", "1\t0", "1\n0", "1\r0", "1\f0", "1\v0",
+			"10000000000000000", "0x10000000000000000", "00010000000000000000"];
+		foreach (string text in invalid)
+		{
+			Assert.False(Address.TryParse(text.AsSpan(), out Address chars));
+			Assert.Equal(Address.Zero, chars);
+			Assert.False(Address.TryParse(Encoding.UTF8.GetBytes(text), out Address bytes));
+			Assert.Equal(Address.Zero, bytes);
+		}
+
+		Assert.True(Address.TryParse("000FFFFFFFFFFFFFFFF", out Address maximum));
+		Assert.Equal(ulong.MaxValue, maximum.Value);
+	}
+
 	[Theory]
 	[InlineData("00400000", 0x400000UL)]
 	[InlineData("400000", 0x400000UL)]

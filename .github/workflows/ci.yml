@@ -327,7 +327,7 @@ jobs:
               }
 
               # Scope coverage to the SDK's product code and generators.
-              if ($filename -notmatch '^(libs|src|srcs|source-generators|analyzers|native)/') {
+              if ($filename -notmatch '^(src|source-generators|analyzers|native)/') {
                 [void] $class.ParentNode.RemoveChild($class)
                 continue
               }

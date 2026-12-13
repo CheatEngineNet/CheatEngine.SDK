@@ -6,6 +6,7 @@
     <File Path=".gitignore"/>
     <File Path="CHANGELOG.md"/>
     <File Path="CODE_OF_CONDUCT.md"/>
+    <File Path="CONTRIBUTING.md"/>
     <File Path="Directory.Build.props"/>
     <File Path="Directory.Build.targets"/>
     <File Path="Directory.Packages.props"/>
@@ -15,6 +16,7 @@
     <File Path="nuget.config"/>
     <File Path="README.md"/>
     <File Path="RELEASING.md"/>
+    <File Path="ROADMAP.md"/>
     <File Path="SECURITY.md"/>
   </Folder>
   <Folder Name="/.github/">
@@ -48,6 +50,7 @@
     <File Path="eng/RoslynComponent.props"/>
     <File Path="eng/Shipping.props"/>
     <File Path="eng/Tests.props"/>
+    <File Path="eng/Update-NuGetLocks.ps1"/>
   </Folder>
   <Folder Name="/native/"/>
   <Folder Name="/native/cheat-engine/">
@@ -59,17 +62,40 @@
     <Project Path="analyzers/CheatEngine.SDK.Analyzers/CheatEngine.SDK.Analyzers.csproj"/>
   </Folder>
   <Folder Name="/analyzers/docs/">
-    <File Path="analyzers/docs/README.md"/>
     <File Path="analyzers/docs/CESDK0001.md"/>
     <File Path="analyzers/docs/CESDK0002.md"/>
+    <File Path="analyzers/docs/CESDK0003.md"/>
     <File Path="analyzers/docs/CESDK0004.md"/>
+    <File Path="analyzers/docs/CESDK0005.md"/>
+    <File Path="analyzers/docs/CESDK0006.md"/>
+    <File Path="analyzers/docs/CESDK1001.md"/>
+    <File Path="analyzers/docs/CESDK1003.md"/>
     <File Path="analyzers/docs/CESDK1004.md"/>
+    <File Path="analyzers/docs/CESDK1005.md"/>
+    <File Path="analyzers/docs/CESDK1020.md"/>
     <File Path="analyzers/docs/CESDK2001.md"/>
     <File Path="analyzers/docs/CESDK2002.md"/>
     <File Path="analyzers/docs/CESDK2003.md"/>
     <File Path="analyzers/docs/CESDK2004.md"/>
+    <File Path="analyzers/docs/CESDK2005.md"/>
+    <File Path="analyzers/docs/CESDK2006.md"/>
+    <File Path="analyzers/docs/CESDK2007.md"/>
+    <File Path="analyzers/docs/CESDK2010.md"/>
+    <File Path="analyzers/docs/CESDK2011.md"/>
+    <File Path="analyzers/docs/CESDK2012.md"/>
+    <File Path="analyzers/docs/CESDK2013.md"/>
+    <File Path="analyzers/docs/CESDK3001.md"/>
+    <File Path="analyzers/docs/CESDK3002.md"/>
+    <File Path="analyzers/docs/CESDK3003.md"/>
+    <File Path="analyzers/docs/CESDK3004.md"/>
+    <File Path="analyzers/docs/CESDK3005.md"/>
+    <File Path="analyzers/docs/CESDK5001.md"/>
     <File Path="analyzers/docs/CESDK5010.md"/>
     <File Path="analyzers/docs/CESDK5011.md"/>
+    <File Path="analyzers/docs/CESDK7001.md"/>
+    <File Path="analyzers/docs/CESDK9102.md"/>
+    <File Path="analyzers/docs/internal-lua-direct-api-boundary.md"/>
+    <File Path="analyzers/docs/README.md"/>
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/CheatEngine.SDK.Abi/CheatEngine.SDK.Abi.csproj"/>
@@ -141,6 +167,7 @@
     <Project Path="tests/CheatEngine.SDK.Tests.Shared/CheatEngine.SDK.Tests.Shared.csproj"/>
   </Folder>
   <Folder Name="/samples/">
+    <File Path="samples/api/README.md"/>
     <File Path="samples/README.md"/>
   </Folder>
   <Folder Name="/samples/01-first-plugin/">

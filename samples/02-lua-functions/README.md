@@ -44,6 +44,7 @@ leave unsafe compilation disabled.
 using System.Text;
 using CheatEngine.SDK.Annotations.Lua;
 using CheatEngine.SDK.Annotations.Plugin;
+using CheatEngine.SDK.Hosting.Context;
 using CheatEngine.SDK.Hosting.Plugin;
 using CheatEngine.SDK.Lua.Runtime;
 using CheatEngine.SDK.Lua.State;
@@ -53,13 +54,13 @@ namespace GameMath;
 [CheatEnginePlugin("Game Math")]
 public sealed class GameMathPlugin : CheatEnginePlugin
 {
-    protected override void OnEnable()
+    protected override void OnEnable(PluginContext context)
     {
         var status = Functions.RegisterLuaFunctions(LuaRuntime.AcquireState());
         if (!status.IsOk) throw new InvalidOperationException($"Lua registration failed: {status}.");
     }
 
-    protected override void OnDisable() => Functions.UnregisterLuaFunctions(LuaRuntime.AcquireState());
+    protected override void OnDisable(PluginContext context) => Functions.UnregisterLuaFunctions(LuaRuntime.AcquireState());
 }
 
 internal static partial class Functions

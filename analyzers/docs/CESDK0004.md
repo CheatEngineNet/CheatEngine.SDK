@@ -71,6 +71,7 @@ namespaces.
 
 ```csharp
 using CheatEngine.SDK.Annotations.Plugin;
+using CheatEngine.SDK.Hosting.Context;
 using CheatEngine.SDK.Hosting.Plugin;
 
 namespace MyPlugin;
@@ -78,8 +79,8 @@ namespace MyPlugin;
 [CheatEnginePlugin("Demo")]
 public sealed class DemoPlugin : CheatEnginePlugin
 {
-    protected override void OnEnable() { }
-    protected override void OnDisable() { }
+    protected override void OnEnable(PluginContext context) { }
+    protected override void OnDisable(PluginContext context) { }
 }
 ```
 

@@ -23,6 +23,7 @@ Derive one class from `CheatEnginePlugin` and mark it with the attribute:
 
 ```csharp
 using CheatEngine.SDK.Annotations.Plugin;
+using CheatEngine.SDK.Hosting.Context;
 using CheatEngine.SDK.Hosting.Plugin;
 
 namespace MyTrainer;
@@ -30,8 +31,8 @@ namespace MyTrainer;
 [CheatEnginePlugin("My Trainer")]
 public sealed class TrainerPlugin : CheatEnginePlugin
 {
-    protected override void OnEnable() { }
-    protected override void OnDisable() { }
+    protected override void OnEnable(PluginContext context) { }
+    protected override void OnDisable(PluginContext context) { }
 }
 ```
 

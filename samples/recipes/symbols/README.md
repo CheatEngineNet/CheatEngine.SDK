@@ -83,6 +83,7 @@ using CheatEngine.SDK.Annotations.Lua;
 using CheatEngine.SDK.Annotations.Plugin;
 using CheatEngine.SDK.Engine.Values;
 using CheatEngine.SDK.Hosting.Diagnostics;
+using CheatEngine.SDK.Hosting.Context;
 using CheatEngine.SDK.Hosting.Plugin;
 using CheatEngine.SDK.Hosting.Threading;
 using CheatEngine.SDK.Lua.Runtime;
@@ -94,7 +95,7 @@ public sealed class SymbolBookPlugin : CheatEnginePlugin
 {
     private CancellationTokenSource? _watch;
 
-    protected override void OnEnable()
+    protected override void OnEnable(PluginContext context)
     {
         var status = Book.RegisterLuaFunctions(LuaRuntime.AcquireState());
         if (!status.IsOk) throw new InvalidOperationException($"Lua registration failed: {status}.");
@@ -104,7 +105,7 @@ public sealed class SymbolBookPlugin : CheatEnginePlugin
         _ = Task.Run(() => WatchAsync("game.exe", token));
     }
 
-    protected override void OnDisable()
+    protected override void OnDisable(PluginContext context)
     {
         _watch?.Cancel();
         _watch?.Dispose();

@@ -13,6 +13,7 @@ internal sealed class ThrowawayConsumer
 {
 	private const string PluginSource = """
 	                                    using CheatEngine.SDK.Annotations.Plugin;
+	                                    using CheatEngine.SDK.Hosting.Context;
 	                                    using CheatEngine.SDK.Hosting.Plugin;
 
 	                                    namespace ThrowawayPlugin;
@@ -20,11 +21,11 @@ internal sealed class ThrowawayConsumer
 	                                    [CheatEnginePlugin("Throwaway consumer plugin")]
 	                                    public sealed class Plugin : CheatEnginePlugin
 	                                    {
-	                                        protected override void OnEnable()
+	                                        protected override void OnEnable(PluginContext context)
 	                                        {
 	                                        }
 
-	                                        protected override void OnDisable()
+	                                        protected override void OnDisable(PluginContext context)
 	                                        {
 	                                        }
 	                                    }

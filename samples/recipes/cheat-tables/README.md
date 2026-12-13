@@ -63,6 +63,7 @@ reports a failed Cheat Engine call as a `LuaException`.
 using CheatEngine.SDK.Annotations.Lua;
 using CheatEngine.SDK.Annotations.Plugin;
 using CheatEngine.SDK.Hosting.Diagnostics;
+using CheatEngine.SDK.Hosting.Context;
 using CheatEngine.SDK.Hosting.Plugin;
 using CheatEngine.SDK.Lua.Calls;
 using CheatEngine.SDK.Lua.Runtime;
@@ -73,7 +74,7 @@ namespace ProfileRecipe;
 [CheatEnginePlugin("Profile Keeper")]
 public sealed class ProfileKeeperPlugin : CheatEnginePlugin
 {
-    protected override void OnEnable()
+    protected override void OnEnable(PluginContext context)
     {
         var status = Profiles.RegisterLuaFunctions(LuaRuntime.AcquireState());
         if (!status.IsOk) throw new InvalidOperationException($"Lua registration failed: {status}.");
@@ -82,7 +83,7 @@ public sealed class ProfileKeeperPlugin : CheatEnginePlugin
             Profiles.Store.Load(Profiles.AutoSaveName, merge: false);
     }
 
-    protected override void OnDisable()
+    protected override void OnDisable(PluginContext context)
     {
         if (!Profiles.TableIsEmpty()) Profiles.Store.Save(Profiles.AutoSaveName);
         Profiles.UnregisterLuaFunctions(LuaRuntime.AcquireState());

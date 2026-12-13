@@ -316,6 +316,7 @@ and caches for the old identity, then replace/rebind the host state and advance 
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using CheatEngine.SDK.Annotations.Plugin;
+using CheatEngine.SDK.Hosting.Context;
 using CheatEngine.SDK.Hosting.Plugin;
 using CheatEngine.SDK.Lua.Callbacks;
 using CheatEngine.SDK.Lua.Marshalling;
@@ -360,7 +361,7 @@ public sealed class ScriptLabPlugin : CheatEnginePlugin
 {
     private LuaCallback<HitCounter>? _hits;
 
-    protected override void OnEnable()
+    protected override void OnEnable(PluginContext context)
     {
         var L = LuaRuntime.AcquireState();
         LuaCallback.TryCreate(L, HitThunks.Report, new HitCounter { Name = "player" }, out _hits)
@@ -368,7 +369,7 @@ public sealed class ScriptLabPlugin : CheatEnginePlugin
         _hits!.TryRegister(L, "my_plugin_hits"u8).ThrowIfFailed(L);
     }
 
-    protected override void OnDisable()
+    protected override void OnDisable(PluginContext context)
     {
         var L = LuaRuntime.AcquireState();
         using (LuaFrame frame = new(L))

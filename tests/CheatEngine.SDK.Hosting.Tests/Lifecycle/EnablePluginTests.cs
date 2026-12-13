@@ -228,6 +228,38 @@ public sealed unsafe class EnablePluginTests
 
 	[Fact]
 	[Trait("Category", "NativeLua")]
+	public void A_failed_enable_retires_its_context_without_disabling_the_next_activation()
+	{
+		HostingTest.RequireNativeLua();
+		HostingTest.Reset();
+		using NativeLuaState state = new();
+		using HostSimulator host = new();
+		HostingTest.UseFixture(state);
+		HostingTest.Bootstrap(host);
+		ManagedExportedFunctions exports = FakeExports.Create();
+		RecordingPlugin.ThrowInOnEnable = true;
+
+		Assert.False(host.CallEnable(&exports, 7).IsTrue);
+		RecordingPlugin plugin = Assert.IsType<RecordingPlugin>(RecordingPlugin.LastConstructed);
+		PluginContext failed = Assert.IsType<PluginContext>(plugin.ContextInOnEnable);
+		Assert.True(failed.ShutdownToken.IsCancellationRequested);
+		Assert.False(failed.IsCurrent);
+		Assert.Null(plugin.ContextInOnDisable);
+
+		RecordingPlugin.ThrowInOnEnable = false;
+		Assert.True(host.CallEnable(&exports, 7).IsTrue);
+		PluginContext current = Assert.IsType<PluginContext>(plugin.ContextInOnEnable);
+		Assert.NotSame(failed, current);
+		Assert.False(failed.IsCurrent);
+		Assert.True(current.IsCurrent);
+		Assert.False(current.ShutdownToken.IsCancellationRequested);
+		Assert.True(host.CallDisable().IsTrue);
+		Assert.Equal(1, plugin.DisableCalls);
+		Assert.Same(current, plugin.ContextInOnDisable);
+	}
+
+	[Fact]
+	[Trait("Category", "NativeLua")]
 	[Trait("Qualification", "Q06")]
 	public void OnEnable_throwing_makes_the_enable_fail_and_detaches_the_runtime()
 	{

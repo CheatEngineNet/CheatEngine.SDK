@@ -17,10 +17,6 @@ namespace CheatEngine.SDK.SourceGenerators.EntryPoint.Tests.Generator;
 /// </summary>
 public sealed class KnownLimitationTests(RoslynFixture roslyn) : IClassFixture<RoslynFixture>
 {
-	private const string Usings = "using CheatEngine.SDK.Annotations.Plugin; using CheatEngine.SDK.Hosting.Plugin;\n";
-
-	private const string Members = "protected override void OnEnable() { } protected override void OnDisable() { }";
-
 	[Fact]
 	public void Generator_sdk_referenced_only_through_an_extern_alias_fails_in_generated_code_with_CS0400()
 	{
@@ -33,7 +29,19 @@ public sealed class KnownLimitationTests(RoslynFixture roslyn) : IClassFixture<R
 			RoslynFixture.PluginAssemblyName,
 			[
 				RoslynFixture.Parse(
-					$"extern alias sdk; namespace N {{ [sdk::CheatEngine.SDK.Annotations.Plugin.CheatEnginePlugin(\"x\")] public sealed class P : sdk::CheatEngine.SDK.Hosting.Plugin.CheatEnginePlugin {{ {Members} }} }}",
+					"""
+					extern alias sdk;
+					using sdk::CheatEngine.SDK.Hosting.Context;
+					namespace N
+					{
+					    [sdk::CheatEngine.SDK.Annotations.Plugin.CheatEnginePlugin("x")]
+					    public sealed class P : sdk::CheatEngine.SDK.Hosting.Plugin.CheatEnginePlugin
+					    {
+					        protected override void OnEnable(PluginContext context) { }
+					        protected override void OnDisable(PluginContext context) { }
+					    }
+					}
+					""",
 					"Source0.cs")
 			],
 			references,

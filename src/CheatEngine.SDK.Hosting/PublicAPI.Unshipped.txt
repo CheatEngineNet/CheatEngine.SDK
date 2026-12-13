@@ -1,4 +1,8 @@
 #nullable enable
+*REMOVED*abstract CheatEngine.SDK.Hosting.Plugin.CheatEnginePlugin.OnDisable() -> void
+*REMOVED*abstract CheatEngine.SDK.Hosting.Plugin.CheatEnginePlugin.OnEnable() -> void
+abstract CheatEngine.SDK.Hosting.Plugin.CheatEnginePlugin.OnDisable(CheatEngine.SDK.Hosting.Context.PluginContext! context) -> void
+abstract CheatEngine.SDK.Hosting.Plugin.CheatEnginePlugin.OnEnable(CheatEngine.SDK.Hosting.Context.PluginContext! context) -> void
 const CheatEngine.SDK.Hosting.Diagnostics.HostLog.IdentifyOnEnableEnvironmentVariable = "CHEATENGINE_SDK_IDENTIFY_ON_ENABLE" -> string!
 static CheatEngine.SDK.Hosting.Diagnostics.HostLog.IdentifyOnEnable.get -> bool
 static CheatEngine.SDK.Hosting.Diagnostics.HostLog.IdentifyOnEnable.set -> void

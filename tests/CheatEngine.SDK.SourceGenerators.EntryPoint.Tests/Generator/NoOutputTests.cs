@@ -8,9 +8,10 @@ namespace CheatEngine.SDK.SourceGenerators.EntryPoint.Tests.Generator;
 /// </summary>
 public sealed class NoOutputTests(RoslynFixture roslyn) : IClassFixture<RoslynFixture>
 {
-	private const string Usings = "using CheatEngine.SDK.Annotations.Plugin; using CheatEngine.SDK.Hosting.Plugin;\n";
+	private const string Usings =
+		"using CheatEngine.SDK.Annotations.Plugin; using CheatEngine.SDK.Hosting.Context; using CheatEngine.SDK.Hosting.Plugin;\n";
 
-	private const string Body = "{ protected override void OnEnable() { } protected override void OnDisable() { } }";
+	private const string Body = "{ protected override void OnEnable(PluginContext context) { } protected override void OnDisable(PluginContext context) { } }";
 
 	public static TheoryData<string, string> InvalidShapes
 	{

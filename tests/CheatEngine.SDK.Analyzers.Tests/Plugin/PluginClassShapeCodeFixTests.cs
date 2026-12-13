@@ -20,16 +20,16 @@ public sealed class PluginClassShapeCodeFixTests
 			       [CheatEnginePlugin("Demo")]
 			       public abstract partial class {|CESDK0001:DemoPlugin|} : CheatEnginePlugin
 			       {
-			           protected override void OnEnable() { }
-			           protected override void OnDisable() { }
+			           protected override void OnEnable(PluginContext context) { }
+			           protected override void OnDisable(PluginContext context) { }
 			       }
 			       """),
 			Plugin("""
 			       [CheatEnginePlugin("Demo")]
 			       public sealed partial class DemoPlugin : CheatEnginePlugin
 			       {
-			           protected override void OnEnable() { }
-			           protected override void OnDisable() { }
+			           protected override void OnEnable(PluginContext context) { }
+			           protected override void OnDisable(PluginContext context) { }
 			       }
 			       """),
 			PluginClassShapeCodeFixProvider.MakeSealedEquivalenceKey);
@@ -70,8 +70,8 @@ public sealed class PluginClassShapeCodeFixTests
 				("Plugin.Lifecycle.cs", Plugin("""
 				                               public abstract partial class DemoPlugin : CheatEnginePlugin
 				                               {
-				                                   protected override void OnEnable() { }
-				                                   protected override void OnDisable() { }
+				                                   protected override void OnEnable(PluginContext context) { }
+				                                   protected override void OnDisable(PluginContext context) { }
 				                               }
 				                               """))
 			],
@@ -85,8 +85,8 @@ public sealed class PluginClassShapeCodeFixTests
 				("Plugin.Lifecycle.cs", Plugin("""
 				                               public sealed partial class DemoPlugin : CheatEnginePlugin
 				                               {
-				                                   protected override void OnEnable() { }
-				                                   protected override void OnDisable() { }
+				                                   protected override void OnEnable(PluginContext context) { }
+				                                   protected override void OnDisable(PluginContext context) { }
 				                               }
 				                               """))
 			],
@@ -105,8 +105,8 @@ public sealed class PluginClassShapeCodeFixTests
 
 			           public DemoPlugin(int value) => _value = value;
 
-			           protected override void OnEnable() { }
-			           protected override void OnDisable() { }
+			           protected override void OnEnable(PluginContext context) { }
+			           protected override void OnDisable(PluginContext context) { }
 			       }
 			       """),
 			Plugin("""
@@ -121,8 +121,8 @@ public sealed class PluginClassShapeCodeFixTests
 
 			           public DemoPlugin(int value) => _value = value;
 
-			           protected override void OnEnable() { }
-			           protected override void OnDisable() { }
+			           protected override void OnEnable(PluginContext context) { }
+			           protected override void OnDisable(PluginContext context) { }
 			       }
 			       """),
 			PluginClassShapeCodeFixProvider.AddConstructorEquivalenceKey);
@@ -140,8 +140,8 @@ public sealed class PluginClassShapeCodeFixTests
 				                         private int _first;
 				                         private int _second;
 
-				                         protected override void OnEnable() => _first = _second;
-				                         protected override void OnDisable() => _second = _first;
+				                         protected override void OnEnable(PluginContext context) => _first = _second;
+				                         protected override void OnDisable(PluginContext context) => _second = _first;
 				                     }
 				                     """)),
 				("Plugin.Construction.cs", Plugin("""
@@ -163,8 +163,8 @@ public sealed class PluginClassShapeCodeFixTests
 				                         {
 				                         }
 
-				                         protected override void OnEnable() => _first = _second;
-				                         protected override void OnDisable() => _second = _first;
+				                         protected override void OnEnable(PluginContext context) => _first = _second;
+				                         protected override void OnDisable(PluginContext context) => _second = _first;
 				                     }
 				                     """)),
 				("Plugin.Construction.cs", Plugin("""
@@ -194,8 +194,8 @@ public sealed class PluginClassShapeCodeFixTests
 			             {
 			             }
 
-			             protected override void OnEnable() { }
-			             protected override void OnDisable() { }
+			             protected override void OnEnable(PluginContext context) { }
+			             protected override void OnDisable(PluginContext context) { }
 			         }
 			         """),
 			Plugin("""
@@ -207,8 +207,8 @@ public sealed class PluginClassShapeCodeFixTests
 			           {
 			           }
 
-			           protected override void OnEnable() { }
-			           protected override void OnDisable() { }
+			           protected override void OnEnable(PluginContext context) { }
+			           protected override void OnDisable(PluginContext context) { }
 			       }
 			       """),
 			PluginClassShapeCodeFixProvider.MakeConstructorPublicEquivalenceKey);
@@ -223,8 +223,8 @@ public sealed class PluginClassShapeCodeFixTests
 				                     [CheatEnginePlugin("Demo")]
 				                     public sealed partial class {|CESDK0001:DemoPlugin|} : CheatEnginePlugin
 				                     {
-				                         protected override void OnEnable() { }
-				                         protected override void OnDisable() { }
+				                         protected override void OnEnable(PluginContext context) { }
+				                         protected override void OnDisable(PluginContext context) { }
 				                     }
 				                     """)),
 				("Plugin.Construction.cs", Plugin("""
@@ -240,8 +240,8 @@ public sealed class PluginClassShapeCodeFixTests
 				                     [CheatEnginePlugin("Demo")]
 				                     public sealed partial class DemoPlugin : CheatEnginePlugin
 				                     {
-				                         protected override void OnEnable() { }
-				                         protected override void OnDisable() { }
+				                         protected override void OnEnable(PluginContext context) { }
+				                         protected override void OnDisable(PluginContext context) { }
 				                     }
 				                     """)),
 				("Plugin.Construction.cs", Plugin("""
@@ -265,8 +265,8 @@ public sealed class PluginClassShapeCodeFixTests
 			       {
 			           private /* a */ protected /* b: documented reason */ DemoPlugin() { }
 
-			           protected override void OnEnable() { }
-			           protected override void OnDisable() { }
+			           protected override void OnEnable(PluginContext context) { }
+			           protected override void OnDisable(PluginContext context) { }
 			       }
 			       """),
 			Plugin("""
@@ -275,8 +275,8 @@ public sealed class PluginClassShapeCodeFixTests
 			       {
 			           public /* a */ /* b: documented reason */ DemoPlugin() { }
 
-			           protected override void OnEnable() { }
-			           protected override void OnDisable() { }
+			           protected override void OnEnable(PluginContext context) { }
+			           protected override void OnDisable(PluginContext context) { }
 			       }
 			       """),
 			PluginClassShapeCodeFixProvider.MakeConstructorPublicEquivalenceKey);
@@ -293,8 +293,8 @@ public sealed class PluginClassShapeCodeFixTests
 			           private unsafe protected // only derived plugins of this assembly
 			               DemoPlugin() { }
 
-			           protected override void OnEnable() { }
-			           protected override void OnDisable() { }
+			           protected override void OnEnable(PluginContext context) { }
+			           protected override void OnDisable(PluginContext context) { }
 			       }
 			       """),
 			Plugin("""
@@ -304,8 +304,8 @@ public sealed class PluginClassShapeCodeFixTests
 			           public unsafe // only derived plugins of this assembly
 			               DemoPlugin() { }
 
-			           protected override void OnEnable() { }
-			           protected override void OnDisable() { }
+			           protected override void OnEnable(PluginContext context) { }
+			           protected override void OnDisable(PluginContext context) { }
 			       }
 			       """),
 			PluginClassShapeCodeFixProvider.MakeConstructorPublicEquivalenceKey);
@@ -328,8 +328,8 @@ public sealed class PluginClassShapeCodeFixTests
 		                         {
 		                             public DemoPlugin(int value) : base(value) { }
 
-		                             protected override void OnEnable() { }
-		                             protected override void OnDisable() { }
+		                             protected override void OnEnable(PluginContext context) { }
+		                             protected override void OnDisable(PluginContext context) { }
 		                         }
 		                         """);
 
@@ -351,8 +351,8 @@ public sealed class PluginClassShapeCodeFixTests
 			       {
 			           public DemoPlugin(int value) : base(value) { }
 
-			           protected override void OnEnable() { }
-			           protected override void OnDisable() { }
+			           protected override void OnEnable(PluginContext context) { }
+			           protected override void OnDisable(PluginContext context) { }
 			       }
 			       """),
 			Plugin("""
@@ -370,8 +370,8 @@ public sealed class PluginClassShapeCodeFixTests
 
 			           public DemoPlugin(int value) : base(value) { }
 
-			           protected override void OnEnable() { }
-			           protected override void OnDisable() { }
+			           protected override void OnEnable(PluginContext context) { }
+			           protected override void OnDisable(PluginContext context) { }
 			       }
 			       """),
 			PluginClassShapeCodeFixProvider.AddConstructorEquivalenceKey);
@@ -389,8 +389,8 @@ public sealed class PluginClassShapeCodeFixTests
 
 		                           public required int Value { get; set; }
 
-		                           protected override void OnEnable() { }
-		                           protected override void OnDisable() { }
+		                           protected override void OnEnable(PluginContext context) { }
+		                           protected override void OnDisable(PluginContext context) { }
 		                       }
 		                       """);
 
@@ -404,8 +404,8 @@ public sealed class PluginClassShapeCodeFixTests
 		                       [CheatEnginePlugin("Demo")]
 		                       public sealed class {|CESDK0001:DemoPlugin|}(int value) : CheatEnginePlugin
 		                       {
-		                           protected override void OnEnable() { }
-		                           protected override void OnDisable() => value.ToString();
+		                           protected override void OnEnable(PluginContext context) { }
+		                           protected override void OnDisable(PluginContext context) => value.ToString();
 		                       }
 		                       """);
 
@@ -421,15 +421,15 @@ public sealed class PluginClassShapeCodeFixTests
 		string source = Plugin($$"""
 		                         public abstract class Unrelated
 		                         {
-		                             protected abstract void OnEnable();
-		                             protected abstract void OnDisable();
+		                             protected abstract void OnEnable(PluginContext context);
+		                             protected abstract void OnDisable(PluginContext context);
 		                         }
 
 		                         [CheatEnginePlugin("Demo")]
 		                         {{declaration}}
 		                         {
-		                             protected override void OnEnable() { }
-		                             protected override void OnDisable() { }
+		                             protected override void OnEnable(PluginContext context) { }
+		                             protected override void OnDisable(PluginContext context) { }
 		                         }
 		                         """);
 
@@ -445,8 +445,8 @@ public sealed class PluginClassShapeCodeFixTests
 		                           [{|CESDK0001:CheatEnginePlugin("")|}]
 		                           private sealed class {|CESDK0001:DemoPlugin|} : CheatEnginePlugin
 		                           {
-		                               protected override void OnEnable() { }
-		                               protected override void OnDisable() { }
+		                               protected override void OnEnable(PluginContext context) { }
+		                               protected override void OnDisable(PluginContext context) { }
 		                           }
 		                       }
 		                       """);
@@ -477,30 +477,30 @@ public sealed class PluginClassShapeCodeFixTests
 			       [CheatEnginePlugin("First")]
 			       public abstract class {|CESDK0001:{|CESDK0002:FirstPlugin|}|} : CheatEnginePlugin
 			       {
-			           protected override void OnEnable() { }
-			           protected override void OnDisable() { }
+			           protected override void OnEnable(PluginContext context) { }
+			           protected override void OnDisable(PluginContext context) { }
 			       }
 
 			       [CheatEnginePlugin("Second")]
 			       public abstract class {|CESDK0001:{|CESDK0002:SecondPlugin|}|} : CheatEnginePlugin
 			       {
-			           protected override void OnEnable() { }
-			           protected override void OnDisable() { }
+			           protected override void OnEnable(PluginContext context) { }
+			           protected override void OnDisable(PluginContext context) { }
 			       }
 			       """),
 			Plugin("""
 			       [CheatEnginePlugin("First")]
 			       public sealed class {|CESDK0002:FirstPlugin|} : CheatEnginePlugin
 			       {
-			           protected override void OnEnable() { }
-			           protected override void OnDisable() { }
+			           protected override void OnEnable(PluginContext context) { }
+			           protected override void OnDisable(PluginContext context) { }
 			       }
 
 			       [CheatEnginePlugin("Second")]
 			       public sealed class {|CESDK0002:SecondPlugin|} : CheatEnginePlugin
 			       {
-			           protected override void OnEnable() { }
-			           protected override void OnDisable() { }
+			           protected override void OnEnable(PluginContext context) { }
+			           protected override void OnDisable(PluginContext context) { }
 			       }
 			       """),
 			PluginClassShapeCodeFixProvider.MakeSealedEquivalenceKey);
@@ -518,17 +518,18 @@ public sealed class PluginClassShapeCodeFixTests
 		                {
 		                {{constructor}}    public {{name}}Plugin(string text) { }
 
-		                    protected override void OnEnable() { }
-		                    protected override void OnDisable() { }
+		                    protected override void OnEnable(PluginContext context) { }
+		                    protected override void OnDisable(PluginContext context) { }
 		                }
 		                """);
 	}
 
-	// File-scoped namespace and the two usings around the type declarations under test.
+	// File-scoped namespace and the usings around the type declarations under test.
 	private static string Plugin(string types)
 	{
 		return $$"""
 		         using CheatEngine.SDK.Annotations.Plugin;
+		         using CheatEngine.SDK.Hosting.Context;
 		         using CheatEngine.SDK.Hosting.Plugin;
 
 		         namespace MyPlugin;

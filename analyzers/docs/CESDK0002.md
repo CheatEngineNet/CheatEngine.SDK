@@ -38,6 +38,7 @@ build output and in full-solution analysis where an IDE offers it, not while typ
 
 ```csharp
 using CheatEngine.SDK.Annotations.Plugin;
+using CheatEngine.SDK.Hosting.Context;
 using CheatEngine.SDK.Hosting.Plugin;
 
 namespace MyPlugin;
@@ -45,15 +46,15 @@ namespace MyPlugin;
 [CheatEnginePlugin("Scanner")]
 public sealed class ScannerPlugin : CheatEnginePlugin   // CESDK0002: one of 2 classes
 {
-    protected override void OnEnable() { }
-    protected override void OnDisable() { }
+    protected override void OnEnable(PluginContext context) { }
+    protected override void OnDisable(PluginContext context) { }
 }
 
 [CheatEnginePlugin("Trainer")]
 public sealed class TrainerPlugin : CheatEnginePlugin   // CESDK0002: one of 2 classes
 {
-    protected override void OnEnable() { }
-    protected override void OnDisable() { }
+    protected override void OnEnable(PluginContext context) { }
+    protected override void OnDisable(PluginContext context) { }
 }
 ```
 

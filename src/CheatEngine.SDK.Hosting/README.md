@@ -225,6 +225,7 @@ Lua API and constructs no plugin; only the finished line is written to `HostLog`
 using System;
 using CheatEngine.SDK.Annotations.Plugin;
 using CheatEngine.SDK.Hosting.Diagnostics;
+using CheatEngine.SDK.Hosting.Context;
 using CheatEngine.SDK.Hosting.Plugin;
 using CheatEngine.SDK.Hosting.Threading;
 
@@ -233,10 +234,10 @@ namespace MyTrainer;
 [CheatEnginePlugin("My Trainer")]
 public sealed class TrainerPlugin : CheatEnginePlugin
 {
-    protected override void OnEnable() =>
-        HostLog.Write(HostLogLevel.Information, $"Enabled as plugin {Context.PluginId}.");
+    protected override void OnEnable(PluginContext context) =>
+        HostLog.Write(HostLogLevel.Information, $"Enabled as plugin {context.PluginId}.");
 
-    protected override void OnDisable() { }
+    protected override void OnDisable(PluginContext context) { }
 
     // Runs inline on the main thread, otherwise calls the host synchronize global and waits.
     public static void RunOnMainThread(Action work) => MainThread.Invoke<Action>(static run => run(), work);

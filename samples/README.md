@@ -35,7 +35,9 @@ whole plugin class:
 ```csharp
 using CheatEngine.SDK.Annotations.Lua;
 using CheatEngine.SDK.Annotations.Plugin;
+using CheatEngine.SDK.Hosting.Context;
 using CheatEngine.SDK.Hosting.Plugin;
+using CheatEngine.SDK.Lua.Registration;
 using CheatEngine.SDK.Lua.Runtime;
 
 namespace MyPlugin;
@@ -43,9 +45,32 @@ namespace MyPlugin;
 [CheatEnginePlugin("My Plugin")]
 public sealed class HelloPlugin : CheatEnginePlugin
 {
-    protected override void OnEnable() => Commands.RegisterLuaFunctions(LuaRuntime.AcquireState());
+    private LuaRegistrationLease? _commands;
 
-    protected override void OnDisable() => Commands.UnregisterLuaFunctions(LuaRuntime.AcquireState());
+    protected override void OnEnable(PluginContext context)
+    {
+        using var operation = LuaRuntime.AcquireOperation();
+        var registration = Commands.TryRegisterLuaFunctions(operation.State);
+        if (!registration.IsSuccess)
+        {
+            var cleanup = registration.Lease?.ReleaseWithOutcome(operation.State);
+            throw new InvalidOperationException(
+                $"Cannot register greet ({registration.Kind}, {registration.Failure}). " +
+                $"Rollback {registration.Rollback.Kind}, cleanup {cleanup?.Kind}, " +
+                $"unconfirmed entries {cleanup?.RemainingCount ?? 0}.");
+        }
+        _commands = registration.Lease;
+    }
+
+    protected override void OnDisable(PluginContext context)
+    {
+        var cleanup = _commands?.ReleaseWithOutcome();
+        _commands = null;
+        if (cleanup is { RemainingCount: > 0 } or { IsComplete: false })
+        {
+            System.Diagnostics.Trace.TraceWarning($"Cleanup of greet was incomplete ({cleanup.Value.Kind}).");
+        }
+    }
 }
 
 internal static partial class Commands

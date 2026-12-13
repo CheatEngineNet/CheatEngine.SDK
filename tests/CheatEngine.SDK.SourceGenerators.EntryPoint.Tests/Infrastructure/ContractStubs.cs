@@ -35,13 +35,18 @@ internal static class ContractStubs
 
 	public const string HostingSource = """
 	                                    #nullable enable
+	                                    namespace CheatEngine.SDK.Hosting.Context
+	                                    {
+	                                        public sealed class PluginContext { }
+	                                    }
+
 	                                    namespace CheatEngine.SDK.Hosting.Plugin
 	                                    {
 	                                        public abstract class CheatEnginePlugin
 	                                        {
-	                                            protected internal abstract void OnEnable();
+	                                            protected internal abstract void OnEnable(Context.PluginContext context);
 
-	                                            protected internal abstract void OnDisable();
+	                                            protected internal abstract void OnDisable(Context.PluginContext context);
 	                                        }
 
 	                                        public interface IPluginFactory

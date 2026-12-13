@@ -1,4 +1,5 @@
 using CheatEngine.SDK.Annotations.Plugin;
+using CheatEngine.SDK.Hosting.Context;
 using CheatEngine.SDK.Hosting.Diagnostics;
 using CheatEngine.SDK.Hosting.Plugin;
 using CheatEngine.SDK.Lua.Calls;
@@ -13,9 +14,9 @@ namespace LivePlugin.Coexistence.PluginB;
 public sealed class CoexistencePluginB : CheatEnginePlugin
 {
 	/// <inheritdoc />
-	protected override void OnEnable()
+	protected override void OnEnable(PluginContext context)
 	{
-		CoexistenceDiagnostics.LogEnabled("B", typeof(CoexistencePluginB).Assembly, Context);
+		CoexistenceDiagnostics.LogEnabled("B", typeof(CoexistencePluginB).Assembly, context);
 
 		LuaStatus result = CoexistencePluginBFunctions.RegisterLuaFunctions(LuaRuntime.AcquireState());
 		HostLog.Write(result.IsOk ? HostLogLevel.Information : HostLogLevel.Error,
@@ -27,7 +28,7 @@ public sealed class CoexistencePluginB : CheatEnginePlugin
 	}
 
 	/// <inheritdoc />
-	protected override void OnDisable()
+	protected override void OnDisable(PluginContext context)
 	{
 		LuaStatus result = CoexistencePluginBFunctions.UnregisterLuaFunctions(LuaRuntime.AcquireState());
 		HostLog.Write(result.IsOk ? HostLogLevel.Information : HostLogLevel.Error,

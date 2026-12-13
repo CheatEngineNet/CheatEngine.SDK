@@ -40,6 +40,7 @@ because the parts are built and packed together.
    ```csharp
    using CheatEngine.SDK.Annotations.Lua;
    using CheatEngine.SDK.Annotations.Plugin;
+   using CheatEngine.SDK.Hosting.Context;
    using CheatEngine.SDK.Hosting.Plugin;
    using CheatEngine.SDK.Lua.Registration;
    using CheatEngine.SDK.Lua.Runtime;
@@ -51,7 +52,7 @@ because the parts are built and packed together.
    {
        private LuaRegistrationLease? _commands;
 
-       protected override void OnEnable()
+       protected override void OnEnable(PluginContext context)
        {
            using var operation = LuaRuntime.AcquireOperation();
            var registration = Commands.TryRegisterLuaFunctions(operation.State);
@@ -63,7 +64,7 @@ because the parts are built and packed together.
            _commands = registration.Lease;
        }
 
-       protected override void OnDisable() => _commands?.Dispose();
+       protected override void OnDisable(PluginContext context) => _commands?.Dispose();
    }
 
    internal static partial class Commands

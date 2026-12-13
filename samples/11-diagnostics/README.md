@@ -70,6 +70,7 @@ class needs a constructor with no required arguments.
 
 ```csharp
 using CheatEngine.SDK.Annotations.Plugin;
+using CheatEngine.SDK.Hosting.Context;
 using CheatEngine.SDK.Hosting.Plugin;
 
 namespace Broken0001;
@@ -77,9 +78,9 @@ namespace Broken0001;
 [CheatEnginePlugin("Trainer")]
 public sealed class TrainerPlugin(string profile) : CheatEnginePlugin
 {
-    protected override void OnEnable() => Console.WriteLine(profile);
+    protected override void OnEnable(PluginContext context) => Console.WriteLine(profile);
 
-    protected override void OnDisable() { }
+    protected override void OnDisable(PluginContext context) { }
 }
 ```
 
@@ -92,6 +93,7 @@ arguments (parameterless, or with only optional/'params' parameters): the genera
 
 ```csharp
 using CheatEngine.SDK.Annotations.Plugin;
+using CheatEngine.SDK.Hosting.Context;
 using CheatEngine.SDK.Hosting.Plugin;
 
 namespace Fixed0001;
@@ -101,9 +103,9 @@ public sealed class TrainerPlugin : CheatEnginePlugin
 {
     private string _profile = "default";
 
-    protected override void OnEnable() => Console.WriteLine(_profile);
+    protected override void OnEnable(PluginContext context) => Console.WriteLine(_profile);
 
-    protected override void OnDisable() { }
+    protected override void OnDisable(PluginContext context) { }
 }
 ```
 
@@ -121,6 +123,7 @@ two classes.
 
 ```csharp
 using CheatEngine.SDK.Annotations.Plugin;
+using CheatEngine.SDK.Hosting.Context;
 using CheatEngine.SDK.Hosting.Plugin;
 
 namespace Broken0002;
@@ -128,17 +131,17 @@ namespace Broken0002;
 [CheatEnginePlugin("Scanner")]
 public sealed class ScannerPlugin : CheatEnginePlugin
 {
-    protected override void OnEnable() { }
+    protected override void OnEnable(PluginContext context) { }
 
-    protected override void OnDisable() { }
+    protected override void OnDisable(PluginContext context) { }
 }
 
 [CheatEnginePlugin("Trainer")]
 public sealed class TrainerPlugin : CheatEnginePlugin
 {
-    protected override void OnEnable() { }
+    protected override void OnEnable(PluginContext context) { }
 
-    protected override void OnDisable() { }
+    protected override void OnDisable(PluginContext context) { }
 }
 ```
 
@@ -168,6 +171,7 @@ lives under `CheatEngine.SDK` and is not affected.
 
 ```csharp
 using CheatEngine.SDK.Annotations.Plugin;
+using CheatEngine.SDK.Hosting.Context;
 using CheatEngine.SDK.Hosting.Plugin;
 
 namespace CESDK.Trainer;
@@ -175,9 +179,9 @@ namespace CESDK.Trainer;
 [CheatEnginePlugin("Trainer")]
 public sealed class TrainerPlugin : CheatEnginePlugin
 {
-    protected override void OnEnable() { }
+    protected override void OnEnable(PluginContext context) { }
 
-    protected override void OnDisable() { }
+    protected override void OnDisable(PluginContext context) { }
 }
 ```
 
@@ -195,6 +199,7 @@ namespace.
 
 ```csharp
 using CheatEngine.SDK.Annotations.Plugin;
+using CheatEngine.SDK.Hosting.Context;
 using CheatEngine.SDK.Hosting.Plugin;
 
 namespace CESDK.Tools
@@ -209,9 +214,9 @@ namespace CESDK.Trainer
     {
         private readonly CESDK.Tools.Helper _helper = new();
 
-        protected override void OnEnable() { }
+        protected override void OnEnable(PluginContext context) { }
 
-        protected override void OnDisable() { }
+        protected override void OnDisable(PluginContext context) { }
     }
 }
 ```
@@ -226,6 +231,7 @@ Use a root namespace that does not start with `CESDK`, and set `<RootNamespace>`
 
 ```csharp
 using CheatEngine.SDK.Annotations.Plugin;
+using CheatEngine.SDK.Hosting.Context;
 using CheatEngine.SDK.Hosting.Plugin;
 
 namespace Trainer;
@@ -233,9 +239,9 @@ namespace Trainer;
 [CheatEnginePlugin("Trainer")]
 public sealed class TrainerPlugin : CheatEnginePlugin
 {
-    protected override void OnEnable() { }
+    protected override void OnEnable(PluginContext context) { }
 
-    protected override void OnDisable() { }
+    protected override void OnDisable(PluginContext context) { }
 }
 ```
 

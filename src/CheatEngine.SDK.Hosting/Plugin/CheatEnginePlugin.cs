@@ -48,8 +48,8 @@ public abstract class CheatEnginePlugin
 	}
 
 	/// <summary>
-	///     Gets the context of the current enable: plugin id, epoch, main thread. Available from <see cref="OnEnable" />
-	///     until the end of <see cref="OnDisable" />.
+	///     Gets the context of the current enable. Available from <see cref="OnEnable" /> until the end of
+	///     <see cref="OnDisable" />. Prefer the context passed to each callback when creating services for that enable.
 	/// </summary>
 	/// <exception cref="InvalidOperationException">
 	///     The plugin is not enabled (called from the constructor, or after a
@@ -84,20 +84,31 @@ public abstract class CheatEnginePlugin
 	///     Called by the host each time Cheat Engine enables the plugin, on the main thread, with the Lua API bound and
 	///     the runtime binding attached. Register Lua functions, menus and callbacks here.
 	/// </summary>
-	/// <remarks>Throwing makes the enable fail; the exception is logged and does not reach Cheat Engine.</remarks>
+	/// <param name="context">
+	///     The new context for this enable. Pass it to components that need the plugin id, main thread, or shutdown
+	///     token. The host can reuse this plugin instance, but each enable gets a distinct context.
+	/// </param>
+	/// <remarks>
+	///     Throwing fails this enable. Release partially acquired resources before throwing, as the host does not
+	///     call <see cref="OnDisable" /> for a failed enable. The exception is logged and does not reach Cheat Engine.
+	/// </remarks>
 	[RunsOnMainThread]
-	protected internal abstract void OnEnable();
+	protected internal abstract void OnEnable(PluginContext context);
 
 	/// <summary>
 	///     Called by the host each time Cheat Engine disables the plugin, on the main thread, while the Lua API and the
 	///     runtime binding are still usable. Release what <see cref="OnEnable" /> created; the runtime binding is
 	///     withdrawn right after this method returns and every remaining Lua callback is neutralized then.
 	/// </summary>
+	/// <param name="context">
+	///     The same context passed to the successful <see cref="OnEnable" />. Its shutdown token has been cancelled.
+	///     Finish cleanup synchronously and do not reuse this context on the next enable.
+	/// </param>
 	/// <remarks>
 	///     Throwing is logged and cleanup continues. Cheat Engine is told the plugin is disabled only when cleanup,
 	///     including Lua detachment, completes successfully; a detach failure returns <c>FALSE</c> and leaves the host
 	///     lifecycle in <c>Disabling</c>.
 	/// </remarks>
 	[RunsOnMainThread]
-	protected internal abstract void OnDisable();
+	protected internal abstract void OnDisable(PluginContext context);
 }

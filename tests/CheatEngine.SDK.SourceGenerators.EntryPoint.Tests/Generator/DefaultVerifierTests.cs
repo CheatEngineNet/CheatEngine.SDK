@@ -21,6 +21,7 @@ public sealed class DefaultVerifierTests
 	// also proves that the generated file does not trip that rule.
 	private const string DocumentedPlugin = """
 	                                        using CheatEngine.SDK.Annotations.Plugin;
+	                                        using CheatEngine.SDK.Hosting.Context;
 	                                        using CheatEngine.SDK.Hosting.Plugin;
 
 	                                        namespace Demo;
@@ -30,10 +31,10 @@ public sealed class DefaultVerifierTests
 	                                        public sealed class DemoPlugin : CheatEnginePlugin
 	                                        {
 	                                            /// <inheritdoc/>
-	                                            protected override void OnEnable() { }
+	                                            protected override void OnEnable(PluginContext context) { }
 
 	                                            /// <inheritdoc/>
-	                                            protected override void OnDisable() { }
+	                                            protected override void OnDisable(PluginContext context) { }
 	                                        }
 	                                        """;
 

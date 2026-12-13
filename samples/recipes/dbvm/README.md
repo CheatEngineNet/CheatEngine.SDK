@@ -112,6 +112,7 @@ the operating system onto DBVM, and the wrapper confirms the result with `dbvm_i
 using CheatEngine.SDK.Annotations.Lua;
 using CheatEngine.SDK.Annotations.Plugin;
 using CheatEngine.SDK.Engine.Values;
+using CheatEngine.SDK.Hosting.Context;
 using CheatEngine.SDK.Hosting.Plugin;
 using CheatEngine.SDK.Lua.Marshalling;
 using CheatEngine.SDK.Lua.Runtime;
@@ -122,13 +123,13 @@ namespace DbvmProbe;
 [CheatEnginePlugin("DBVM Probe")]
 public sealed class DbvmProbePlugin : CheatEnginePlugin
 {
-    protected override void OnEnable()
+    protected override void OnEnable(PluginContext context)
     {
         var status = Probe.RegisterLuaFunctions(LuaRuntime.AcquireState());
         if (!status.IsOk) throw new InvalidOperationException($"Lua registration failed: {status}.");
     }
 
-    protected override void OnDisable()
+    protected override void OnDisable(PluginContext context)
     {
         Probe.Stop();
         Probe.UnregisterLuaFunctions(LuaRuntime.AcquireState());

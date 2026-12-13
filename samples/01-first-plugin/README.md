@@ -36,13 +36,13 @@ as a compiler message before Cheat Engine ever starts.
 
 ### 1. Create the project
 
-This example targets .NET 11 with SDK 11.0.101. The published 2.0.2 package supplies compatible .NET 10 assemblies.
+This example targets .NET 11 with SDK 11.0.101. Use the [SDK 3.0 local feed](../../MIGRATION.md) while this version is in review.
 Packages built from `main` include assemblies for both targets. For a .NET 10 host, use `net10.0` throughout.
 
 ```powershell
 dotnet new classlib -n MyPlugin -f net11.0
 cd MyPlugin
-dotnet add package CheatEngine.SDK --version 2.0.2
+dotnet add package CheatEngine.SDK --version 3.0.0 --source C:\path\to\local-feed
 Remove-Item Class1.cs
 ```
 
@@ -59,7 +59,7 @@ this:
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="CheatEngine.SDK" Version="2.0.2" />
+    <PackageReference Include="CheatEngine.SDK" Version="3.0.0" />
   </ItemGroup>
 </Project>
 ```
@@ -73,6 +73,7 @@ Engine hosts plugins in an x64 process, so an `x86` target stops the build with 
 ```csharp
 using CheatEngine.SDK.Annotations.Lua;
 using CheatEngine.SDK.Annotations.Plugin;
+using CheatEngine.SDK.Hosting.Context;
 using CheatEngine.SDK.Hosting.Plugin;
 using CheatEngine.SDK.Lua.Registration;
 using CheatEngine.SDK.Lua.Runtime;
@@ -84,7 +85,7 @@ public sealed class HelloPlugin : CheatEnginePlugin
 {
     private LuaRegistrationLease? _commands;
 
-    protected override void OnEnable()
+    protected override void OnEnable(PluginContext context)
     {
         using var operation = LuaRuntime.AcquireOperation();
         var registration = Commands.TryRegisterLuaFunctions(operation.State);
@@ -99,7 +100,7 @@ public sealed class HelloPlugin : CheatEnginePlugin
         _commands = registration.Lease;
     }
 
-    protected override void OnDisable()
+    protected override void OnDisable(PluginContext context)
     {
         var cleanup = _commands?.ReleaseWithOutcome();
         _commands = null;
@@ -211,10 +212,10 @@ sequenceDiagram
     Host-->>CE: init record with the plugin name
     CE->>Host: enable, on the captured lifecycle thread
     Host->>Plugin: new HelloPlugin() on the first enable
-    Host->>Plugin: OnEnable()
+    Host->>Plugin: OnEnable(PluginContext context)
     Plugin->>CE: TryRegisterLuaFunctions defines greet
     CE->>Host: disable
-    Host->>Plugin: OnDisable()
+    Host->>Plugin: OnDisable(PluginContext context)
     Plugin->>CE: Disposing the registration lease removes greet
 ```
 

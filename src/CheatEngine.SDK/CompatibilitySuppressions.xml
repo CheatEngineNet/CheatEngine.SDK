@@ -44,6 +44,34 @@
         <IsBaselineSuppression>true</IsBaselineSuppression>
     </Suppression>
     <Suppression>
+        <DiagnosticId>CP0002</DiagnosticId>
+        <Target>M:CheatEngine.SDK.Hosting.Plugin.CheatEnginePlugin.OnDisable</Target>
+        <Left>lib/net10.0/CheatEngine.SDK.Hosting.dll</Left>
+        <Right>lib/net10.0/CheatEngine.SDK.Hosting.dll</Right>
+        <IsBaselineSuppression>true</IsBaselineSuppression>
+    </Suppression>
+    <Suppression>
+        <DiagnosticId>CP0002</DiagnosticId>
+        <Target>M:CheatEngine.SDK.Hosting.Plugin.CheatEnginePlugin.OnEnable</Target>
+        <Left>lib/net10.0/CheatEngine.SDK.Hosting.dll</Left>
+        <Right>lib/net10.0/CheatEngine.SDK.Hosting.dll</Right>
+        <IsBaselineSuppression>true</IsBaselineSuppression>
+    </Suppression>
+    <Suppression>
+        <DiagnosticId>CP0005</DiagnosticId>
+        <Target>M:CheatEngine.SDK.Hosting.Plugin.CheatEnginePlugin.OnDisable(CheatEngine.SDK.Hosting.Context.PluginContext)</Target>
+        <Left>lib/net10.0/CheatEngine.SDK.Hosting.dll</Left>
+        <Right>lib/net10.0/CheatEngine.SDK.Hosting.dll</Right>
+        <IsBaselineSuppression>true</IsBaselineSuppression>
+    </Suppression>
+    <Suppression>
+        <DiagnosticId>CP0005</DiagnosticId>
+        <Target>M:CheatEngine.SDK.Hosting.Plugin.CheatEnginePlugin.OnEnable(CheatEngine.SDK.Hosting.Context.PluginContext)</Target>
+        <Left>lib/net10.0/CheatEngine.SDK.Hosting.dll</Left>
+        <Right>lib/net10.0/CheatEngine.SDK.Hosting.dll</Right>
+        <IsBaselineSuppression>true</IsBaselineSuppression>
+    </Suppression>
+    <Suppression>
         <DiagnosticId>CP0011</DiagnosticId>
         <Target>F:CheatEngine.SDK.Engine.Memory.MemoryAccessFailure.DestinationTooSmall</Target>
         <Left>lib/net10.0/CheatEngine.SDK.Engine.dll</Left>

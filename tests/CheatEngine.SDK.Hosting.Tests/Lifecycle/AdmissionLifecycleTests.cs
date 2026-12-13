@@ -523,11 +523,11 @@ public sealed unsafe class AdmissionLifecycleTests
 			private set;
 		}
 
-		protected internal override void OnEnable()
+		protected internal override void OnEnable(PluginContext context)
 		{
-			ContextAtRollback = Context;
+			ContextAtRollback = context;
 			BeginFailedEnableRollback();
-			ShutdownObserved = Context.ShutdownToken.IsCancellationRequested;
+			ShutdownObserved = context.ShutdownToken.IsCancellationRequested;
 			MainThread.Invoke(_ =>
 			{
 				InlineCleanupExecuted = true;
@@ -545,7 +545,7 @@ public sealed unsafe class AdmissionLifecycleTests
 			throw new InvalidOperationException("Rollback requested by the test.");
 		}
 
-		protected internal override void OnDisable()
+		protected internal override void OnDisable(PluginContext context)
 		{
 		}
 	}
@@ -568,13 +568,13 @@ public sealed unsafe class AdmissionLifecycleTests
 			private set;
 		} = null!;
 
-		protected internal override void OnEnable()
+		protected internal override void OnEnable(PluginContext context)
 		{
-			ContextAtRollback = Context;
+			ContextAtRollback = context;
 			BeginFailedEnableRollback();
 		}
 
-		protected internal override void OnDisable()
+		protected internal override void OnDisable(PluginContext context)
 		{
 		}
 	}

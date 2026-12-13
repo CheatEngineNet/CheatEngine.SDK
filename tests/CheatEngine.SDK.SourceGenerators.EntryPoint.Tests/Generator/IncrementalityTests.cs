@@ -67,8 +67,8 @@ public sealed class IncrementalityTests(RoslynFixture roslyn) : IClassFixture<Ro
 
 		SyntaxTree original = compilation.SyntaxTrees.Single();
 		string editedSource = PluginSources.Nominal.Replace(
-			"protected override void OnEnable() { }",
-			"private int _counter;\n\n    protected override void OnEnable() { _counter++; }",
+			"protected override void OnEnable(global::CheatEngine.SDK.Hosting.Context.PluginContext context) { }",
+			"private int _counter;\n\n    protected override void OnEnable(global::CheatEngine.SDK.Hosting.Context.PluginContext context) { _counter++; }",
 			StringComparison.Ordinal);
 		Assert.NotEqual(PluginSources.Nominal, editedSource, StringComparer.Ordinal);
 		GeneratorRun second = GeneratorRun.Execute(

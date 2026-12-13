@@ -17,6 +17,7 @@ public sealed class MultiplePluginClassesTests
 	{
 		await Verifier.VerifyAsync("""
 		                           using CheatEngine.SDK.Annotations.Plugin;
+		                           using CheatEngine.SDK.Hosting.Context;
 		                           using CheatEngine.SDK.Hosting.Plugin;
 
 		                           namespace MyPlugin;
@@ -24,14 +25,14 @@ public sealed class MultiplePluginClassesTests
 		                           [CheatEnginePlugin("Demo")]
 		                           public sealed class DemoPlugin : CheatEnginePlugin
 		                           {
-		                               protected override void OnEnable() { }
-		                               protected override void OnDisable() { }
+		                               protected override void OnEnable(PluginContext context) { }
+		                               protected override void OnDisable(PluginContext context) { }
 		                           }
 
 		                           public sealed class Helper : CheatEnginePlugin
 		                           {
-		                               protected override void OnEnable() { }
-		                               protected override void OnDisable() { }
+		                               protected override void OnEnable(PluginContext context) { }
+		                               protected override void OnDisable(PluginContext context) { }
 		                           }
 		                           """);
 	}
@@ -42,6 +43,7 @@ public sealed class MultiplePluginClassesTests
 		await Verifier.VerifyAsync(
 			"""
 			using CheatEngine.SDK.Annotations.Plugin;
+			using CheatEngine.SDK.Hosting.Context;
 			using CheatEngine.SDK.Hosting.Plugin;
 
 			namespace MyPlugin;
@@ -49,15 +51,15 @@ public sealed class MultiplePluginClassesTests
 			[CheatEnginePlugin("First")]
 			public sealed class {|#0:FirstPlugin|} : CheatEnginePlugin
 			{
-			    protected override void OnEnable() { }
-			    protected override void OnDisable() { }
+			    protected override void OnEnable(PluginContext context) { }
+			    protected override void OnDisable(PluginContext context) { }
 			}
 
 			[CheatEnginePlugin("Second")]
 			public sealed class {|#1:SecondPlugin|} : CheatEnginePlugin
 			{
-			    protected override void OnEnable() { }
-			    protected override void OnDisable() { }
+			    protected override void OnEnable(PluginContext context) { }
+			    protected override void OnDisable(PluginContext context) { }
 			}
 			""",
 			Multiple(0, "FirstPlugin", 2),
@@ -84,6 +86,7 @@ public sealed class MultiplePluginClassesTests
 		await Verifier.VerifyAsync(
 			"""
 			using CheatEngine.SDK.Annotations.Plugin;
+			using CheatEngine.SDK.Hosting.Context;
 			using CheatEngine.SDK.Hosting.Plugin;
 
 			namespace MyPlugin;
@@ -91,14 +94,14 @@ public sealed class MultiplePluginClassesTests
 			[CheatEnginePlugin("Outer")]
 			public class {|#0:OuterPlugin|} : CheatEnginePlugin
 			{
-			    protected override void OnEnable() { }
-			    protected override void OnDisable() { }
+			    protected override void OnEnable(PluginContext context) { }
+			    protected override void OnDisable(PluginContext context) { }
 
 			    [CheatEnginePlugin("Inner")]
 			    public sealed class {|#1:InnerPlugin|} : CheatEnginePlugin
 			    {
-			        protected override void OnEnable() { }
-			        protected override void OnDisable() { }
+			        protected override void OnEnable(PluginContext context) { }
+			        protected override void OnDisable(PluginContext context) { }
 			    }
 			}
 			""",
@@ -113,6 +116,7 @@ public sealed class MultiplePluginClassesTests
 		[
 			("Plugin.cs", """
 			              using CheatEngine.SDK.Annotations.Plugin;
+			              using CheatEngine.SDK.Hosting.Context;
 			              using CheatEngine.SDK.Hosting.Plugin;
 
 			              namespace MyPlugin;
@@ -120,15 +124,17 @@ public sealed class MultiplePluginClassesTests
 			              [CheatEnginePlugin("Demo")]
 			              public sealed partial class DemoPlugin : CheatEnginePlugin
 			              {
-			                  protected override void OnEnable() { }
+			                  protected override void OnEnable(PluginContext context) { }
 			              }
 			              """),
 			("Plugin.Disable.cs", """
+			                      using CheatEngine.SDK.Hosting.Context;
+
 			                      namespace MyPlugin;
 
 			                      public sealed partial class DemoPlugin
 			                      {
-			                          protected override void OnDisable() { }
+			                          protected override void OnDisable(PluginContext context) { }
 			                      }
 			                      """)
 		]);
@@ -140,6 +146,7 @@ public sealed class MultiplePluginClassesTests
 		await Verifier.VerifyAsync(
 			"""
 			using CheatEngine.SDK.Annotations.Plugin;
+			using CheatEngine.SDK.Hosting.Context;
 			using CheatEngine.SDK.Hosting.Plugin;
 
 			namespace MyPlugin;
@@ -147,8 +154,8 @@ public sealed class MultiplePluginClassesTests
 			[CheatEnginePlugin("First")]
 			public sealed class {|#0:FirstPlugin|} : CheatEnginePlugin
 			{
-			    protected override void OnEnable() { }
-			    protected override void OnDisable() { }
+			    protected override void OnEnable(PluginContext context) { }
+			    protected override void OnDisable(PluginContext context) { }
 			}
 
 			[CheatEnginePlugin("Second")]
@@ -177,6 +184,7 @@ public sealed class MultiplePluginClassesTests
 	{
 		return $$"""
 		         using CheatEngine.SDK.Annotations.Plugin;
+		         using CheatEngine.SDK.Hosting.Context;
 		         using CheatEngine.SDK.Hosting.Plugin;
 
 		         namespace {{namespaceName}};
@@ -184,8 +192,8 @@ public sealed class MultiplePluginClassesTests
 		         [CheatEnginePlugin("Demo")]
 		         public sealed class {{className}} : CheatEnginePlugin
 		         {
-		             protected override void OnEnable() { }
-		             protected override void OnDisable() { }
+		             protected override void OnEnable(PluginContext context) { }
+		             protected override void OnDisable(PluginContext context) { }
 		         }
 		         """;
 	}

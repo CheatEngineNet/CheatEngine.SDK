@@ -16,6 +16,11 @@ Use it directly when you need control over the Lua stack or plugin lifecycle.
 For dependency injection and activation-scoped services, start with [CheatEngine.Client](https://github.com/CheatEngineNet/CheatEngine.Client).
 This is an independent project with no affiliation to Cheat Engine.
 
+Explore [record diagnostics and named scans](src/CheatEngine.SDK.Engine/README.md#records-and-table-attachments),
+[symbol and instruction inspection](src/CheatEngine.SDK.Engine/README.md#symbol-and-instruction-inspection),
+[local debugging](src/CheatEngine.SDK.Engine/README.md#own-a-local-debugger-session) and
+[plugin callbacks](src/CheatEngine.SDK.Engine/README.md#timers-shortcuts-and-record-notifications).
+
 ## Requirements
 
 Use a managed Cheat Engine 7.7 x64 host with `hostfxr`.

@@ -12,10 +12,8 @@ namespace CheatEngine.SDK.Lua.Callbacks;
 ///     still reachable.
 /// </summary>
 /// <remarks>
-///     This is deliberately not a timer or hotkey API. The managed CE export contract does not contain those operations,
-///     and their Lua paths have not received a controlled live-host qualification. A future, qualified mapper supplies a
-///     registrar that returns an unregister action only after it has completely created the host subscription. The owner
-///     then gives that action one state-bound, LIFO teardown attempt during reset, disable, or replacement.
+///     The Engine registrar supplies an unregister action after creating a host subscription. This owner gives that
+///     action one state-bound, LIFO teardown attempt during reset, disable, or replacement.
 /// </remarks>
 internal sealed class LuaHostSubscription : IDisposable
 {

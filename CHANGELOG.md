@@ -35,6 +35,22 @@ in project references with `src/`. Keep `analyzers/docs/` links and NuGet analyz
 3. Use SDK `11.0.101` from `global.json` and run `dotnet restore CheatEngine.SDK.slnx --locked-mode` at the
    repository root. This build pin does not change the target framework of a consuming project.
 
+### Added
+
+- Read record metadata, grouping, offsets, child counts, attachment metadata and `MemoryRecordDiagnostics`.
+  Use `TryReadScript` to distinguish a missing script from an unsuccessful read. Existing getters remain available.
+- Save and list comparisons on an owned scan session. Sample progress while running and read the summary after completion.
+- Use `InspectionDetails` and `InstructionDetails` for symbol readiness, registered names, module classification,
+  debugger state, supplied-byte previews, headers, decoded instructions and estimated function ranges.
+- `LocalDebuggerSession` starts, observes and releases a local Windows debugger session. `HostSubscription`
+  owns repeating timers, shortcuts and record notifications. Dispose these owners on the host thread.
+  See the [usage guide](src/CheatEngine.SDK.Engine/README.md#records-and-table-attachments).
+- `InstructionComments` reads, edits and clears user annotations in Memory View. A failed edit reports whether
+  the setter was attempted. Check the current selection and text before retrying an uncertain edit.
+- `HostDiagnostics` reads debugger status, a bounded list of existing breakpoint addresses, the reported speed
+  factor and DBVM initialization status. These calls are explicit and leave normal runtime probes unchanged.
+  See [disassembler comments and host diagnostics](src/CheatEngine.SDK.Engine/README.md#disassembler-comments-and-host-diagnostics).
+
 ### Changed
 
 - Both `Address.TryParse` span overloads now share hexadecimal and overflow checks. They still trim only

@@ -39,6 +39,7 @@ public sealed class EnumContractTests
 		["CheatEngine.SDK.Abi.Native.DebugEventDecision"] = EnumCategory.AbiDecision,
 		["CheatEngine.SDK.Abi.Native.DebugEventObservationOverflowPolicy"] = EnumCategory.Policy,
 		["CheatEngine.SDK.Engine.AddressList.MemoryRecordActivationOutcomeKind"] = EnumCategory.StatusOrOutcome,
+		["CheatEngine.SDK.Engine.AddressList.MemoryRecordGrouping"] = EnumCategory.ReasonOrEvidence,
 		["CheatEngine.SDK.Engine.AddressList.MemoryRecordMutationEffect"] = EnumCategory.StatusOrOutcome,
 		["CheatEngine.SDK.Engine.AddressList.MemoryRecordMutationProblem"] = EnumCategory.StatusOrOutcome,
 		["CheatEngine.SDK.Engine.Allocation.TargetMemoryOperationOutcomeKind"] = EnumCategory.StatusOrOutcome,

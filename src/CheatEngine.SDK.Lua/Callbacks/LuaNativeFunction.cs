@@ -1,5 +1,7 @@
 using System;
 using System.Globalization;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 
 using CheatEngine.SDK.Lua.Interop.Types;
 using CheatEngine.SDK.Lua.Runtime;
@@ -51,6 +53,28 @@ public readonly unsafe struct LuaNativeFunction : IEquatable<LuaNativeFunction>
 	public LuaNativeFunction(delegate* unmanaged[Cdecl]<nint, int> function)
 	{
 		Address = (nint) function;
+	}
+
+	// All notification subscriptions use the same C ABI. LuaCallback owns the per-registration Action.
+	internal static LuaNativeFunction Notification => new(&Notify);
+
+	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
+	private static int Notify(nint handle)
+	{
+		LuaState state = new(handle);
+		try
+		{
+			if (LuaThunk.TryGetState(state, out Action? callback))
+			{
+				callback();
+			}
+
+			return 0;
+		}
+		catch (Exception exception)
+		{
+			return LuaThunk.Fail(state, exception);
+		}
 	}
 
 	/// <summary>Gets the function address; zero for the null function.</summary>

@@ -3,8 +3,10 @@ using System.Diagnostics.CodeAnalysis;
 
 using CheatEngine.SDK.Annotations.Lifetime;
 using CheatEngine.SDK.Annotations.Lua;
+using CheatEngine.SDK.Engine.Inspection;
 using CheatEngine.SDK.Engine.Objects;
 using CheatEngine.SDK.Lua.Marshalling;
+using CheatEngine.SDK.Lua.Runtime;
 using CheatEngine.SDK.Lua.State;
 
 namespace CheatEngine.SDK.Engine.AddressList;
@@ -125,6 +127,21 @@ public readonly struct AddressList(CEObject handle) : IEquatable<AddressList>, I
 		return false;
 	}
 
+	/// <summary>Reads the format version of the last table loaded by Cheat Engine.</summary>
+	/// <param name="version">The reported nonnegative version, or zero on failure.</param>
+	/// <returns>False if the property is absent, invalid or unreadable. Zero can be a valid host default.</returns>
+	[RequiresPluginEnabled]
+	public bool TryGetLoadedTableVersion(out int version)
+	{
+		if (Handle.TryGetProperty<Int32Marshaller, int>("LoadedTableVersion"u8, out version) && version >= 0)
+		{
+			return true;
+		}
+
+		version = 0;
+		return false;
+	}
+
 	/// <summary>Gets the number of top-level records through CE's <c>getCount()</c> method.</summary>
 	/// <param name="count">The count; 0 on failure.</param>
 	/// <returns><see langword="true" /> when CE returned a 32-bit integer.</returns>
@@ -156,6 +173,52 @@ public readonly struct AddressList(CEObject handle) : IEquatable<AddressList>, I
 	{
 		return AddressListCalls.TryCall<MemoryRecordId, MemoryRecordId, MemoryRecord, MemoryRecord>(Handle,
 			"getMemoryRecordByID"u8, id, out record);
+	}
+
+	/// <summary>Looks up a record and distinguishes an absent ID from an invalid result or a protected failure.</summary>
+	/// <param name="id">The identifier in the current table.</param>
+	/// <param name="record">The borrowed record, or default on failure.</param>
+	/// <returns>The read status. Only a nil result means <see cref="InspectionStatus.NotFound" />.</returns>
+	[RequiresPluginEnabled]
+	public InspectionStatus TryReadMemoryRecordById(MemoryRecordId id, [CEOwned] out MemoryRecord record)
+	{
+		record = default;
+		using LuaRuntimeOperation operation = LuaRuntime.AcquireOperation();
+		LuaState state = operation.State;
+		using LuaFrame frame = new(state);
+		if (!Handle.TryPushMethodLeavingObject(state, "getMemoryRecordByID"u8).IsOk)
+		{
+			return InspectionStatus.LuaFailure;
+		}
+
+		MemoryRecordId.Push(state, id);
+		if (!state.TryCall(1, 1).IsOk)
+		{
+			return InspectionStatus.LuaFailure;
+		}
+
+		if (state.IsNil(-1))
+		{
+			return InspectionStatus.NotFound;
+		}
+
+		if (!MemoryRecord.TryRead(state, -1, out MemoryRecord candidate))
+		{
+			return InspectionStatus.InvalidResult;
+		}
+
+		if (!state.TryGetField(-1, "ID"u8).IsOk)
+		{
+			return InspectionStatus.LuaFailure;
+		}
+
+		if (!MemoryRecordId.TryRead(state, -1, out MemoryRecordId observed) || observed != id)
+		{
+			return InspectionStatus.InvalidResult;
+		}
+
+		record = candidate;
+		return InspectionStatus.Success;
 	}
 
 	/// <summary>Gets the main selected record.</summary>

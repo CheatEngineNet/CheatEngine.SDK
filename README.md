@@ -34,7 +34,7 @@ A Native AOT library cannot safely follow the host's unload lifecycle.
 ## Install
 
 This branch targets **SDK 3.0**. Read the [migration guide](MIGRATION.md) before upgrading.
-Until 3.0 ships, follow [Build from source](#build-from-source) and use your local package feed.
+Until 3.0 ships, create a [local package](MIGRATION.md#1-pick-a-runtime-and-package) and keep `$feed` in your PowerShell session.
 For the published package, follow the [2.0.2 instructions](https://github.com/CheatEngineNet/CheatEngine.SDK/tree/v2.0.2).
 
 Create an x64 class library. For a .NET 10 host, substitute `net10.0` in the first command.
@@ -42,7 +42,9 @@ Create an x64 class library. For a .NET 10 host, substitute `net10.0` in the fir
 ```powershell
 dotnet new classlib -n MyPlugin -f net11.0
 Set-Location MyPlugin
-dotnet add package CheatEngine.SDK --version 3.0.0 --source C:\path\to\local-feed
+$env:NUGET_PACKAGES = Join-Path ([IO.Directory]::CreateTempSubdirectory()).FullName 'packages'
+dotnet add package CheatEngine.SDK --version 3.0.0 --no-restore
+dotnet restore -p:RestoreAdditionalProjectSources=$feed
 ```
 
 Add the following settings inside the existing `PropertyGroup` in `MyPlugin.csproj`.

@@ -3,7 +3,7 @@
 **Rebuild every plugin that derives from `CheatEnginePlugin`.** SDK 3 changes the two abstract lifecycle methods.
 A plugin binary compiled against SDK 2 cannot override the new methods. Keep your existing deployment together until
 you have rebuilt and tested the replacement. For a Client plugin, use Client 2 with SDK 3 and follow
-[Client's guide](https://github.com/CheatEngineNet/CheatEngine.Client/blob/main/MIGRATION.md).
+[Client's guide](https://github.com/CheatEngineNet/CheatEngine.Client/blob/codex/major-api-refactor/MIGRATION.md).
 
 ## 1. Pick a runtime and package
 
@@ -21,7 +21,9 @@ a future published package of the same version.
 
 ```powershell
 $env:NUGET_PACKAGES = Join-Path ([IO.Directory]::CreateTempSubdirectory()).FullName 'packages'
-dotnet add package CheatEngine.SDK --version 3.0.0 --source $feed
+dotnet add package CheatEngine.SDK --version 3.0.0 --no-restore
+dotnet restore -p:RestoreAdditionalProjectSources=$feed
+dotnet build -c Release --no-restore
 ```
 
 Use a direct package reference so you get the entry point, analyzers, Lua generator and native bridge.

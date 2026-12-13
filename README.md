@@ -7,7 +7,7 @@ Build C# plugins for Cheat Engine 7.7 on Windows x64.
 [![CI](https://img.shields.io/github/actions/workflow/status/CheatEngineNet/CheatEngine.SDK/main-ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/CheatEngineNet/CheatEngine.SDK/actions/workflows/main-ci.yml)
 [![NuGet](https://img.shields.io/nuget/vpre/CheatEngine.SDK?style=flat-square&logo=nuget&logoColor=white&label=NuGet)](https://www.nuget.org/packages/CheatEngine.SDK)
 
-[Documentation](https://cheatenginenet.github.io/docs/sdk/) · [First plugin](#quick-start) · [Samples](samples/README.md) · [Diagnostics](analyzers/docs/README.md)
+[Documentation](https://cheatenginenet.github.io/docs/sdk/) · [First plugin](#quick-start) · [Samples](samples/README.md) · [Diagnostics](analyzers/docs/README.md) · [Changelog](CHANGELOG.md)
 
 </div>
 

@@ -12,6 +12,8 @@ namespace CheatEngine.SDK.Repository.Tests.Generation;
 /// </summary>
 public sealed partial class GeneratorInventoryTests
 {
+	private const string ProjectFilePattern = "*.csproj";
+
 	// ADR-05: adding a generator (or a shared component) is a review decision, recorded here.
 	private static readonly string[] s_reviewedSourceGeneratorProjects =
 	[
@@ -34,16 +36,18 @@ public sealed partial class GeneratorInventoryTests
 	[Fact]
 	public void Product_projects_are_direct_children_of_src()
 	{
-		string[] projects =
-		[
-			.. RepositoryRoot.EnumerateSourceFiles("*.csproj")
-				.Where(static path => path.StartsWith("src/", StringComparison.Ordinal))
-		];
-		Assert.NotEmpty(projects);
-		Assert.All(projects, static path => Assert.Equal(3, path.Split('/').Length));
-		Assert.All(RepositoryRoot.EnumerateSourceFiles("*.csproj"), static path =>
-			Assert.True(path.StartsWith("src/", StringComparison.Ordinal) ||
-				path.StartsWith("tests/", StringComparison.Ordinal), $"Unexpected project outside src/ or tests/: {path}"));
+		string[] projects = [.. RepositoryRoot.EnumerateSourceFiles(ProjectFilePattern)];
+		Assert.Contains(projects, static path => path.StartsWith("src/", StringComparison.Ordinal));
+		Assert.All(projects, static path =>
+		{
+			if (path.StartsWith("tests/", StringComparison.Ordinal))
+			{
+				return;
+			}
+
+			Assert.StartsWith("src/", path, StringComparison.Ordinal);
+			Assert.Equal(3, path.Split('/').Length);
+		});
 	}
 
 	[Fact]
@@ -51,7 +55,7 @@ public sealed partial class GeneratorInventoryTests
 	{
 		string[] projects =
 		[
-			.. RepositoryRoot.EnumerateSourceFiles("*.csproj")
+			.. RepositoryRoot.EnumerateSourceFiles(ProjectFilePattern)
 				.Where(static path => path.StartsWith("src/CheatEngine.SDK.SourceGenerators.", StringComparison.Ordinal))
 				.Order(StringComparer.Ordinal)
 		];
@@ -123,7 +127,7 @@ public sealed partial class GeneratorInventoryTests
 
 	private static IEnumerable<string> RoslynComponentProjects()
 	{
-		return RepositoryRoot.EnumerateSourceFiles("*.csproj").Where(static path =>
+		return RepositoryRoot.EnumerateSourceFiles(ProjectFilePattern).Where(static path =>
 			path.StartsWith("src/CheatEngine.SDK.Analyzers", StringComparison.Ordinal) ||
 			path.StartsWith("src/CheatEngine.SDK.SourceGenerators.", StringComparison.Ordinal));
 	}

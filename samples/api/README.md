@@ -71,9 +71,8 @@ called by generated code only.
 
 ## Install and build settings
 
-```powershell
-dotnet add package CheatEngine.SDK --version 1.0.0
-```
+Use the [SDK 3 installation instructions](../../MIGRATION.md#1-pick-a-runtime-and-package) for the callbacks in these examples.
+The [first plugin tutorial](../01-first-plugin/README.md) shows a complete project and a Lua function you can test.
 
 | Setting                            | Default from the package | Meaning                                                                                                                                                                        |
 |------------------------------------|--------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|

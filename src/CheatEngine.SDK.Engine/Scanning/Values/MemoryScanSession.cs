@@ -73,7 +73,7 @@ namespace CheatEngine.SDK.Engine.Scanning.Values;
 ///         category is ever derived from it.
 ///     </para>
 /// </remarks>
-public sealed class MemoryScanSession : IDisposable
+public sealed partial class MemoryScanSession : IDisposable
 {
 	// These are public exception identifiers. Keep CE's exact member names at the private call sites instead.
 	private const string FirstScanOperation = "MemoryScan.FirstScan";

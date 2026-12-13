@@ -6,12 +6,19 @@
 *REMOVED*CheatEngine.SDK.Engine.Memory.MemoryAccessFailure.DestinationTooSmall = 4 -> CheatEngine.SDK.Engine.Memory.MemoryAccessFailure
 *REMOVED*CheatEngine.SDK.Engine.Memory.MemoryAccessFailure.InvalidResult = 6 -> CheatEngine.SDK.Engine.Memory.MemoryAccessFailure
 *REMOVED*CheatEngine.SDK.Engine.Memory.MemoryAccessFailure.WriteFailed = 5 -> CheatEngine.SDK.Engine.Memory.MemoryAccessFailure
+CheatEngine.SDK.Engine.AddressList.AddressList.TryGetLoadedTableVersion(out int version) -> bool
+CheatEngine.SDK.Engine.AddressList.AddressList.TryReadMemoryRecordById(CheatEngine.SDK.Engine.AddressList.MemoryRecordId id, out CheatEngine.SDK.Engine.AddressList.MemoryRecord record) -> CheatEngine.SDK.Engine.Inspection.InspectionStatus
 CheatEngine.SDK.Engine.AddressList.AddressListMutations
 CheatEngine.SDK.Engine.AddressList.MemoryRecord.TryGetActive(out bool active) -> bool
 CheatEngine.SDK.Engine.AddressList.MemoryRecord.TryGetAsync(out bool isAsync) -> bool
 CheatEngine.SDK.Engine.AddressList.MemoryRecord.TryGetAsyncProcessing(out bool processing) -> bool
+CheatEngine.SDK.Engine.AddressList.MemoryRecord.TryGetChildCount(out int count) -> bool
+CheatEngine.SDK.Engine.AddressList.MemoryRecord.TryGetGroupKind(out CheatEngine.SDK.Engine.AddressList.MemoryRecordGrouping kind) -> bool
 CheatEngine.SDK.Engine.AddressList.MemoryRecord.TryGetOffsetCount(out int offsetCount) -> bool
 CheatEngine.SDK.Engine.AddressList.MemoryRecord.TryGetScript(out string! script) -> bool
+CheatEngine.SDK.Engine.AddressList.MemoryRecord.TryReadDiagnostics(out CheatEngine.SDK.Engine.AddressList.MemoryRecordDiagnostics recordStatus) -> CheatEngine.SDK.Engine.Inspection.InspectionStatus
+CheatEngine.SDK.Engine.AddressList.MemoryRecord.TryReadOffset(int index, out CheatEngine.SDK.Engine.AddressList.MemoryRecordOffset offset) -> CheatEngine.SDK.Engine.Inspection.InspectionStatus
+CheatEngine.SDK.Engine.AddressList.MemoryRecord.TryReadScript(int maximumBytes, out string? script) -> CheatEngine.SDK.Engine.Inspection.InspectionStatus
 CheatEngine.SDK.Engine.AddressList.MemoryRecordActivationOutcome
 CheatEngine.SDK.Engine.AddressList.MemoryRecordActivationOutcome.ActiveAfter.get -> bool?
 CheatEngine.SDK.Engine.AddressList.MemoryRecordActivationOutcome.ActiveBefore.get -> bool?
@@ -30,6 +37,16 @@ CheatEngine.SDK.Engine.AddressList.MemoryRecordActivationOutcomeKind.Pending = 4
 CheatEngine.SDK.Engine.AddressList.MemoryRecordActivationOutcomeKind.RefusedByHost = 3 -> CheatEngine.SDK.Engine.AddressList.MemoryRecordActivationOutcomeKind
 CheatEngine.SDK.Engine.AddressList.MemoryRecordActivationOutcomeKind.Unchanged = 2 -> CheatEngine.SDK.Engine.AddressList.MemoryRecordActivationOutcomeKind
 CheatEngine.SDK.Engine.AddressList.MemoryRecordActivationOutcomeKind.Unknown = 0 -> CheatEngine.SDK.Engine.AddressList.MemoryRecordActivationOutcomeKind
+CheatEngine.SDK.Engine.AddressList.MemoryRecordDiagnostics
+CheatEngine.SDK.Engine.AddressList.MemoryRecordDiagnostics.CachedReadability.get -> bool?
+CheatEngine.SDK.Engine.AddressList.MemoryRecordDiagnostics.Equals(CheatEngine.SDK.Engine.AddressList.MemoryRecordDiagnostics other) -> bool
+CheatEngine.SDK.Engine.AddressList.MemoryRecordDiagnostics.MemoryRecordDiagnostics() -> void
+CheatEngine.SDK.Engine.AddressList.MemoryRecordDiagnostics.MemoryRecordDiagnostics(bool? cachedReadability, long? processingMilliseconds) -> void
+CheatEngine.SDK.Engine.AddressList.MemoryRecordDiagnostics.ProcessingMilliseconds.get -> long?
+CheatEngine.SDK.Engine.AddressList.MemoryRecordGrouping
+CheatEngine.SDK.Engine.AddressList.MemoryRecordGrouping.AddressGroup = 2 -> CheatEngine.SDK.Engine.AddressList.MemoryRecordGrouping
+CheatEngine.SDK.Engine.AddressList.MemoryRecordGrouping.Group = 1 -> CheatEngine.SDK.Engine.AddressList.MemoryRecordGrouping
+CheatEngine.SDK.Engine.AddressList.MemoryRecordGrouping.Record = 0 -> CheatEngine.SDK.Engine.AddressList.MemoryRecordGrouping
 CheatEngine.SDK.Engine.AddressList.MemoryRecordMutationEffect
 CheatEngine.SDK.Engine.AddressList.MemoryRecordMutationEffect.Completed = 1 -> CheatEngine.SDK.Engine.AddressList.MemoryRecordMutationEffect
 CheatEngine.SDK.Engine.AddressList.MemoryRecordMutationEffect.Indeterminate = 2 -> CheatEngine.SDK.Engine.AddressList.MemoryRecordMutationEffect
@@ -54,6 +71,15 @@ CheatEngine.SDK.Engine.AddressList.MemoryRecordMutationProblem.SelfParent = 5 ->
 CheatEngine.SDK.Engine.AddressList.MemoryRecordMutationProblem.TableLoadInProgress = 11 -> CheatEngine.SDK.Engine.AddressList.MemoryRecordMutationProblem
 CheatEngine.SDK.Engine.AddressList.MemoryRecordMutationProblem.TraversalLimitReached = 7 -> CheatEngine.SDK.Engine.AddressList.MemoryRecordMutationProblem
 CheatEngine.SDK.Engine.AddressList.MemoryRecordMutationProblem.Uninitialized = 0 -> CheatEngine.SDK.Engine.AddressList.MemoryRecordMutationProblem
+CheatEngine.SDK.Engine.AddressList.MemoryRecordOffset
+CheatEngine.SDK.Engine.AddressList.MemoryRecordOffset.Deconstruct(out long Value, out string! Expression) -> void
+CheatEngine.SDK.Engine.AddressList.MemoryRecordOffset.Equals(CheatEngine.SDK.Engine.AddressList.MemoryRecordOffset other) -> bool
+CheatEngine.SDK.Engine.AddressList.MemoryRecordOffset.Expression.get -> string!
+CheatEngine.SDK.Engine.AddressList.MemoryRecordOffset.Expression.init -> void
+CheatEngine.SDK.Engine.AddressList.MemoryRecordOffset.MemoryRecordOffset() -> void
+CheatEngine.SDK.Engine.AddressList.MemoryRecordOffset.MemoryRecordOffset(long Value, string! Expression) -> void
+CheatEngine.SDK.Engine.AddressList.MemoryRecordOffset.Value.get -> long
+CheatEngine.SDK.Engine.AddressList.MemoryRecordOffset.Value.init -> void
 CheatEngine.SDK.Engine.AddressList.MemoryRecordParentTraversalLimit
 CheatEngine.SDK.Engine.AddressList.MemoryRecordParentTraversalLimit.MaximumHops.get -> int
 CheatEngine.SDK.Engine.AddressList.MemoryRecordParentTraversalLimit.MemoryRecordParentTraversalLimit() -> void
@@ -192,6 +218,32 @@ CheatEngine.SDK.Engine.Assembly.AutoAssemblerSymbolInfo.Address.get -> CheatEngi
 CheatEngine.SDK.Engine.Assembly.AutoAssemblerSymbolInfo.AutoAssemblerSymbolInfo() -> void
 CheatEngine.SDK.Engine.Assembly.AutoAssemblerSymbolInfo.Equals(CheatEngine.SDK.Engine.Assembly.AutoAssemblerSymbolInfo other) -> bool
 CheatEngine.SDK.Engine.Assembly.AutoAssemblerSymbolInfo.Name.get -> string!
+CheatEngine.SDK.Engine.Assembly.DecodedInstruction
+CheatEngine.SDK.Engine.Assembly.DecodedInstruction.Address.get -> CheatEngine.SDK.Engine.Values.Address
+CheatEngine.SDK.Engine.Assembly.DecodedInstruction.Address.init -> void
+CheatEngine.SDK.Engine.Assembly.DecodedInstruction.Bytes.get -> System.Collections.Immutable.ImmutableArray<byte>
+CheatEngine.SDK.Engine.Assembly.DecodedInstruction.Bytes.init -> void
+CheatEngine.SDK.Engine.Assembly.DecodedInstruction.DecodedInstruction() -> void
+CheatEngine.SDK.Engine.Assembly.DecodedInstruction.DecodedInstruction(CheatEngine.SDK.Engine.Values.Address Address, string! Prefix, string! Opcode, string! Parameters, string! Description, System.Collections.Immutable.ImmutableArray<byte> Bytes) -> void
+CheatEngine.SDK.Engine.Assembly.DecodedInstruction.Deconstruct(out CheatEngine.SDK.Engine.Values.Address Address, out string! Prefix, out string! Opcode, out string! Parameters, out string! Description, out System.Collections.Immutable.ImmutableArray<byte> Bytes) -> void
+CheatEngine.SDK.Engine.Assembly.DecodedInstruction.Description.get -> string!
+CheatEngine.SDK.Engine.Assembly.DecodedInstruction.Description.init -> void
+CheatEngine.SDK.Engine.Assembly.DecodedInstruction.Equals(CheatEngine.SDK.Engine.Assembly.DecodedInstruction other) -> bool
+CheatEngine.SDK.Engine.Assembly.DecodedInstruction.Opcode.get -> string!
+CheatEngine.SDK.Engine.Assembly.DecodedInstruction.Opcode.init -> void
+CheatEngine.SDK.Engine.Assembly.DecodedInstruction.Parameters.get -> string!
+CheatEngine.SDK.Engine.Assembly.DecodedInstruction.Parameters.init -> void
+CheatEngine.SDK.Engine.Assembly.DecodedInstruction.Prefix.get -> string!
+CheatEngine.SDK.Engine.Assembly.DecodedInstruction.Prefix.init -> void
+CheatEngine.SDK.Engine.Assembly.EstimatedFunctionRange
+CheatEngine.SDK.Engine.Assembly.EstimatedFunctionRange.Deconstruct(out CheatEngine.SDK.Engine.Values.Address Start, out CheatEngine.SDK.Engine.Values.Address End) -> void
+CheatEngine.SDK.Engine.Assembly.EstimatedFunctionRange.End.get -> CheatEngine.SDK.Engine.Values.Address
+CheatEngine.SDK.Engine.Assembly.EstimatedFunctionRange.End.init -> void
+CheatEngine.SDK.Engine.Assembly.EstimatedFunctionRange.Equals(CheatEngine.SDK.Engine.Assembly.EstimatedFunctionRange other) -> bool
+CheatEngine.SDK.Engine.Assembly.EstimatedFunctionRange.EstimatedFunctionRange() -> void
+CheatEngine.SDK.Engine.Assembly.EstimatedFunctionRange.EstimatedFunctionRange(CheatEngine.SDK.Engine.Values.Address Start, CheatEngine.SDK.Engine.Values.Address End) -> void
+CheatEngine.SDK.Engine.Assembly.EstimatedFunctionRange.Start.get -> CheatEngine.SDK.Engine.Values.Address
+CheatEngine.SDK.Engine.Assembly.EstimatedFunctionRange.Start.init -> void
 CheatEngine.SDK.Engine.Assembly.InstructionAssembler
 CheatEngine.SDK.Engine.Assembly.InstructionAssembly
 CheatEngine.SDK.Engine.Assembly.InstructionAssembly.Deconstruct(out CheatEngine.SDK.Engine.Inspection.TargetProcessId Target, out CheatEngine.SDK.Engine.Assembly.InstructionProfile Profile, out CheatEngine.SDK.Engine.Values.Address Origin, out CheatEngine.SDK.Engine.Assembly.AssemblePreference Preference, out bool SkipRangeCheck, out int Written, out int RequiredLength) -> void
@@ -213,6 +265,7 @@ CheatEngine.SDK.Engine.Assembly.InstructionAssembly.Target.init -> void
 CheatEngine.SDK.Engine.Assembly.InstructionAssembly.Written.get -> int
 CheatEngine.SDK.Engine.Assembly.InstructionAssembly.Written.init -> void
 CheatEngine.SDK.Engine.Assembly.InstructionComments
+CheatEngine.SDK.Engine.Assembly.InstructionDetails
 CheatEngine.SDK.Engine.Assembly.InstructionDisassembler
 CheatEngine.SDK.Engine.Assembly.InstructionDisassembly
 CheatEngine.SDK.Engine.Assembly.InstructionDisassembly.Address.get -> CheatEngine.SDK.Engine.Values.Address
@@ -258,6 +311,15 @@ CheatEngine.SDK.Engine.Assembly.InstructionTargetProfile.Equals(CheatEngine.SDK.
 CheatEngine.SDK.Engine.Assembly.InstructionTargetProfile.InstructionTargetProfile() -> void
 CheatEngine.SDK.Engine.Assembly.InstructionTargetProfile.Profile.get -> CheatEngine.SDK.Engine.Assembly.InstructionProfile
 CheatEngine.SDK.Engine.Assembly.InstructionTargetProfile.Target.get -> CheatEngine.SDK.Engine.Inspection.TargetProcessId
+CheatEngine.SDK.Engine.Debugging.LocalDebuggerSession
+CheatEngine.SDK.Engine.Debugging.LocalDebuggerSession.Dispose() -> void
+CheatEngine.SDK.Engine.Debugging.LocalDebuggerSession.IsDetached.get -> bool
+CheatEngine.SDK.Engine.Debugging.LocalDebuggerSession.ProcessId.get -> int
+CheatEngine.SDK.Engine.Debugging.LocalDebuggerSession.TryDetach() -> bool
+CheatEngine.SDK.Engine.Debugging.LocalDebuggerSession.TryGetBreakpoints(System.Span<CheatEngine.SDK.Engine.Values.Address> destination, out int count) -> CheatEngine.SDK.Engine.Inspection.InspectionStatus
+CheatEngine.SDK.Engine.Debugging.LocalDebuggerSession.TryGetState(out CheatEngine.SDK.Engine.Inspection.DebuggerObservation observation) -> bool
+CheatEngine.SDK.Engine.Debugging.LocalDebuggerSession.TryPause() -> bool
+CheatEngine.SDK.Engine.Debugging.LocalDebuggerSession.TryResume() -> bool
 CheatEngine.SDK.Engine.Errors.EngineFailureKind.TargetIdentityMismatch = 7 -> CheatEngine.SDK.Engine.Errors.EngineFailureKind
 CheatEngine.SDK.Engine.Errors.EngineFailureKind.TargetIdentityUnavailable = 6 -> CheatEngine.SDK.Engine.Errors.EngineFailureKind
 CheatEngine.SDK.Engine.Errors.EngineResourceHandoffException
@@ -268,9 +330,65 @@ CheatEngine.SDK.Engine.Errors.EngineTargetIdentityException
 CheatEngine.SDK.Engine.Errors.EngineTargetIdentityException.Check.get -> CheatEngine.SDK.Engine.Targets.TargetIdentityCheck
 CheatEngine.SDK.Engine.Errors.EngineTargetIdentityException.EngineTargetIdentityException(string! operation, CheatEngine.SDK.Engine.Targets.TargetIdentityCheck check) -> void
 CheatEngine.SDK.Engine.Errors.EngineTargetIdentityException.Operation.get -> string!
+CheatEngine.SDK.Engine.Events.HostSubscription
+CheatEngine.SDK.Engine.Events.HostSubscription.Dispose() -> void
+CheatEngine.SDK.Engine.Events.HostSubscription.IsDisposed.get -> bool
+CheatEngine.SDK.Engine.Events.HostSubscription.LastCallbackException.get -> System.Exception?
+CheatEngine.SDK.Engine.Events.HostSubscription.LastCleanupException.get -> System.Exception?
 CheatEngine.SDK.Engine.Generated.RuntimeCapabilityProbes
 CheatEngine.SDK.Engine.Inspection.AddressResolutionOptions.AddressResolutionOptions(bool Shallow = false) -> void
+CheatEngine.SDK.Engine.Inspection.DebuggerObservation
+CheatEngine.SDK.Engine.Inspection.DebuggerObservation.CanBreak.get -> bool?
+CheatEngine.SDK.Engine.Inspection.DebuggerObservation.CanBreak.init -> void
+CheatEngine.SDK.Engine.Inspection.DebuggerObservation.DebuggerObservation() -> void
+CheatEngine.SDK.Engine.Inspection.DebuggerObservation.DebuggerObservation(bool IsPaused, bool IsDebugging, int? InterfaceCode, bool? CanBreak, bool? IsBroken, bool? WasStepping) -> void
+CheatEngine.SDK.Engine.Inspection.DebuggerObservation.Deconstruct(out bool IsPaused, out bool IsDebugging, out int? InterfaceCode, out bool? CanBreak, out bool? IsBroken, out bool? WasStepping) -> void
+CheatEngine.SDK.Engine.Inspection.DebuggerObservation.Equals(CheatEngine.SDK.Engine.Inspection.DebuggerObservation other) -> bool
+CheatEngine.SDK.Engine.Inspection.DebuggerObservation.InterfaceCode.get -> int?
+CheatEngine.SDK.Engine.Inspection.DebuggerObservation.InterfaceCode.init -> void
+CheatEngine.SDK.Engine.Inspection.DebuggerObservation.IsBroken.get -> bool?
+CheatEngine.SDK.Engine.Inspection.DebuggerObservation.IsBroken.init -> void
+CheatEngine.SDK.Engine.Inspection.DebuggerObservation.IsDebugging.get -> bool
+CheatEngine.SDK.Engine.Inspection.DebuggerObservation.IsDebugging.init -> void
+CheatEngine.SDK.Engine.Inspection.DebuggerObservation.IsPaused.get -> bool
+CheatEngine.SDK.Engine.Inspection.DebuggerObservation.IsPaused.init -> void
+CheatEngine.SDK.Engine.Inspection.DebuggerObservation.WasStepping.get -> bool?
+CheatEngine.SDK.Engine.Inspection.DebuggerObservation.WasStepping.init -> void
 CheatEngine.SDK.Engine.Inspection.HostDiagnostics
+CheatEngine.SDK.Engine.Inspection.InspectionDetails
+CheatEngine.SDK.Engine.Inspection.ModuleMembership
+CheatEngine.SDK.Engine.Inspection.ModuleMembership.Deconstruct(out bool InModule, out bool InSystemModule) -> void
+CheatEngine.SDK.Engine.Inspection.ModuleMembership.Equals(CheatEngine.SDK.Engine.Inspection.ModuleMembership other) -> bool
+CheatEngine.SDK.Engine.Inspection.ModuleMembership.InModule.get -> bool
+CheatEngine.SDK.Engine.Inspection.ModuleMembership.InModule.init -> void
+CheatEngine.SDK.Engine.Inspection.ModuleMembership.InSystemModule.get -> bool
+CheatEngine.SDK.Engine.Inspection.ModuleMembership.InSystemModule.init -> void
+CheatEngine.SDK.Engine.Inspection.ModuleMembership.ModuleMembership() -> void
+CheatEngine.SDK.Engine.Inspection.ModuleMembership.ModuleMembership(bool InModule, bool InSystemModule) -> void
+CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo
+CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo.Address.get -> CheatEngine.SDK.Engine.Values.Address
+CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo.Address.init -> void
+CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo.AllocationSize.get -> CheatEngine.SDK.Engine.Inspection.MemorySize?
+CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo.AllocationSize.init -> void
+CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo.Deconstruct(out string! Name, out CheatEngine.SDK.Engine.Values.Address Address, out CheatEngine.SDK.Engine.Inspection.MemorySize? AllocationSize, out int? ProcessId, out bool? DoNotSave) -> void
+CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo.DoNotSave.get -> bool?
+CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo.DoNotSave.init -> void
+CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo.Equals(CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo other) -> bool
+CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo.Name.get -> string!
+CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo.Name.init -> void
+CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo.ProcessId.get -> int?
+CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo.ProcessId.init -> void
+CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo.RegisteredSymbolInfo() -> void
+CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo.RegisteredSymbolInfo(string! Name, CheatEngine.SDK.Engine.Values.Address Address, CheatEngine.SDK.Engine.Inspection.MemorySize? AllocationSize, int? ProcessId, bool? DoNotSave) -> void
+CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo
+CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo.Deconstruct(out string? Name, out int? ProcessId) -> void
+CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo.Equals(CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo other) -> bool
+CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo.Name.get -> string?
+CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo.Name.init -> void
+CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo.ProcessId.get -> int?
+CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo.ProcessId.init -> void
+CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo.RegisteredSymbolListInfo() -> void
+CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo.RegisteredSymbolListInfo(string? Name, int? ProcessId) -> void
 CheatEngine.SDK.Engine.Inspection.SymbolList
 CheatEngine.SDK.Engine.Inspection.SymbolList.Equals(CheatEngine.SDK.Engine.Inspection.SymbolList other) -> bool
 CheatEngine.SDK.Engine.Inspection.SymbolList.Handle.get -> CheatEngine.SDK.Engine.Objects.CEObject
@@ -581,6 +699,17 @@ CheatEngine.SDK.Engine.Scanning.Values.MemoryScanMaterializationStatus.Success =
 CheatEngine.SDK.Engine.Scanning.Values.MemoryScanMaterializationStatus.TargetIdentityMismatch = 7 -> CheatEngine.SDK.Engine.Scanning.Values.MemoryScanMaterializationStatus
 CheatEngine.SDK.Engine.Scanning.Values.MemoryScanMaterializationStatus.TargetIdentityUnavailable = 6 -> CheatEngine.SDK.Engine.Scanning.Values.MemoryScanMaterializationStatus
 CheatEngine.SDK.Engine.Scanning.Values.MemoryScanMaterializationStatus.Unknown = 0 -> CheatEngine.SDK.Engine.Scanning.Values.MemoryScanMaterializationStatus
+CheatEngine.SDK.Engine.Scanning.Values.MemoryScanProgress
+CheatEngine.SDK.Engine.Scanning.Values.MemoryScanProgress.CurrentlyScanned.get -> ulong
+CheatEngine.SDK.Engine.Scanning.Values.MemoryScanProgress.CurrentlyScanned.init -> void
+CheatEngine.SDK.Engine.Scanning.Values.MemoryScanProgress.Deconstruct(out ulong TotalAddressesToScan, out ulong CurrentlyScanned, out ulong ResultsFound) -> void
+CheatEngine.SDK.Engine.Scanning.Values.MemoryScanProgress.Equals(CheatEngine.SDK.Engine.Scanning.Values.MemoryScanProgress other) -> bool
+CheatEngine.SDK.Engine.Scanning.Values.MemoryScanProgress.MemoryScanProgress() -> void
+CheatEngine.SDK.Engine.Scanning.Values.MemoryScanProgress.MemoryScanProgress(ulong TotalAddressesToScan, ulong CurrentlyScanned, ulong ResultsFound) -> void
+CheatEngine.SDK.Engine.Scanning.Values.MemoryScanProgress.ResultsFound.get -> ulong
+CheatEngine.SDK.Engine.Scanning.Values.MemoryScanProgress.ResultsFound.init -> void
+CheatEngine.SDK.Engine.Scanning.Values.MemoryScanProgress.TotalAddressesToScan.get -> ulong
+CheatEngine.SDK.Engine.Scanning.Values.MemoryScanProgress.TotalAddressesToScan.init -> void
 CheatEngine.SDK.Engine.Scanning.Values.MemoryScanReleaseOutcome
 CheatEngine.SDK.Engine.Scanning.Values.MemoryScanReleaseOutcome.Equals(CheatEngine.SDK.Engine.Scanning.Values.MemoryScanReleaseOutcome other) -> bool
 CheatEngine.SDK.Engine.Scanning.Values.MemoryScanReleaseOutcome.FoundList.get -> CheatEngine.SDK.Engine.Targets.TargetReleaseOutcome
@@ -600,6 +729,9 @@ CheatEngine.SDK.Engine.Scanning.Values.MemoryScanResult.MemoryScanResult(CheatEn
 CheatEngine.SDK.Engine.Scanning.Values.MemoryScanResult.Value.get -> string!
 CheatEngine.SDK.Engine.Scanning.Values.MemoryScanResult.Value.init -> void
 CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSession.Abandon() -> void
+CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSession.GetProgress() -> CheatEngine.SDK.Engine.Scanning.Values.MemoryScanProgress
+CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSession.GetSavedResults() -> System.Collections.Immutable.ImmutableArray<string!>
+CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSession.GetSummary() -> CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSummary
 CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSession.InvalidationReason.get -> CheatEngine.SDK.Engine.Scanning.Values.MemoryScanInvalidationReason
 CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSession.LastCancellationMilestone.get -> CheatEngine.SDK.Engine.Scanning.Values.MemoryScanCancellationMilestone
 CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSession.LastReleaseOutcome.get -> CheatEngine.SDK.Engine.Scanning.Values.MemoryScanReleaseOutcome
@@ -615,8 +747,24 @@ CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSession.TryCopyResultsCancellab
 CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSession.TryCopyResultsPage(int firstResultIndex, System.Span<CheatEngine.SDK.Engine.Scanning.Values.MemoryScanResult> destination, out ulong totalCount, out int written) -> CheatEngine.SDK.Engine.Scanning.Values.MemoryScanMaterializationStatus
 CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSession.TryCopyResultsPageCancellable(int firstResultIndex, System.Span<CheatEngine.SDK.Engine.Scanning.Values.MemoryScanResult> destination, out ulong totalCount, out int written, System.Threading.CancellationToken cancellationToken) -> CheatEngine.SDK.Engine.Scanning.Values.MemoryScanMaterializationStatus
 CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSession.TryGetHostErrorText(out string? text, out bool truncated) -> bool
+CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSession.TrySaveResults(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> bool
 CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSession.WaitForCompletionCancellable(System.Threading.CancellationToken cancellationToken) -> void
 CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSessions
+CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSummary
+CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSummary.Deconstruct(out ulong? FoundCount, out bool? LastScanWasRegionScan, out string? LastScanValue, out bool ValueTruncated, out string? LastScanType) -> void
+CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSummary.Equals(CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSummary other) -> bool
+CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSummary.FoundCount.get -> ulong?
+CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSummary.FoundCount.init -> void
+CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSummary.LastScanType.get -> string?
+CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSummary.LastScanType.init -> void
+CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSummary.LastScanValue.get -> string?
+CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSummary.LastScanValue.init -> void
+CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSummary.LastScanWasRegionScan.get -> bool?
+CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSummary.LastScanWasRegionScan.init -> void
+CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSummary.MemoryScanSummary() -> void
+CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSummary.MemoryScanSummary(ulong? FoundCount, bool? LastScanWasRegionScan, string? LastScanValue, bool ValueTruncated, string? LastScanType) -> void
+CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSummary.ValueTruncated.get -> bool
+CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSummary.ValueTruncated.init -> void
 CheatEngine.SDK.Engine.Scanning.Values.MemoryScanTerminationStatus
 CheatEngine.SDK.Engine.Scanning.Values.MemoryScanTerminationStatus.Confirmed = 2 -> CheatEngine.SDK.Engine.Scanning.Values.MemoryScanTerminationStatus
 CheatEngine.SDK.Engine.Scanning.Values.MemoryScanTerminationStatus.NotInvoked = 6 -> CheatEngine.SDK.Engine.Scanning.Values.MemoryScanTerminationStatus
@@ -636,6 +784,15 @@ CheatEngine.SDK.Engine.Scanning.Values.MemoryScanWaitStatus.TargetIdentityUnavai
 CheatEngine.SDK.Engine.Scanning.Values.MemoryScanWaitStatus.TimedOut = 2 -> CheatEngine.SDK.Engine.Scanning.Values.MemoryScanWaitStatus
 CheatEngine.SDK.Engine.Scanning.Values.MemoryScanWaitStatus.Unknown = 0 -> CheatEngine.SDK.Engine.Scanning.Values.MemoryScanWaitStatus
 CheatEngine.SDK.Engine.Tables.CheatTableFiles
+CheatEngine.SDK.Engine.Tables.TableAttachmentInfo
+CheatEngine.SDK.Engine.Tables.TableAttachmentInfo.Deconstruct(out string! Name, out bool DoNotSave) -> void
+CheatEngine.SDK.Engine.Tables.TableAttachmentInfo.DoNotSave.get -> bool
+CheatEngine.SDK.Engine.Tables.TableAttachmentInfo.DoNotSave.init -> void
+CheatEngine.SDK.Engine.Tables.TableAttachmentInfo.Equals(CheatEngine.SDK.Engine.Tables.TableAttachmentInfo other) -> bool
+CheatEngine.SDK.Engine.Tables.TableAttachmentInfo.Name.get -> string!
+CheatEngine.SDK.Engine.Tables.TableAttachmentInfo.Name.init -> void
+CheatEngine.SDK.Engine.Tables.TableAttachmentInfo.TableAttachmentInfo() -> void
+CheatEngine.SDK.Engine.Tables.TableAttachmentInfo.TableAttachmentInfo(string! Name, bool DoNotSave) -> void
 CheatEngine.SDK.Engine.Targets.TargetIdentityCheck
 CheatEngine.SDK.Engine.Targets.TargetIdentityCheck.Equals(CheatEngine.SDK.Engine.Targets.TargetIdentityCheck other) -> bool
 CheatEngine.SDK.Engine.Targets.TargetIdentityCheck.IsCurrent.get -> bool
@@ -707,6 +864,7 @@ CheatEngine.SDK.Engine.Targets.TargetSelectionObservationStatus.Unspecified = 0 
 [CESDK5010]CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSession.TryWaitForCompletion(System.TimeSpan timeout) -> CheatEngine.SDK.Engine.Scanning.Values.MemoryScanWaitStatus
 [CESDK5010]static CheatEngine.SDK.Engine.Scanning.Aob.AobScanner.TryScanWithinBounds(string! pattern, CheatEngine.SDK.Engine.Scanning.Aob.AobScanBounds bounds, CheatEngine.SDK.Engine.Scanning.Aob.AobScanOptions options, System.TimeSpan waitTimeout, System.Span<CheatEngine.SDK.Engine.Values.Address> destination, System.Threading.CancellationToken cancellationToken) -> CheatEngine.SDK.Engine.Scanning.Aob.AobBoundedScanResult
 [CESDK5011]static CheatEngine.SDK.Engine.Scanning.Aob.AobScanner.TryFindFirstFoundWithinBounds(string! pattern, CheatEngine.SDK.Engine.Scanning.Aob.AobScanBounds bounds, CheatEngine.SDK.Engine.Scanning.Aob.AobScanOptions options, System.Threading.CancellationToken cancellationToken) -> CheatEngine.SDK.Engine.Scanning.Aob.AobFirstFoundResult
+const CheatEngine.SDK.Engine.AddressList.MemoryRecord.MaximumScriptBytes = 1048576 -> int
 const CheatEngine.SDK.Engine.Assembly.AutoAssemblerOptions.MaxDisableInfoEntriesLimit = 65536 -> int
 const CheatEngine.SDK.Engine.Assembly.AutoAssemblerOptions.MaxDisableInfoNameBytesLimit = 4096 -> int
 const CheatEngine.SDK.Engine.Assembly.AutoAssemblerOptions.MaxHostTextBytesLimit = 8192 -> int
@@ -714,17 +872,28 @@ const CheatEngine.SDK.Engine.Assembly.AutoAssemblerOptions.MinDisableInfoEntries
 const CheatEngine.SDK.Engine.Assembly.AutoAssemblerOptions.MinDisableInfoNameBytes = 1 -> int
 const CheatEngine.SDK.Engine.Assembly.AutoAssemblerOptions.MinHostTextBytes = 1 -> int
 const CheatEngine.SDK.Engine.Assembly.InstructionComments.MaximumUtf8Bytes = 65536 -> int
+const CheatEngine.SDK.Engine.Assembly.InstructionDetails.MaximumInputBytes = 65536 -> int
+const CheatEngine.SDK.Engine.Assembly.InstructionDetails.MaximumUtf8Bytes = 1048576 -> int
 const CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSession.HostErrorTextMaximumUtf8Bytes = 1024 -> int
+const CheatEngine.SDK.Engine.Tables.CheatTableFiles.MaximumAttachmentNameBytes = 4096 -> int
+override CheatEngine.SDK.Engine.AddressList.MemoryRecordDiagnostics.GetHashCode() -> int
+override CheatEngine.SDK.Engine.AddressList.MemoryRecordOffset.GetHashCode() -> int
 override CheatEngine.SDK.Engine.Allocation.TargetMemoryAllocationOutcome.GetHashCode() -> int
 override CheatEngine.SDK.Engine.Allocation.TargetMemoryOperationOutcome.GetHashCode() -> int
 override CheatEngine.SDK.Engine.Assembly.AutoAssemblerAllocationInfo.GetHashCode() -> int
 override CheatEngine.SDK.Engine.Assembly.AutoAssemblerSymbolInfo.GetHashCode() -> int
+override CheatEngine.SDK.Engine.Assembly.DecodedInstruction.GetHashCode() -> int
+override CheatEngine.SDK.Engine.Assembly.EstimatedFunctionRange.GetHashCode() -> int
 override CheatEngine.SDK.Engine.Assembly.InstructionAssembly.GetHashCode() -> int
 override CheatEngine.SDK.Engine.Assembly.InstructionDisassembly.GetHashCode() -> int
 override CheatEngine.SDK.Engine.Assembly.InstructionProfile.GetHashCode() -> int
 override CheatEngine.SDK.Engine.Assembly.InstructionTargetProfile.GetHashCode() -> int
 override CheatEngine.SDK.Engine.Errors.EngineResourceHandoffException.Kind.get -> CheatEngine.SDK.Engine.Errors.EngineFailureKind
 override CheatEngine.SDK.Engine.Errors.EngineTargetIdentityException.Kind.get -> CheatEngine.SDK.Engine.Errors.EngineFailureKind
+override CheatEngine.SDK.Engine.Inspection.DebuggerObservation.GetHashCode() -> int
+override CheatEngine.SDK.Engine.Inspection.ModuleMembership.GetHashCode() -> int
+override CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo.GetHashCode() -> int
+override CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo.GetHashCode() -> int
 override CheatEngine.SDK.Engine.Inspection.SymbolList.Equals(object? obj) -> bool
 override CheatEngine.SDK.Engine.Inspection.SymbolList.GetHashCode() -> int
 override CheatEngine.SDK.Engine.Inspection.SymbolList.ToString() -> string!
@@ -747,8 +916,11 @@ override CheatEngine.SDK.Engine.Scanning.Aob.AobScanOutcome.Equals(object? obj) 
 override CheatEngine.SDK.Engine.Scanning.Aob.AobScanOutcome.GetHashCode() -> int
 override CheatEngine.SDK.Engine.Scanning.Aob.AobScanTargetContext.GetHashCode() -> int
 override CheatEngine.SDK.Engine.Scanning.Values.MemoryScanCreationOutcome.GetHashCode() -> int
+override CheatEngine.SDK.Engine.Scanning.Values.MemoryScanProgress.GetHashCode() -> int
 override CheatEngine.SDK.Engine.Scanning.Values.MemoryScanReleaseOutcome.GetHashCode() -> int
 override CheatEngine.SDK.Engine.Scanning.Values.MemoryScanResult.GetHashCode() -> int
+override CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSummary.GetHashCode() -> int
+override CheatEngine.SDK.Engine.Tables.TableAttachmentInfo.GetHashCode() -> int
 override CheatEngine.SDK.Engine.Targets.TargetIdentityCheck.GetHashCode() -> int
 override CheatEngine.SDK.Engine.Targets.TargetProcessIncarnation.Equals(object? obj) -> bool
 override CheatEngine.SDK.Engine.Targets.TargetProcessIncarnation.GetHashCode() -> int
@@ -758,6 +930,10 @@ static CheatEngine.SDK.Engine.AddressList.AddressListMutations.Delete(CheatEngin
 static CheatEngine.SDK.Engine.AddressList.AddressListMutations.SetActive(CheatEngine.SDK.Engine.AddressList.MemoryRecordId recordId, bool active) -> CheatEngine.SDK.Engine.AddressList.MemoryRecordActivationOutcome
 static CheatEngine.SDK.Engine.AddressList.AddressListMutations.SetParent(CheatEngine.SDK.Engine.AddressList.MemoryRecordId recordId, CheatEngine.SDK.Engine.AddressList.MemoryRecordId? parentId) -> CheatEngine.SDK.Engine.AddressList.MemoryRecordMutationOutcome
 static CheatEngine.SDK.Engine.AddressList.AddressListMutations.SetParent(CheatEngine.SDK.Engine.AddressList.MemoryRecordId recordId, CheatEngine.SDK.Engine.AddressList.MemoryRecordId? parentId, CheatEngine.SDK.Engine.AddressList.MemoryRecordParentTraversalLimit traversalLimit) -> CheatEngine.SDK.Engine.AddressList.MemoryRecordMutationOutcome
+static CheatEngine.SDK.Engine.AddressList.MemoryRecordDiagnostics.operator !=(CheatEngine.SDK.Engine.AddressList.MemoryRecordDiagnostics left, CheatEngine.SDK.Engine.AddressList.MemoryRecordDiagnostics right) -> bool
+static CheatEngine.SDK.Engine.AddressList.MemoryRecordDiagnostics.operator ==(CheatEngine.SDK.Engine.AddressList.MemoryRecordDiagnostics left, CheatEngine.SDK.Engine.AddressList.MemoryRecordDiagnostics right) -> bool
+static CheatEngine.SDK.Engine.AddressList.MemoryRecordOffset.operator !=(CheatEngine.SDK.Engine.AddressList.MemoryRecordOffset left, CheatEngine.SDK.Engine.AddressList.MemoryRecordOffset right) -> bool
+static CheatEngine.SDK.Engine.AddressList.MemoryRecordOffset.operator ==(CheatEngine.SDK.Engine.AddressList.MemoryRecordOffset left, CheatEngine.SDK.Engine.AddressList.MemoryRecordOffset right) -> bool
 static CheatEngine.SDK.Engine.AddressList.MemoryRecordParentTraversalLimit.Default.get -> CheatEngine.SDK.Engine.AddressList.MemoryRecordParentTraversalLimit
 static CheatEngine.SDK.Engine.Allocation.TargetMemoryAllocationOutcome.Failed(CheatEngine.SDK.Engine.Allocation.TargetMemoryOperationOutcome operation) -> CheatEngine.SDK.Engine.Allocation.TargetMemoryAllocationOutcome
 static CheatEngine.SDK.Engine.Allocation.TargetMemoryAllocationOutcome.Succeeded(CheatEngine.SDK.Engine.Values.Address address) -> CheatEngine.SDK.Engine.Allocation.TargetMemoryAllocationOutcome
@@ -778,6 +954,10 @@ static CheatEngine.SDK.Engine.Assembly.AutoAssemblerPatcher.TryCheck(string! scr
 static CheatEngine.SDK.Engine.Assembly.AutoAssemblerPatcher.TryCheck(string! script, bool enable, CheatEngine.SDK.Engine.Assembly.AutoAssemblerOptions! options) -> CheatEngine.SDK.Engine.Assembly.AutoAssemblerCheckOutcome
 static CheatEngine.SDK.Engine.Assembly.AutoAssemblerSymbolInfo.operator !=(CheatEngine.SDK.Engine.Assembly.AutoAssemblerSymbolInfo left, CheatEngine.SDK.Engine.Assembly.AutoAssemblerSymbolInfo right) -> bool
 static CheatEngine.SDK.Engine.Assembly.AutoAssemblerSymbolInfo.operator ==(CheatEngine.SDK.Engine.Assembly.AutoAssemblerSymbolInfo left, CheatEngine.SDK.Engine.Assembly.AutoAssemblerSymbolInfo right) -> bool
+static CheatEngine.SDK.Engine.Assembly.DecodedInstruction.operator !=(CheatEngine.SDK.Engine.Assembly.DecodedInstruction left, CheatEngine.SDK.Engine.Assembly.DecodedInstruction right) -> bool
+static CheatEngine.SDK.Engine.Assembly.DecodedInstruction.operator ==(CheatEngine.SDK.Engine.Assembly.DecodedInstruction left, CheatEngine.SDK.Engine.Assembly.DecodedInstruction right) -> bool
+static CheatEngine.SDK.Engine.Assembly.EstimatedFunctionRange.operator !=(CheatEngine.SDK.Engine.Assembly.EstimatedFunctionRange left, CheatEngine.SDK.Engine.Assembly.EstimatedFunctionRange right) -> bool
+static CheatEngine.SDK.Engine.Assembly.EstimatedFunctionRange.operator ==(CheatEngine.SDK.Engine.Assembly.EstimatedFunctionRange left, CheatEngine.SDK.Engine.Assembly.EstimatedFunctionRange right) -> bool
 static CheatEngine.SDK.Engine.Assembly.InstructionAssembler.TryAssemble(CheatEngine.SDK.Engine.Assembly.InstructionTargetProfile targetProfile, string! instruction, CheatEngine.SDK.Engine.Values.Address address, CheatEngine.SDK.Engine.Assembly.AssemblePreference preference, bool skipRangeCheck, System.Span<byte> destination, out CheatEngine.SDK.Engine.Assembly.InstructionAssembly assembly) -> CheatEngine.SDK.Engine.Assembly.InstructionOperationStatus
 static CheatEngine.SDK.Engine.Assembly.InstructionAssembler.TryAssemble(CheatEngine.SDK.Engine.Assembly.InstructionTargetProfile targetProfile, string! instruction, CheatEngine.SDK.Engine.Values.Address address, System.Span<byte> destination, out int written, out int requiredLength) -> CheatEngine.SDK.Engine.Assembly.InstructionOperationStatus
 static CheatEngine.SDK.Engine.Assembly.InstructionAssembly.operator !=(CheatEngine.SDK.Engine.Assembly.InstructionAssembly left, CheatEngine.SDK.Engine.Assembly.InstructionAssembly right) -> bool
@@ -785,6 +965,10 @@ static CheatEngine.SDK.Engine.Assembly.InstructionAssembly.operator ==(CheatEngi
 static CheatEngine.SDK.Engine.Assembly.InstructionComments.TryClear(CheatEngine.SDK.Engine.Assembly.InstructionTargetProfile targetProfile, CheatEngine.SDK.Engine.Values.Address address, out bool callAttempted) -> CheatEngine.SDK.Engine.Assembly.InstructionOperationStatus
 static CheatEngine.SDK.Engine.Assembly.InstructionComments.TryGet(CheatEngine.SDK.Engine.Assembly.InstructionTargetProfile targetProfile, CheatEngine.SDK.Engine.Values.Address address, int maximumUtf8Bytes, out string! comment, out int requiredUtf8Bytes) -> CheatEngine.SDK.Engine.Assembly.InstructionOperationStatus
 static CheatEngine.SDK.Engine.Assembly.InstructionComments.TrySet(CheatEngine.SDK.Engine.Assembly.InstructionTargetProfile targetProfile, CheatEngine.SDK.Engine.Values.Address address, string! comment, out bool callAttempted) -> CheatEngine.SDK.Engine.Assembly.InstructionOperationStatus
+static CheatEngine.SDK.Engine.Assembly.InstructionDetails.TryDecodeInstruction(CheatEngine.SDK.Engine.Assembly.InstructionTargetProfile profile, CheatEngine.SDK.Engine.Values.Address address, int maximumUtf8Bytes, out CheatEngine.SDK.Engine.Assembly.DecodedInstruction instruction) -> CheatEngine.SDK.Engine.Assembly.InstructionOperationStatus
+static CheatEngine.SDK.Engine.Assembly.InstructionDetails.TryDisassembleBytes(System.ReadOnlySpan<byte> bytes, CheatEngine.SDK.Engine.Values.Address? origin, int maximumUtf8Bytes, out string! text) -> CheatEngine.SDK.Engine.Assembly.InstructionOperationStatus
+static CheatEngine.SDK.Engine.Assembly.InstructionDetails.TryEstimateFunctionRange(CheatEngine.SDK.Engine.Assembly.InstructionTargetProfile profile, CheatEngine.SDK.Engine.Values.Address address, out CheatEngine.SDK.Engine.Assembly.EstimatedFunctionRange? range) -> CheatEngine.SDK.Engine.Assembly.InstructionOperationStatus
+static CheatEngine.SDK.Engine.Assembly.InstructionDetails.TryGetHeader(CheatEngine.SDK.Engine.Assembly.InstructionTargetProfile profile, CheatEngine.SDK.Engine.Values.Address address, int maximumUtf8Bytes, out string! header) -> CheatEngine.SDK.Engine.Assembly.InstructionOperationStatus
 static CheatEngine.SDK.Engine.Assembly.InstructionDisassembler.TryDisassemble(CheatEngine.SDK.Engine.Assembly.InstructionTargetProfile targetProfile, CheatEngine.SDK.Engine.Values.Address address, int maximumUtf8Bytes, out CheatEngine.SDK.Engine.Assembly.InstructionDisassembly instruction, out int requiredUtf8Bytes) -> CheatEngine.SDK.Engine.Assembly.InstructionOperationStatus
 static CheatEngine.SDK.Engine.Assembly.InstructionDisassembly.operator !=(CheatEngine.SDK.Engine.Assembly.InstructionDisassembly left, CheatEngine.SDK.Engine.Assembly.InstructionDisassembly right) -> bool
 static CheatEngine.SDK.Engine.Assembly.InstructionDisassembly.operator ==(CheatEngine.SDK.Engine.Assembly.InstructionDisassembly left, CheatEngine.SDK.Engine.Assembly.InstructionDisassembly right) -> bool
@@ -799,6 +983,10 @@ static CheatEngine.SDK.Engine.Assembly.InstructionProfile.operator ==(CheatEngin
 static CheatEngine.SDK.Engine.Assembly.InstructionProfiles.TryObserveCurrent(out CheatEngine.SDK.Engine.Assembly.InstructionTargetProfile targetProfile) -> CheatEngine.SDK.Engine.Assembly.InstructionOperationStatus
 static CheatEngine.SDK.Engine.Assembly.InstructionTargetProfile.operator !=(CheatEngine.SDK.Engine.Assembly.InstructionTargetProfile left, CheatEngine.SDK.Engine.Assembly.InstructionTargetProfile right) -> bool
 static CheatEngine.SDK.Engine.Assembly.InstructionTargetProfile.operator ==(CheatEngine.SDK.Engine.Assembly.InstructionTargetProfile left, CheatEngine.SDK.Engine.Assembly.InstructionTargetProfile right) -> bool
+static CheatEngine.SDK.Engine.Debugging.LocalDebuggerSession.TryStart(int expectedProcessId, out CheatEngine.SDK.Engine.Debugging.LocalDebuggerSession? session) -> bool
+static CheatEngine.SDK.Engine.Events.HostSubscription.TryRegisterHotkey(System.ReadOnlySpan<int> keys, System.Action! handler, out CheatEngine.SDK.Engine.Events.HostSubscription? subscription) -> bool
+static CheatEngine.SDK.Engine.Events.HostSubscription.TryStartTimer(int milliseconds, System.Action! tick, out CheatEngine.SDK.Engine.Events.HostSubscription? subscription) -> bool
+static CheatEngine.SDK.Engine.Events.HostSubscription.TryWatchRecord(CheatEngine.SDK.Engine.AddressList.MemoryRecordId id, bool userEditsOnly, System.Action! handler, out CheatEngine.SDK.Engine.Events.HostSubscription? subscription) -> bool
 static CheatEngine.SDK.Engine.Generated.RuntimeCapabilityProbes.GetCheatEngineVersion() -> double
 static CheatEngine.SDK.Engine.Generated.RuntimeCapabilityProbes.GetConfiguredPointerSizeBytes() -> int
 static CheatEngine.SDK.Engine.Generated.RuntimeCapabilityProbes.GetOperatingSystemCode() -> int
@@ -810,12 +998,26 @@ static CheatEngine.SDK.Engine.Generated.RuntimeCapabilityProbes.IsTarget64Bit() 
 static CheatEngine.SDK.Engine.Generated.RuntimeCapabilityProbes.IsTargetAndroid() -> bool
 static CheatEngine.SDK.Engine.Generated.RuntimeCapabilityProbes.IsTargetArm() -> bool
 static CheatEngine.SDK.Engine.Generated.RuntimeCapabilityProbes.IsTargetX86() -> bool
+static CheatEngine.SDK.Engine.Inspection.DebuggerObservation.operator !=(CheatEngine.SDK.Engine.Inspection.DebuggerObservation left, CheatEngine.SDK.Engine.Inspection.DebuggerObservation right) -> bool
+static CheatEngine.SDK.Engine.Inspection.DebuggerObservation.operator ==(CheatEngine.SDK.Engine.Inspection.DebuggerObservation left, CheatEngine.SDK.Engine.Inspection.DebuggerObservation right) -> bool
 static CheatEngine.SDK.Engine.Inspection.EngineInspection.ResolveHostAddress(CheatEngine.SDK.Engine.Inspection.SymbolExpression expression, CheatEngine.SDK.Engine.Inspection.AddressResolutionOptions options, out CheatEngine.SDK.Engine.Memory.HostAddress address) -> CheatEngine.SDK.Engine.Inspection.InspectionStatus
 static CheatEngine.SDK.Engine.Inspection.HostDiagnostics.TryGetBreakpoints(System.Span<CheatEngine.SDK.Engine.Values.Address> destination, out int count) -> CheatEngine.SDK.Engine.Inspection.InspectionStatus
 static CheatEngine.SDK.Engine.Inspection.HostDiagnostics.TryGetDbvmInitialized(out bool initialized) -> CheatEngine.SDK.Engine.Inspection.InspectionStatus
 static CheatEngine.SDK.Engine.Inspection.HostDiagnostics.TryGetDebuggerPaused(out bool paused) -> CheatEngine.SDK.Engine.Inspection.InspectionStatus
 static CheatEngine.SDK.Engine.Inspection.HostDiagnostics.TryGetDebuggerStarted(out bool started) -> CheatEngine.SDK.Engine.Inspection.InspectionStatus
 static CheatEngine.SDK.Engine.Inspection.HostDiagnostics.TryGetSpeed(out double speed) -> CheatEngine.SDK.Engine.Inspection.InspectionStatus
+static CheatEngine.SDK.Engine.Inspection.InspectionDetails.TryGetDebuggerObservation(out CheatEngine.SDK.Engine.Inspection.DebuggerObservation observation) -> CheatEngine.SDK.Engine.Inspection.InspectionStatus
+static CheatEngine.SDK.Engine.Inspection.InspectionDetails.TryGetModuleMembership(CheatEngine.SDK.Engine.Values.Address address, out CheatEngine.SDK.Engine.Inspection.ModuleMembership membership) -> CheatEngine.SDK.Engine.Inspection.InspectionStatus
+static CheatEngine.SDK.Engine.Inspection.InspectionDetails.TryGetModulePreferences(System.Span<string!> destination, out int count) -> CheatEngine.SDK.Engine.Inspection.InspectionStatus
+static CheatEngine.SDK.Engine.Inspection.InspectionDetails.TryGetRegisteredSymbolLists(System.Span<CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo> destination, out int count) -> CheatEngine.SDK.Engine.Inspection.InspectionStatus
+static CheatEngine.SDK.Engine.Inspection.InspectionDetails.TryGetRegisteredSymbols(System.Span<CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo> destination, out int count) -> CheatEngine.SDK.Engine.Inspection.InspectionStatus
+static CheatEngine.SDK.Engine.Inspection.InspectionDetails.TryGetSymbolsLoaded(out bool loaded) -> CheatEngine.SDK.Engine.Inspection.InspectionStatus
+static CheatEngine.SDK.Engine.Inspection.ModuleMembership.operator !=(CheatEngine.SDK.Engine.Inspection.ModuleMembership left, CheatEngine.SDK.Engine.Inspection.ModuleMembership right) -> bool
+static CheatEngine.SDK.Engine.Inspection.ModuleMembership.operator ==(CheatEngine.SDK.Engine.Inspection.ModuleMembership left, CheatEngine.SDK.Engine.Inspection.ModuleMembership right) -> bool
+static CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo.operator !=(CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo left, CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo right) -> bool
+static CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo.operator ==(CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo left, CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo right) -> bool
+static CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo.operator !=(CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo left, CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo right) -> bool
+static CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo.operator ==(CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo left, CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo right) -> bool
 static CheatEngine.SDK.Engine.Inspection.SymbolList.FromHandle(CheatEngine.SDK.Engine.Objects.CEObject handle) -> CheatEngine.SDK.Engine.Inspection.SymbolList
 static CheatEngine.SDK.Engine.Inspection.SymbolList.Null.get -> CheatEngine.SDK.Engine.Inspection.SymbolList
 static CheatEngine.SDK.Engine.Inspection.SymbolList.Push(CheatEngine.SDK.Lua.State.LuaState state, CheatEngine.SDK.Engine.Inspection.SymbolList value) -> void
@@ -913,15 +1115,23 @@ static CheatEngine.SDK.Engine.Scanning.Values.FirstScanRequest.ByteArray(string!
 static CheatEngine.SDK.Engine.Scanning.Values.FirstScanRequest.ByteArray(string! pattern, CheatEngine.SDK.Engine.Values.Address startAddress, CheatEngine.SDK.Engine.Values.Address stopAddress, string! protectionFlags, CheatEngine.SDK.Engine.Enums.FastScanMethod fastScanMethod, string! alignmentParameter) -> CheatEngine.SDK.Engine.Scanning.Values.FirstScanRequest
 static CheatEngine.SDK.Engine.Scanning.Values.MemoryScanCreationOutcome.operator !=(CheatEngine.SDK.Engine.Scanning.Values.MemoryScanCreationOutcome left, CheatEngine.SDK.Engine.Scanning.Values.MemoryScanCreationOutcome right) -> bool
 static CheatEngine.SDK.Engine.Scanning.Values.MemoryScanCreationOutcome.operator ==(CheatEngine.SDK.Engine.Scanning.Values.MemoryScanCreationOutcome left, CheatEngine.SDK.Engine.Scanning.Values.MemoryScanCreationOutcome right) -> bool
+static CheatEngine.SDK.Engine.Scanning.Values.MemoryScanProgress.operator !=(CheatEngine.SDK.Engine.Scanning.Values.MemoryScanProgress left, CheatEngine.SDK.Engine.Scanning.Values.MemoryScanProgress right) -> bool
+static CheatEngine.SDK.Engine.Scanning.Values.MemoryScanProgress.operator ==(CheatEngine.SDK.Engine.Scanning.Values.MemoryScanProgress left, CheatEngine.SDK.Engine.Scanning.Values.MemoryScanProgress right) -> bool
 static CheatEngine.SDK.Engine.Scanning.Values.MemoryScanReleaseOutcome.operator !=(CheatEngine.SDK.Engine.Scanning.Values.MemoryScanReleaseOutcome left, CheatEngine.SDK.Engine.Scanning.Values.MemoryScanReleaseOutcome right) -> bool
 static CheatEngine.SDK.Engine.Scanning.Values.MemoryScanReleaseOutcome.operator ==(CheatEngine.SDK.Engine.Scanning.Values.MemoryScanReleaseOutcome left, CheatEngine.SDK.Engine.Scanning.Values.MemoryScanReleaseOutcome right) -> bool
 static CheatEngine.SDK.Engine.Scanning.Values.MemoryScanResult.operator !=(CheatEngine.SDK.Engine.Scanning.Values.MemoryScanResult left, CheatEngine.SDK.Engine.Scanning.Values.MemoryScanResult right) -> bool
 static CheatEngine.SDK.Engine.Scanning.Values.MemoryScanResult.operator ==(CheatEngine.SDK.Engine.Scanning.Values.MemoryScanResult left, CheatEngine.SDK.Engine.Scanning.Values.MemoryScanResult right) -> bool
+static CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSession.IsValidResultName(string? name) -> bool
 static CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSessions.TryCreate(out CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSession? session) -> bool
 static CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSessions.TryCreateDetailed(out CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSession? session) -> CheatEngine.SDK.Engine.Scanning.Values.MemoryScanCreationStatus
 static CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSessions.TryCreateWithOutcome(out CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSession? session) -> CheatEngine.SDK.Engine.Scanning.Values.MemoryScanCreationOutcome
+static CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSummary.operator !=(CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSummary left, CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSummary right) -> bool
+static CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSummary.operator ==(CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSummary left, CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSummary right) -> bool
+static CheatEngine.SDK.Engine.Tables.CheatTableFiles.TryFindAttachment(string! name, out CheatEngine.SDK.Engine.Tables.TableAttachmentInfo attachment) -> CheatEngine.SDK.Engine.Inspection.InspectionStatus
 static CheatEngine.SDK.Engine.Tables.CheatTableFiles.TryLoad(string! path, bool merge) -> CheatEngine.SDK.Lua.Calls.LuaOperationStatus
 static CheatEngine.SDK.Engine.Tables.CheatTableFiles.TrySave(string! path) -> CheatEngine.SDK.Lua.Calls.LuaOperationStatus
+static CheatEngine.SDK.Engine.Tables.TableAttachmentInfo.operator !=(CheatEngine.SDK.Engine.Tables.TableAttachmentInfo left, CheatEngine.SDK.Engine.Tables.TableAttachmentInfo right) -> bool
+static CheatEngine.SDK.Engine.Tables.TableAttachmentInfo.operator ==(CheatEngine.SDK.Engine.Tables.TableAttachmentInfo left, CheatEngine.SDK.Engine.Tables.TableAttachmentInfo right) -> bool
 static CheatEngine.SDK.Engine.Targets.TargetIdentityCheck.operator !=(CheatEngine.SDK.Engine.Targets.TargetIdentityCheck left, CheatEngine.SDK.Engine.Targets.TargetIdentityCheck right) -> bool
 static CheatEngine.SDK.Engine.Targets.TargetIdentityCheck.operator ==(CheatEngine.SDK.Engine.Targets.TargetIdentityCheck left, CheatEngine.SDK.Engine.Targets.TargetIdentityCheck right) -> bool
 static CheatEngine.SDK.Engine.Targets.TargetProcessIncarnation.operator !=(CheatEngine.SDK.Engine.Targets.TargetProcessIncarnation left, CheatEngine.SDK.Engine.Targets.TargetProcessIncarnation right) -> bool
@@ -932,6 +1142,10 @@ static CheatEngine.SDK.Engine.Targets.TargetSelection.ObserveCurrent() -> CheatE
 static CheatEngine.SDK.Engine.Targets.TargetSelection.ValidateCurrent(CheatEngine.SDK.Engine.Targets.TargetProcessIncarnation expected) -> CheatEngine.SDK.Engine.Targets.TargetIdentityCheck
 static CheatEngine.SDK.Engine.Targets.TargetSelectionObservation.operator !=(CheatEngine.SDK.Engine.Targets.TargetSelectionObservation left, CheatEngine.SDK.Engine.Targets.TargetSelectionObservation right) -> bool
 static CheatEngine.SDK.Engine.Targets.TargetSelectionObservation.operator ==(CheatEngine.SDK.Engine.Targets.TargetSelectionObservation left, CheatEngine.SDK.Engine.Targets.TargetSelectionObservation right) -> bool
+~override CheatEngine.SDK.Engine.AddressList.MemoryRecordDiagnostics.Equals(object obj) -> bool
+~override CheatEngine.SDK.Engine.AddressList.MemoryRecordDiagnostics.ToString() -> string
+~override CheatEngine.SDK.Engine.AddressList.MemoryRecordOffset.Equals(object obj) -> bool
+~override CheatEngine.SDK.Engine.AddressList.MemoryRecordOffset.ToString() -> string
 ~override CheatEngine.SDK.Engine.Allocation.TargetMemoryAllocationOutcome.Equals(object obj) -> bool
 ~override CheatEngine.SDK.Engine.Allocation.TargetMemoryAllocationOutcome.ToString() -> string
 ~override CheatEngine.SDK.Engine.Allocation.TargetMemoryOperationOutcome.Equals(object obj) -> bool
@@ -940,6 +1154,10 @@ static CheatEngine.SDK.Engine.Targets.TargetSelectionObservation.operator ==(Che
 ~override CheatEngine.SDK.Engine.Assembly.AutoAssemblerAllocationInfo.ToString() -> string
 ~override CheatEngine.SDK.Engine.Assembly.AutoAssemblerSymbolInfo.Equals(object obj) -> bool
 ~override CheatEngine.SDK.Engine.Assembly.AutoAssemblerSymbolInfo.ToString() -> string
+~override CheatEngine.SDK.Engine.Assembly.DecodedInstruction.Equals(object obj) -> bool
+~override CheatEngine.SDK.Engine.Assembly.DecodedInstruction.ToString() -> string
+~override CheatEngine.SDK.Engine.Assembly.EstimatedFunctionRange.Equals(object obj) -> bool
+~override CheatEngine.SDK.Engine.Assembly.EstimatedFunctionRange.ToString() -> string
 ~override CheatEngine.SDK.Engine.Assembly.InstructionAssembly.Equals(object obj) -> bool
 ~override CheatEngine.SDK.Engine.Assembly.InstructionAssembly.ToString() -> string
 ~override CheatEngine.SDK.Engine.Assembly.InstructionDisassembly.Equals(object obj) -> bool
@@ -948,6 +1166,14 @@ static CheatEngine.SDK.Engine.Targets.TargetSelectionObservation.operator ==(Che
 ~override CheatEngine.SDK.Engine.Assembly.InstructionProfile.ToString() -> string
 ~override CheatEngine.SDK.Engine.Assembly.InstructionTargetProfile.Equals(object obj) -> bool
 ~override CheatEngine.SDK.Engine.Assembly.InstructionTargetProfile.ToString() -> string
+~override CheatEngine.SDK.Engine.Inspection.DebuggerObservation.Equals(object obj) -> bool
+~override CheatEngine.SDK.Engine.Inspection.DebuggerObservation.ToString() -> string
+~override CheatEngine.SDK.Engine.Inspection.ModuleMembership.Equals(object obj) -> bool
+~override CheatEngine.SDK.Engine.Inspection.ModuleMembership.ToString() -> string
+~override CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo.Equals(object obj) -> bool
+~override CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo.ToString() -> string
+~override CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo.Equals(object obj) -> bool
+~override CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo.ToString() -> string
 ~override CheatEngine.SDK.Engine.Inspection.SymbolRegistrationOptions.Equals(object obj) -> bool
 ~override CheatEngine.SDK.Engine.Inspection.SymbolRegistrationOptions.ToString() -> string
 ~override CheatEngine.SDK.Engine.Objects.EngineResourceOrigin.Equals(object obj) -> bool
@@ -968,10 +1194,16 @@ static CheatEngine.SDK.Engine.Targets.TargetSelectionObservation.operator ==(Che
 ~override CheatEngine.SDK.Engine.Scanning.Aob.AobScanTargetContext.ToString() -> string
 ~override CheatEngine.SDK.Engine.Scanning.Values.MemoryScanCreationOutcome.Equals(object obj) -> bool
 ~override CheatEngine.SDK.Engine.Scanning.Values.MemoryScanCreationOutcome.ToString() -> string
+~override CheatEngine.SDK.Engine.Scanning.Values.MemoryScanProgress.Equals(object obj) -> bool
+~override CheatEngine.SDK.Engine.Scanning.Values.MemoryScanProgress.ToString() -> string
 ~override CheatEngine.SDK.Engine.Scanning.Values.MemoryScanReleaseOutcome.Equals(object obj) -> bool
 ~override CheatEngine.SDK.Engine.Scanning.Values.MemoryScanReleaseOutcome.ToString() -> string
 ~override CheatEngine.SDK.Engine.Scanning.Values.MemoryScanResult.Equals(object obj) -> bool
 ~override CheatEngine.SDK.Engine.Scanning.Values.MemoryScanResult.ToString() -> string
+~override CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSummary.Equals(object obj) -> bool
+~override CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSummary.ToString() -> string
+~override CheatEngine.SDK.Engine.Tables.TableAttachmentInfo.Equals(object obj) -> bool
+~override CheatEngine.SDK.Engine.Tables.TableAttachmentInfo.ToString() -> string
 ~override CheatEngine.SDK.Engine.Targets.TargetIdentityCheck.Equals(object obj) -> bool
 ~override CheatEngine.SDK.Engine.Targets.TargetIdentityCheck.ToString() -> string
 ~override CheatEngine.SDK.Engine.Targets.TargetReleaseOutcome.Equals(object obj) -> bool

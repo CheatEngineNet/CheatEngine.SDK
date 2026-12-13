@@ -445,6 +445,117 @@ checks reduce that risk without making an operation a transaction or a lock (A12
 These behaviours are proven by fixture tests (C1/C2) only, never by a run on a Cheat Engine host (audit ADR-04): the
 host-level (C3/C4) scenarios Q30, Q31, Q32 and Q45 are not executed.
 
+### Records and table attachments
+
+Use `CheatEngine.SDK.Engine.AddressList` on the main thread of an enabled plugin. Borrow the current list with
+`AddressListAccess.TryGetCurrent`. A successful `list.TryReadMemoryRecordById(id, out MemoryRecord record)`
+returns a record owned by CE. Resolve it again after replacing the table. Copy the information needed by the plugin
+before returning from the callback.
+
+| Goal | API | How to interpret the result |
+| --- | --- | --- |
+| Identify a table format | `list.TryGetLoadedTableVersion(out int version)` | Version of the last table loaded by CE |
+| Inspect the tree | `record.TryGetChildCount(out int count)` and `record.TryGetGroupKind(out var grouping)` | A regular record can also have children |
+| Preserve pointer expressions | `record.TryReadOffset(index, out var offset)` | Indexes start at zero. Copy the numeric and text forms together |
+| Inspect an embedded attachment | `CheatTableFiles.TryFindAttachment(name, out var info)` | The SDK only reads metadata. An absent entry returns `InspectionStatus.NotFound` |
+
+For an existing `record`, inspect its state without triggering a value read. CE may report false before it has
+checked the value for the first time. A missing flag and an idle activation are represented by null.
+
+```csharp
+if (record.TryReadDiagnostics(out MemoryRecordDiagnostics details) == InspectionStatus.Success)
+{
+    bool? readable = details.CachedReadability;
+    long? elapsedMilliseconds = details.ProcessingMilliseconds;
+}
+```
+
+Use `record.TryReadScript(4096, out string? text)` when a failure must be visible. Check the returned
+`InspectionStatus` first. On success a null means the record has no script and an empty string means the script
+is empty. An invalid result, a Lua failure or an exceeded byte budget should be handled separately.
+
+### Named comparisons on an owned scan
+
+Use the `MemoryScanSession` you created for the selected target. The following lines assume a valid
+`FirstScanRequest first` and an already acquired `session`.
+
+```csharp
+session.StartFirstScan(first);
+MemoryScanProgress sample = session.GetProgress();
+session.WaitForCompletion();
+MemoryScanSummary summary = session.GetSummary();
+bool saved = session.TrySaveResults("baseline");
+var available = session.GetSavedResults();
+```
+
+Read progress only while the session is scanning. A sample can be taken between bounded waits.
+Only a completed wait publishes the results. For a later comparison, set the optional
+`savedResultName` on the `NextScanRequest` to an available name and call `StartNextScan` followed by
+`WaitForCompletion`. CE reserves `FIRST` for the first scan. Choose 1–64 ASCII letters, digits, underscores
+or hyphens for your own name. An existing name returns false. Resetting the session ends its comparison history.
+Release the session before changing targets.
+
+### Symbol and instruction inspection
+
+`InspectionDetails` copies registered names, registered list summaries and lookup preferences into caller-owned
+buffers. Check the status before consuming the returned count. A successful empty collection differs from an
+unavailable global. `TryGetSymbolsLoaded` reads CE's readiness flag, which cannot guarantee that independent
+symbol providers have finished. `TryGetModuleMembership` reports both module membership and system-module
+membership for a single address.
+
+Use `InstructionDetails.TryDisassembleBytes(bytes, origin, 4096, out string preview)` for a local buffer of
+1–65,536 bytes. The optional origin affects relative operands. Check for `InstructionOperationStatus.Success`.
+For a selected target, first obtain the instruction profile as shown below. `TryGetHeader` reads an address
+header independently of its line comment. `TryDecodeInstruction` copies the decoder fields into a managed
+value. `TryEstimateFunctionRange` returns a heuristic range that can be absent. Avoid treating it as a guaranteed
+function boundary.
+
+### Own a local debugger session
+
+`InspectionDetails.TryGetDebuggerObservation` distinguishes a process pause from a debugger stop. This read
+does not start a session. To debug a local process you own, select it first and pass its independently known
+PID to `CheatEngine.SDK.Engine.Debugging.LocalDebuggerSession.TryStart`. The SDK requests the Windows debugger
+only. A pre-existing debugger, a paused process or an unverified local identity causes refusal.
+
+```csharp
+if (LocalDebuggerSession.TryStart(expectedProcessId, out var session))
+{
+    using (session)
+    {
+        Address[] buffer = new Address[64];
+        InspectionStatus result = session.TryGetBreakpoints(buffer, out int count);
+        if (result == InspectionStatus.Success && session.TryPause())
+        {
+            bool resumed = session.TryResume();
+            // Report an unconfirmed resume to the operator.
+        }
+    }
+
+    bool detached = session.IsDetached;
+}
+```
+
+Observe the existing breakpoints without changing them. Check the return of every command, including
+`TryDetach` if you end the session explicitly. A refusal after a host call may require checking CE manually.
+Keep the same target and debugger until cleanup. CE exposes no session token that would distinguish an
+unobserved external detach and reattach. A mismatched target or replaced runtime prevents further commands.
+
+### Timers, shortcuts and record notifications
+
+`CheatEngine.SDK.Engine.Events.HostSubscription` owns one registration. Keep the returned subscription in a
+plugin field. Register on the host thread, leave the callback quickly, and dispose the registration from outside
+that callback. Stop subscriptions before switching tables or unloading a plugin.
+
+| Registration | Behavior |
+| --- | --- |
+| `TryStartTimer(250, Refresh, out var timer)` | Invoke a parameterless action every 250 milliseconds |
+| `TryRegisterHotkey(keys, Refresh, out var shortcut)` | Observe a chord of 1–5 distinct Windows virtual keys. A held key can repeat |
+| `TryWatchRecord(id, false, Refresh, out var watcher)` | Receive value changes. Use true for user edits only. An existing handler is preserved and registration fails |
+
+Handlers receive a notification only. Resolve the record again if needed. Inspect `LastCallbackException` to
+diagnose handler failures. After disposal check `IsDisposed` and `LastCleanupException`. A table reload requires
+a new registration even if the replacement record has the same numeric ID.
+
 ### Disassembler comments and host diagnostics
 
 Use these operations from an enabled plugin on a host thread with a Lua state. Call each diagnostic explicitly.

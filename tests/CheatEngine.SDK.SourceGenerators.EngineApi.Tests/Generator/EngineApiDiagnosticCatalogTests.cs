@@ -20,7 +20,7 @@ public sealed class EngineApiDiagnosticCatalogTests
 		DiagnosticDescriptor[] descriptors = Descriptors();
 		string root = RepositoryRoot();
 		string releases = File.ReadAllText(Path.Combine(root,
-			"source-generators/CheatEngine.SDK.SourceGenerators.EngineApi/AnalyzerReleases.Unshipped.md"));
+			"src/CheatEngine.SDK.SourceGenerators.EngineApi/AnalyzerReleases.Unshipped.md"));
 		string index = File.ReadAllText(Path.Combine(root, "analyzers/docs/README.md"));
 
 		Assert.Equal(["CESDK3001", "CESDK3002", "CESDK3003", "CESDK3004", "CESDK3005"],

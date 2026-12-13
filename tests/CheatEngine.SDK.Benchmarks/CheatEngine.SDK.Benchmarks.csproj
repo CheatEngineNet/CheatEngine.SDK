@@ -22,13 +22,13 @@
     <ProjectReference Include="../../src/CheatEngine.SDK.Lua/CheatEngine.SDK.Lua.csproj"/>
     <ProjectReference Include="../../src/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj"/>
     <!-- A normal runtime reference, deliberately distinct from the analyzer reference used to generate BenchGlobals. -->
-    <ProjectReference Include="../../source-generators/CheatEngine.SDK.SourceGenerators.EngineApi/CheatEngine.SDK.SourceGenerators.EngineApi.csproj"/>
+    <ProjectReference Include="../../src/CheatEngine.SDK.SourceGenerators.EngineApi/CheatEngine.SDK.SourceGenerators.EngineApi.csproj"/>
   </ItemGroup>
 
   <!-- Generated call shapes need the LuaBindings generator. -->
   <ItemGroup>
-    <ProjectReference Include="../../source-generators/CheatEngine.SDK.SourceGenerators.LuaBindings/CheatEngine.SDK.SourceGenerators.LuaBindings.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false"/>
-    <ProjectReference Include="../../source-generators/CheatEngine.SDK.SourceGenerators.Shared/CheatEngine.SDK.SourceGenerators.Shared.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false"/>
+    <ProjectReference Include="../../src/CheatEngine.SDK.SourceGenerators.LuaBindings/CheatEngine.SDK.SourceGenerators.LuaBindings.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false"/>
+    <ProjectReference Include="../../src/CheatEngine.SDK.SourceGenerators.Shared/CheatEngine.SDK.SourceGenerators.Shared.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false"/>
   </ItemGroup>
 
   <!-- Native Lua 5.3 fixture (tests/CheatEngine.SDK.Tests.Shared/README.md). -->

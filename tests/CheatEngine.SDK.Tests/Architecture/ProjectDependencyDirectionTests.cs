@@ -64,7 +64,7 @@ public sealed class ProjectDependencyDirectionTests
 		foreach (string projectPath in EnumerateRepositoryFiles("*.csproj"))
 		{
 			string projectRelativePath = GetRepositoryRelativePath(projectPath);
-			if (!projectRelativePath.StartsWith("src/", StringComparison.Ordinal) || string.Equals(projectRelativePath, UmbrellaProject, StringComparison.Ordinal))
+			if (!IsShippingProject(projectRelativePath) || string.Equals(projectRelativePath, UmbrellaProject, StringComparison.Ordinal))
 			{
 				continue;
 			}
@@ -173,7 +173,7 @@ public sealed class ProjectDependencyDirectionTests
 	public void Hosting_applies_the_SDK_analyzer_without_a_runtime_reference()
 	{
 		const string hostingProject = HostingProject;
-		const string analyzerProject = "analyzers/CheatEngine.SDK.Analyzers/CheatEngine.SDK.Analyzers.csproj";
+		const string analyzerProject = "src/CheatEngine.SDK.Analyzers/CheatEngine.SDK.Analyzers.csproj";
 		List<string> violations = [];
 		bool foundAnalyzer = false;
 
@@ -350,13 +350,13 @@ public sealed class ProjectDependencyDirectionTests
 
 	private static bool IsRoslynComponent(string projectRelativePath)
 	{
-		return projectRelativePath.StartsWith("analyzers/", StringComparison.Ordinal) ||
-			   projectRelativePath.StartsWith("source-generators/", StringComparison.Ordinal);
+		return projectRelativePath.StartsWith("src/CheatEngine.SDK.Analyzers", StringComparison.Ordinal) ||
+			   projectRelativePath.StartsWith("src/CheatEngine.SDK.SourceGenerators.", StringComparison.Ordinal);
 	}
 
 	private static bool IsShippingProject(string projectRelativePath)
 	{
-		return projectRelativePath.StartsWith("src/", StringComparison.Ordinal);
+		return projectRelativePath.StartsWith("src/", StringComparison.Ordinal) && !IsRoslynComponent(projectRelativePath);
 	}
 
 	private static XmlDocument LoadProjectDocument(string projectPath)

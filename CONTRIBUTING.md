@@ -93,7 +93,8 @@ base commit's policy once it contains the configuration. Tests stay in the scan,
 source and generators.
 
 Sonda 0.4.1 matches files by path. CI follows C# renames detected by Git at 90% similarity or above within
-one directory or from `libs/` to `src/` with the rest of the path unchanged. In the runner's temporary comparison,
+one directory or from `libs/`, `analyzers/` or `source-generators/` to `src/` with the rest of the path unchanged.
+In the runner's temporary comparison,
 the original base content appears under the new path. Git checks that the base differs only by exact renames
 and that the scanned tree is identical to the checkout. All edits, new files, coverage rules and thresholds
 still apply. Neither temporary commit is pushed.
@@ -166,7 +167,8 @@ SDK was not told about is detected deterministically and refuses old owners; the
 - Do not use LINQ, including query expressions or `System.Linq` operators. Prefer explicit loops and collection APIs.
 - Preserve native Lua identifiers and ABI layouts. Avoid unrelated refactors.
 
-The package includes analyzers and code fixes. See the [diagnostic reference](analyzers/docs/README.md) for the `CESDK`
+The package includes analyzers and code fixes. Keep their projects in `src/` and the help pages in
+`analyzers/docs/` so links from installed packages keep working. See the [diagnostic reference](analyzers/docs/README.md) for the `CESDK`
 rules and their fixes.
 
 ## Public API and compatibility

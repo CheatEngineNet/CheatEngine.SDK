@@ -12,7 +12,7 @@ namespace CheatEngine.SDK.Repository.Tests.Runtime;
 public sealed partial class RuntimeCapabilitySpecTests
 {
 	private const string SpecPath =
-		"source-generators/CheatEngine.SDK.SourceGenerators.EngineApi/Specs/runtime-capabilities.cheatengine-sdk-api.txt";
+		"src/CheatEngine.SDK.SourceGenerators.EngineApi/Specs/runtime-capabilities.cheatengine-sdk-api.txt";
 
 	private const string EngineProjectPath = "src/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj";
 
@@ -97,16 +97,19 @@ public sealed partial class RuntimeCapabilitySpecTests
 	[Fact]
 	public void engine_project_generates_the_runtime_capability_spec()
 	{
-		XDocument project = XDocument.Load(Path.Combine(RepositoryRoot.Path, EngineProjectPath));
+		string engineProject = Path.Combine(RepositoryRoot.Path, EngineProjectPath);
+		string directory = Path.GetDirectoryName(engineProject)!;
+		XDocument project = XDocument.Load(engineProject);
 		List<string> specs = [];
 		foreach (XElement item in project.Descendants("AdditionalFiles"))
 		{
-			specs.Add((string?) item.Attribute("Include") ?? "");
+			string include = item.Attribute("Include")!.Value;
+			specs.Add(Path.GetRelativePath(RepositoryRoot.Path, Path.GetFullPath(include, directory)).Replace('\\', '/'));
 		}
 
-		Assert.Contains("../../" + SpecPath, specs, StringComparer.Ordinal);
+		Assert.Contains(SpecPath, specs, StringComparer.Ordinal);
 		Assert.Contains(
-			"../../source-generators/CheatEngine.SDK.SourceGenerators.EngineApi/Specs/memory-scalars.cheatengine-sdk-api.txt",
+			"src/CheatEngine.SDK.SourceGenerators.EngineApi/Specs/memory-scalars.cheatengine-sdk-api.txt",
 			specs, StringComparer.Ordinal);
 	}
 

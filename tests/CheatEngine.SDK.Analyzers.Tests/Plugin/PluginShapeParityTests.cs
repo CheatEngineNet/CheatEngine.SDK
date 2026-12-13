@@ -13,7 +13,7 @@ namespace CheatEngine.SDK.Analyzers.Tests.Plugin;
 
 /// <summary>
 ///     The plugin-shape predicate that both the entry-point generator and CESDK0001 call
-///     (<c>source-generators/CheatEngine.SDK.SourceGenerators.Shared/Shapes/PluginShape.cs</c>) is exercised here through
+///     (<c>src/CheatEngine.SDK.SourceGenerators.Shared/Shapes/PluginShape.cs</c>) is exercised here through
 ///     its two
 ///     real call sites -
 ///     <c>CheatEngine.SDK.SourceGenerators.EntryPoint.EntryPointGenerator</c> and <c>CheatEnginePluginAnalyzer</c> - run

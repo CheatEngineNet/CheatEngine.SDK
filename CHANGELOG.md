@@ -20,6 +20,9 @@ under [1.0.0](#100---2026-09-20) before upgrading.
 
 ### Updating a source checkout
 
+All C# product projects now live directly under `src/`. Replace the `analyzers/` and `source-generators/` prefixes
+in project references with `src/`. Keep `analyzers/docs/` links and NuGet analyzer asset paths unchanged.
+
 1. Change `libs/` to `src/` in direct project references, solution filters and build scripts. For example,
    `libs/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj` becomes
    [`src/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj`](src/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj).

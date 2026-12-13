@@ -64,7 +64,7 @@ reviews:
         instructions: >-
           Applies only when the pull request changes code that pushes, pops, calls or references values on a Lua stack
           in src/CheatEngine.SDK.Lua/, src/CheatEngine.SDK.Lua.Interop/,
-          source-generators/CheatEngine.SDK.SourceGenerators.LuaBindings/ or native/cheatengine-sdk-lua-bridge/;
+          src/CheatEngine.SDK.SourceGenerators.LuaBindings/ or native/cheatengine-sdk-lua-bridge/;
           otherwise pass. Pass when tests assert that the stack top is restored on success and on every touched failure
           path (conversion failure, callback exception, protected-call error) and that registry references and
           callbacks are released. Fail when such code changes without those assertions, or when a raw Lua call that
@@ -89,7 +89,7 @@ reviews:
       - name: Public API documentation and changelog
         mode: warning
         instructions: >-
-          Applies when public or protected API in src/, analyzers/ or source-generators/ is added, removed or
+          Applies when public or protected API in src/ is added, removed or
           changes signature or behavior, or when an analyzer diagnostic identifier or message changes; otherwise pass.
           Pass when every new public member has XML documentation, the owning project's sibling README.md is updated
           where it documents the contract, CHANGELOG.md has a matching entry under [Unreleased] (removals and behavior
@@ -176,11 +176,11 @@ reviews:
       instructions: >-
         Preserve generated binding names, P/Invoke shapes, callback lifetime and protected Lua boundary behavior.
         Flag changes that silently alter the public native contract or move Cheat Engine mappings into the Client.
-    - path: 'analyzers/**'
+    - path: 'src/CheatEngine.SDK.Analyzers*/**'
       instructions: >-
         Analyzer diagnostics and fixes are consumer-facing contracts. Review generated-code compatibility, diagnostic
         identifiers, Roslyn version constraints and focused regression tests.
-    - path: 'source-generators/**'
+    - path: 'src/CheatEngine.SDK.SourceGenerators.*/**'
       instructions: >-
         Generators define SDK contracts. Require synchronized changes to parsing, emitted source, public API shape and
         generator tests; do not accept Client-specific Cheat Engine mappings here.

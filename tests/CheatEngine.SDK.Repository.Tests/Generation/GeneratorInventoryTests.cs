@@ -15,21 +15,36 @@ public sealed partial class GeneratorInventoryTests
 	// ADR-05: adding a generator (or a shared component) is a review decision, recorded here.
 	private static readonly string[] s_reviewedSourceGeneratorProjects =
 	[
-		"source-generators/CheatEngine.SDK.SourceGenerators.EngineApi/CheatEngine.SDK.SourceGenerators.EngineApi.csproj",
-		"source-generators/CheatEngine.SDK.SourceGenerators.EntryPoint/CheatEngine.SDK.SourceGenerators.EntryPoint.csproj",
-		"source-generators/CheatEngine.SDK.SourceGenerators.LuaBindings/CheatEngine.SDK.SourceGenerators.LuaBindings.csproj",
-		"source-generators/CheatEngine.SDK.SourceGenerators.LuaBridgeContract/CheatEngine.SDK.SourceGenerators.LuaBridgeContract.csproj",
-		"source-generators/CheatEngine.SDK.SourceGenerators.Shared/CheatEngine.SDK.SourceGenerators.Shared.csproj"
+		"src/CheatEngine.SDK.SourceGenerators.EngineApi/CheatEngine.SDK.SourceGenerators.EngineApi.csproj",
+		"src/CheatEngine.SDK.SourceGenerators.EntryPoint/CheatEngine.SDK.SourceGenerators.EntryPoint.csproj",
+		"src/CheatEngine.SDK.SourceGenerators.LuaBindings/CheatEngine.SDK.SourceGenerators.LuaBindings.csproj",
+		"src/CheatEngine.SDK.SourceGenerators.LuaBridgeContract/CheatEngine.SDK.SourceGenerators.LuaBridgeContract.csproj",
+		"src/CheatEngine.SDK.SourceGenerators.Shared/CheatEngine.SDK.SourceGenerators.Shared.csproj"
 	];
 
 	// The shared project holds emitters and models only: it declares no [Generator] of its own.
 	private static readonly string[] s_generatorDeclaringProjects =
 	[
-		"source-generators/CheatEngine.SDK.SourceGenerators.EngineApi",
-		"source-generators/CheatEngine.SDK.SourceGenerators.EntryPoint",
-		"source-generators/CheatEngine.SDK.SourceGenerators.LuaBindings",
-		"source-generators/CheatEngine.SDK.SourceGenerators.LuaBridgeContract"
+		"src/CheatEngine.SDK.SourceGenerators.EngineApi",
+		"src/CheatEngine.SDK.SourceGenerators.EntryPoint",
+		"src/CheatEngine.SDK.SourceGenerators.LuaBindings",
+		"src/CheatEngine.SDK.SourceGenerators.LuaBridgeContract"
 	];
+
+	[Fact]
+	public void Product_projects_are_direct_children_of_src()
+	{
+		string[] projects =
+		[
+			.. RepositoryRoot.EnumerateSourceFiles("*.csproj")
+				.Where(static path => path.StartsWith("src/", StringComparison.Ordinal))
+		];
+		Assert.NotEmpty(projects);
+		Assert.All(projects, static path => Assert.Equal(3, path.Split('/').Length));
+		Assert.All(RepositoryRoot.EnumerateSourceFiles("*.csproj"), static path =>
+			Assert.True(path.StartsWith("src/", StringComparison.Ordinal) ||
+				path.StartsWith("tests/", StringComparison.Ordinal), $"Unexpected project outside src/ or tests/: {path}"));
+	}
 
 	[Fact]
 	public void Source_generator_projects_are_exactly_the_reviewed_set()
@@ -37,7 +52,7 @@ public sealed partial class GeneratorInventoryTests
 		string[] projects =
 		[
 			.. RepositoryRoot.EnumerateSourceFiles("*.csproj")
-				.Where(static path => path.StartsWith("source-generators/", StringComparison.Ordinal))
+				.Where(static path => path.StartsWith("src/CheatEngine.SDK.SourceGenerators.", StringComparison.Ordinal))
 				.Order(StringComparer.Ordinal)
 		];
 
@@ -62,12 +77,17 @@ public sealed partial class GeneratorInventoryTests
 			StringComparison.Ordinal);
 		Assert.Contains("<IsRoslynComponent>true</IsRoslynComponent>", props, StringComparison.Ordinal);
 
-		// The profile is imported by folder: every csproj under analyzers/ and source-generators/ gets it.
-		string buildProps = Read("Directory.Build.props");
-		Assert.Matches(
-			new Regex(
-				@"<Import Project=""\$\(RepoRoot\)eng/RoslynComponent\.props""\s+Condition=""\$\(_CheatEngineSdkFolder\.StartsWith\('analyzers/'\)\) or \$\(_CheatEngineSdkFolder\.StartsWith\('source-generators/'\)\)""",
-				RegexOptions.None, TimeSpan.FromSeconds(1)), buildProps);
+		// The profile is imported by folder: every analyzer and generator project under src/ gets it.
+		XDocument build = XDocument.Parse(Read("Directory.Build.props"));
+		XElement profile = Assert.Single(build.Descendants("_CheatEngineSdkCompilerProject"));
+		Assert.Equal("true", profile.Value);
+		const string analyzer = "$(_CheatEngineSdkFolder.StartsWith('src/CheatEngine.SDK.Analyzers'))";
+		const string generator = "$(_CheatEngineSdkFolder.StartsWith('src/CheatEngine.SDK.SourceGenerators.'))";
+		string condition = profile.Attribute("Condition")!.Value;
+		Assert.Equal($"{analyzer} or {generator}", condition, ignoreWhiteSpaceDifferences: true);
+		XElement import = Assert.Single(build.Descendants("Import"),
+			static item => string.Equals((string?) item.Attribute("Project"), "$(RepoRoot)eng/RoslynComponent.props", StringComparison.Ordinal));
+		Assert.Equal("'$(_CheatEngineSdkCompilerProject)' == 'true'", (string?) import.Attribute("Condition"));
 
 		string[] components = [.. RoslynComponentProjects()];
 		Assert.True(components.Length >= 7, "The Roslyn component scan found only " + components.Length + " projects.");
@@ -104,15 +124,15 @@ public sealed partial class GeneratorInventoryTests
 	private static IEnumerable<string> RoslynComponentProjects()
 	{
 		return RepositoryRoot.EnumerateSourceFiles("*.csproj").Where(static path =>
-			path.StartsWith("analyzers/", StringComparison.Ordinal) ||
-			path.StartsWith("source-generators/", StringComparison.Ordinal));
+			path.StartsWith("src/CheatEngine.SDK.Analyzers", StringComparison.Ordinal) ||
+			path.StartsWith("src/CheatEngine.SDK.SourceGenerators.", StringComparison.Ordinal));
 	}
 
 	private static IEnumerable<string> ComponentSources()
 	{
 		return RepositoryRoot.EnumerateSourceFiles("*.cs").Where(static path =>
-			path.StartsWith("analyzers/", StringComparison.Ordinal) ||
-			path.StartsWith("source-generators/", StringComparison.Ordinal));
+			path.StartsWith("src/CheatEngine.SDK.Analyzers", StringComparison.Ordinal) ||
+			path.StartsWith("src/CheatEngine.SDK.SourceGenerators.", StringComparison.Ordinal));
 	}
 
 	private static string Read(string relativePath)

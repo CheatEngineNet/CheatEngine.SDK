@@ -97,7 +97,7 @@ Cheat Engine publishes through RTTI, such as `MemoryRecord.VarType`, read and wr
 `EnumMarshaller<TEnum>` does not check that a value is a defined member, because Cheat Engine can return combinations.
 
 The repository-internal `CheatEngine.SDK.SourceGenerators.EngineApi` generates `MemoryScalars` at compile time from
-`source-generators/CheatEngine.SDK.SourceGenerators.EngineApi/Specs/memory-scalars.cheatengine-sdk-api.txt`. All four
+`src/CheatEngine.SDK.SourceGenerators.EngineApi/Specs/memory-scalars.cheatengine-sdk-api.txt`. All four
 methods take an `Address`. `TryReadInt32` and `TryReadInt64` return `false` when the read fails. `WriteInt32` and
 `WriteInt64` return the flag Cheat Engine reports and throw `LuaException` when the Lua call fails.
 

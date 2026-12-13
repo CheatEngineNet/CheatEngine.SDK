@@ -36,11 +36,11 @@ internal.
 Identifiers follow three ranges here: `CESDK0xxx` for plugin shape and bootstrap (category
 `CheatEngine.SDK.Plugin`), `CESDK1xxx` for runtime-safety usage (`CheatEngine.SDK.Usage`) and `CESDK2xxx` for Lua
 generator input (`CheatEngine.SDK.Generation`). `CESDK3xxx` belongs to the EngineApi generator's independently tracked
-spec diagnostics. Identifiers are never renumbered or reused. The [rule catalog](../docs/README.md) holds one page per
+spec diagnostics. Identifiers are never renumbered or reused. The [rule catalog](../../analyzers/docs/README.md) holds one page per
 analyzer descriptor, and every descriptor's help link points to its page.
 
 The shape checks are the generators' own code. `PluginShape` and the LuaBindings shape files live in [
-`CheatEngine.SDK.SourceGenerators.Shared`](../../source-generators/CheatEngine.SDK.SourceGenerators.Shared/README.md),
+`CheatEngine.SDK.SourceGenerators.Shared`](../CheatEngine.SDK.SourceGenerators.Shared/README.md),
 which this assembly
 and the generators all use, so a shape that a generator skips is a shape that an analyzer reports.
 
@@ -69,7 +69,7 @@ evidence gate for any static rule.
 
 Every analyzer is stateless, runs concurrently and skips generated code. It registers nothing unless the CheatEngine.SDK
 types it reads resolve. `CESDK1004` accepts only what provably cannot throw, and its exact definition is on
-the [rule page](../docs/CESDK1004.md). A new accepted shape needs a reason: it runs no code, allocates nothing and
+the [rule page](../../analyzers/docs/CESDK1004.md). A new accepted shape needs a reason: it runs no code, allocates nothing and
 cannot fail. Add a test on each side of the new boundary.
 
 The analyzer tells the code fix what it found through `Diagnostic.Properties["CheatEngine.SDK.PluginClassProblem"]`.
@@ -116,10 +116,10 @@ Set a severity in `.editorconfig`:
 dotnet_diagnostic.CESDK1004.severity = error
 ```
 
-A project in this repository references the analyzer as a component:
+A sibling project under `src/` references the analyzer as a component:
 
 ```xml
-<ProjectReference Include="../../analyzers/CheatEngine.SDK.Analyzers/CheatEngine.SDK.Analyzers.csproj"
+<ProjectReference Include="../CheatEngine.SDK.Analyzers/CheatEngine.SDK.Analyzers.csproj"
                   OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
 ```
 

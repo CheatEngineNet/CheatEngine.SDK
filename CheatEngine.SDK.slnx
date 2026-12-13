@@ -58,8 +58,7 @@
     <File Path="native/cheat-engine/lua53-64.dll"/>
   </Folder>
   <Folder Name="/analyzers/">
-    <Project Path="analyzers/CheatEngine.SDK.Analyzers.CodeFixes/CheatEngine.SDK.Analyzers.CodeFixes.csproj"/>
-    <Project Path="analyzers/CheatEngine.SDK.Analyzers/CheatEngine.SDK.Analyzers.csproj"/>
+    <File Path="analyzers/README.md"/>
   </Folder>
   <Folder Name="/analyzers/docs/">
     <File Path="analyzers/docs/CESDK0001.md"/>
@@ -98,6 +97,18 @@
     <File Path="analyzers/docs/README.md"/>
   </Folder>
   <Folder Name="/src/">
+    <Project Path="src/CheatEngine.SDK.Analyzers.CodeFixes/CheatEngine.SDK.Analyzers.CodeFixes.csproj"/>
+    <Project Path="src/CheatEngine.SDK.Analyzers/CheatEngine.SDK.Analyzers.csproj"/>
+    <Project
+      Path="src/CheatEngine.SDK.SourceGenerators.EngineApi/CheatEngine.SDK.SourceGenerators.EngineApi.csproj"/>
+    <Project
+      Path="src/CheatEngine.SDK.SourceGenerators.EntryPoint/CheatEngine.SDK.SourceGenerators.EntryPoint.csproj"/>
+    <Project
+      Path="src/CheatEngine.SDK.SourceGenerators.LuaBridgeContract/CheatEngine.SDK.SourceGenerators.LuaBridgeContract.csproj"/>
+    <Project
+      Path="src/CheatEngine.SDK.SourceGenerators.LuaBindings/CheatEngine.SDK.SourceGenerators.LuaBindings.csproj"/>
+    <Project
+      Path="src/CheatEngine.SDK.SourceGenerators.Shared/CheatEngine.SDK.SourceGenerators.Shared.csproj"/>
     <Project Path="src/CheatEngine.SDK.Abi/CheatEngine.SDK.Abi.csproj"/>
     <Project Path="src/CheatEngine.SDK.Annotations/CheatEngine.SDK.Annotations.csproj"/>
     <Project Path="src/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj"/>
@@ -106,18 +117,6 @@
     <Project Path="src/CheatEngine.SDK.Lua/CheatEngine.SDK.Lua.csproj"/>
     <File Path="src/CheatEngine.SDK/build/CheatEngine.SDK.props"/>
     <Project Path="src/CheatEngine.SDK/CheatEngine.SDK.csproj"/>
-  </Folder>
-  <Folder Name="/source-generators/">
-    <Project
-      Path="source-generators/CheatEngine.SDK.SourceGenerators.EngineApi/CheatEngine.SDK.SourceGenerators.EngineApi.csproj"/>
-    <Project
-      Path="source-generators/CheatEngine.SDK.SourceGenerators.EntryPoint/CheatEngine.SDK.SourceGenerators.EntryPoint.csproj"/>
-    <Project
-      Path="source-generators/CheatEngine.SDK.SourceGenerators.LuaBridgeContract/CheatEngine.SDK.SourceGenerators.LuaBridgeContract.csproj"/>
-    <Project
-      Path="source-generators/CheatEngine.SDK.SourceGenerators.LuaBindings/CheatEngine.SDK.SourceGenerators.LuaBindings.csproj"/>
-    <Project
-      Path="source-generators/CheatEngine.SDK.SourceGenerators.Shared/CheatEngine.SDK.SourceGenerators.Shared.csproj"/>
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/CheatEngine.SDK.Abi.Tests/CheatEngine.SDK.Abi.Tests.csproj"/>

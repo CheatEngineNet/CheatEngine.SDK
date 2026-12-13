@@ -1,7 +1,7 @@
 # CheatEngine.SDK.Engine wrappers for a handful of scalar memory read and write globals.
 #
 # Names and argument order follow Cheat Engine's Lua API. The descriptions are written independently, never copied.
-# Format: source-generators/CheatEngine.SDK.SourceGenerators.EngineApi/README.md.
+# Format: src/CheatEngine.SDK.SourceGenerators.EngineApi/README.md.
 #
 # The header below names the one type every entry in this file lands in.
 

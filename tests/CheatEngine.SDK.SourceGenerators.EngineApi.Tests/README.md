@@ -14,10 +14,10 @@ a localized diagnostic instead of silently removing API, and the wrappers work a
 ## Why it exists
 
 `CheatEngine.SDK.Engine.Generated.MemoryScalars` is generated from
-`source-generators/CheatEngine.SDK.SourceGenerators.EngineApi/Specs/memory-scalars.cheatengine-sdk-api.txt`. A wrong
+`src/CheatEngine.SDK.SourceGenerators.EngineApi/Specs/memory-scalars.cheatengine-sdk-api.txt`. A wrong
 emitter would ship
 wrong wrappers without a compile error. The generator never ships in the package, and this project guards its emitter
-directly. See the [generator README](../../source-generators/CheatEngine.SDK.SourceGenerators.EngineApi/README.md).
+directly. See the [generator README](../../src/CheatEngine.SDK.SourceGenerators.EngineApi/README.md).
 
 ## How it works
 

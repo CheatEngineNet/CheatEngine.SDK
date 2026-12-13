@@ -16,7 +16,7 @@ no unmanaged boundary other than the explicit `[LuaFunction]` thunks. The genera
 Generated code must be right for the assemblies it ships with: `CheatEngine.SDK.Annotations`,
 `CheatEngine.SDK.Lua.Interop`, `CheatEngine.SDK.Lua` and `CheatEngine.SDK.Engine`.
 So this project uses no contract stubs. Every test compiles against the real assemblies. See
-the [generator README](../../source-generators/CheatEngine.SDK.SourceGenerators.LuaBindings/README.md).
+the [generator README](../../src/CheatEngine.SDK.SourceGenerators.LuaBindings/README.md).
 
 ## How it works
 

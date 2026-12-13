@@ -41,7 +41,7 @@ public sealed class OwnershipPolicyTests
 		{
 			bool shippingCode = file.StartsWith("src/", StringComparison.Ordinal) &&
 								file.EndsWith(".cs", StringComparison.Ordinal);
-			bool generatorSpec = file.StartsWith("source-generators/", StringComparison.Ordinal) &&
+			bool generatorSpec = file.StartsWith("src/CheatEngine.SDK.SourceGenerators.", StringComparison.Ordinal) &&
 								 file.Contains("/Specs/", StringComparison.Ordinal);
 			if ((shippingCode || generatorSpec) &&
 				File.ReadAllText(Absolute(file)).Contains(DeleteAllRegisteredSymbols, StringComparison.Ordinal))

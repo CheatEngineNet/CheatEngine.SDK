@@ -123,7 +123,7 @@ never a silent skip.
 That packaged asset was the **only** place in this repository that set `CheatEngineSdkGenerateEntryPoint=true` and
 registered it as a `CompilerVisibleProperty`; without both, the `CheatEngine.SDK.SourceGenerators.EntryPoint`
 generator stayed silent (by its own documented design — see
-`source-generators/CheatEngine.SDK.SourceGenerators.EntryPoint/README.md`, "an indirect package reference leaves it
+`src/CheatEngine.SDK.SourceGenerators.EntryPoint/README.md`, "an indirect package reference leaves it
 absent and produces no bootstrap") and neither plugin assembly contained a `CESDK.CESDK` type. hostfxr's
 `load_assembly_and_get_function_pointer` therefore never resolved an entry point to call, so this program's own
 `plugin.entryResolved` stayed `false` and every fact that depends on a call into the plugin (`{a,b}.bootstrap.*`,

@@ -138,9 +138,8 @@ dotnet pack src/CheatEngine.SDK -c Release --no-build -o artifacts/nuget
 
 | Directory | Responsibility |
 | --- | --- |
-| [src](src/) | Runtime libraries and the [NuGet package](src/CheatEngine.SDK/README.md) |
-| [source-generators](source-generators/) | Entry points, host APIs and Lua bindings |
-| [analyzers](analyzers/) | Compile-time diagnostics and code fixes |
+| [src](src/) | [NuGet package](src/CheatEngine.SDK/README.md), runtime libraries, analyzers, code fixes and source generators |
+| [analyzers](analyzers/) | Diagnostic reference |
 | [native](native/) | Lua test fixture and bundled protection bridge |
 | [tests](tests/) | Unit tests, package consumers and host fixtures |
 | [eng](eng/) | Shared build settings and lock maintenance |

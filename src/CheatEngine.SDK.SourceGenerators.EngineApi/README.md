@@ -32,9 +32,9 @@ complete declarations, never the body half of a partial method.
 additional file:
 
 ```xml
-<ProjectReference Include="../../source-generators/CheatEngine.SDK.SourceGenerators.EngineApi/CheatEngine.SDK.SourceGenerators.EngineApi.csproj"
+<ProjectReference Include="../CheatEngine.SDK.SourceGenerators.EngineApi/CheatEngine.SDK.SourceGenerators.EngineApi.csproj"
                   OutputItemType="Analyzer" ReferenceOutputAssembly="false"/>
-<AdditionalFiles Include="../../source-generators/CheatEngine.SDK.SourceGenerators.EngineApi/Specs/memory-scalars.cheatengine-sdk-api.txt"/>
+<AdditionalFiles Include="../CheatEngine.SDK.SourceGenerators.EngineApi/Specs/memory-scalars.cheatengine-sdk-api.txt"/>
 ```
 
 Only files explicitly included as `AdditionalFiles` participate in one generator invocation. Every production spec

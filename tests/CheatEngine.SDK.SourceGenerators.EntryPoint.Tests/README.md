@@ -3,7 +3,7 @@
 **[Current SDK documentation](https://cheatenginenet.github.io/docs/sdk/)**
 
 Tests for the entry-point generator, which emits `CESDK.CESDK.CEPluginInitialize`, and for the shared helpers in [
-`CheatEngine.SDK.SourceGenerators.Shared`](../../source-generators/CheatEngine.SDK.SourceGenerators.Shared/README.md).
+`CheatEngine.SDK.SourceGenerators.Shared`](../../src/CheatEngine.SDK.SourceGenerators.Shared/README.md).
 
 ## Objective
 
@@ -14,7 +14,7 @@ and nothing otherwise.
 
 Cheat Engine finds a plugin only through the type `CESDK.CESDK` and the method `CEPluginInitialize`. A wrong or missing
 entry point fails inside the host. So the emitted text is compared, compiled, loaded and called here. See
-the [generator README](../../source-generators/CheatEngine.SDK.SourceGenerators.EntryPoint/README.md).
+the [generator README](../../src/CheatEngine.SDK.SourceGenerators.EntryPoint/README.md).
 
 ## How it works
 

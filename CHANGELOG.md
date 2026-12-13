@@ -10,6 +10,8 @@ under [1.0.0](#100---2026-09-20) before upgrading.
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-13
+
 ### Upgrading a plugin
 
 - **NuGet consumers** can keep their package IDs, namespaces and existing `net10.0` projects. The SDK includes
@@ -39,9 +41,13 @@ in project references with `src/`. Keep `analyzers/docs/` links and NuGet analyz
 
 - Read record metadata, grouping, offsets, child counts, attachment metadata and `MemoryRecordDiagnostics`.
   Use `TryReadScript` to distinguish a missing script from an unsuccessful read. Existing getters remain available.
-- Save and list comparisons on an owned scan session. Sample progress while running and read the summary after completion.
+- Save and list comparisons on an owned scan session. CE reserves `FIRST`, `TMP` and `UNDO`. A saved comparison
+  becomes available once CE confirms it can reopen the copy. Sample progress while running and read the summary
+  after completion.
 - Use `InspectionDetails` and `InstructionDetails` for symbol readiness, registered names, module classification,
   debugger state, supplied-byte previews, headers, decoded instructions and estimated function ranges.
+  A preview fails if the decoded bytes differ from your input. A null `DecodedInstruction.Prefix` means the
+  host omitted this field.
 - `LocalDebuggerSession` starts, observes and releases a local Windows debugger session. `HostSubscription`
   owns repeating timers, shortcuts and record notifications. Dispose these owners on the host thread.
   See the [usage guide](src/CheatEngine.SDK.Engine/README.md#records-and-table-attachments).
@@ -53,9 +59,37 @@ in project references with `src/`. Keep `analyzers/docs/` links and NuGet analyz
 
 ### Changed
 
+- `CheatEnginePlugin.OnEnable()` and `OnDisable()` are now `OnEnable(PluginContext context)` and
+  `OnDisable(PluginContext context)`. The host supplies the same activation context at shutdown, with the
+  stopping token already cancelled. Finish host cleanup before returning from `OnDisable`.
 - Both `Address.TryParse` span overloads now share hexadecimal and overflow checks. They still trim only
   ASCII whitespace and return a zero address on failure.
 - Analyzer projects use the release documents registered by the analyzer package, avoiding duplicate inputs.
+
+### Qualification
+
+- On 2026-12-13, plugins built from the 3.0.0 rehearsal package ran on a private copy of Cheat Engine
+  7.7.3.10978 x64 using .NET 11. The host reported an exports-table size of 48 and a raw second bootstrap
+  argument of 6. The plugin with a non-ASCII name loaded, but the host displayed some characters as
+  question marks. Use ASCII if the name must display exactly.
+- The probes recovered from factory, enable and disable failures. A callback held across disable could no
+  longer run. The host refused a disable request during an active Lua call and allowed it after the call returned.
+- Two SDK 3 plugins retained independent callbacks across disable and re-enable. The same check passed with
+  SDK 1.0.0 and SDK 3.0.0 in both load orders. The harness verified restoration of settings and the installation.
+- All 4,368 Release tests passed with no skips. The rehearsal package contains both .NET 10 and .NET 11 assemblies.
+
+### Qualification waivers
+
+The maintainer approved these release-only waivers on 2026-12-13 for unavailable checks.
+
+- Q02, Q03, Q05–Q10 and Q40: the minimum 7.7.0.10621 host was unavailable. The 7.7.3 results above
+  cover the installed build only. Its separate version-record query was not observable in this run.
+- Q04: the host supplied the raw integer above. Its meaning remains unverified. The optional record-tail
+  canary requires separate operator authorization and was not used.
+- Q06: the live probe supports factory and enable failures. A dedicated `BeginFailedEnableRollback`
+  injection is unavailable in this release's host fixture and has managed coverage only.
+- Q41: standalone Native AOT is covered by package tests. Loading a classic Native AOT plugin through
+  Cheat Engine is unsupported.
 
 ## [2.0.2] - 2026-12-10
 
@@ -301,6 +335,7 @@ Every pack is validated against the published 1.0.0 package, and each intentiona
 - The earlier project-specific exception hierarchy.
 - The NLog dependency.
 
+[3.0.0]: https://github.com/CheatEngineNet/CheatEngine.SDK/releases/tag/v3.0.0
 [2.0.2]: https://github.com/CheatEngineNet/CheatEngine.SDK/releases/tag/v2.0.2
 [2.0.1]: https://github.com/CheatEngineNet/CheatEngine.SDK/releases/tag/v2.0.1
 [2.0.0]: https://github.com/CheatEngineNet/CheatEngine.SDK/releases/tag/v2.0.0

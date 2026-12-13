@@ -21,7 +21,8 @@ because the parts are built and packed together.
 
 ## How to use it
 
-1. Create a class library for .NET 11. The package command assumes a feed containing SDK 3.0.0. For a .NET 10 host, replace `net11.0` with `net10.0` in the command and output path.
+1. Create a class library for .NET 11 and add CheatEngine.SDK 3.0.0 from NuGet.
+   For a .NET 10 host, replace `net11.0` with `net10.0` in the command and output path.
    ```powershell
    dotnet new classlib -n MyPlugin -f net11.0
    Set-Location MyPlugin

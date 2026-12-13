@@ -36,15 +36,13 @@ as a compiler message before Cheat Engine ever starts.
 
 ### 1. Create the project
 
-This example targets .NET 11 with SDK 11.0.101. Use the [SDK 3.0 local feed](../../MIGRATION.md) while this version is in review.
-A package built from this checkout includes assemblies for both targets. For a .NET 10 host, use `net10.0` throughout.
+This example targets .NET 11 with SDK 11.0.101 and installs CheatEngine.SDK 3.0.0 from NuGet.
+The package includes assemblies for both targets. For a .NET 10 host, use `net10.0` throughout.
 
 ```powershell
 dotnet new classlib -n MyPlugin -f net11.0
 Set-Location MyPlugin
-$env:NUGET_PACKAGES = Join-Path ([IO.Directory]::CreateTempSubdirectory()).FullName 'packages'
-dotnet add package CheatEngine.SDK --version 3.0.0 --no-restore
-dotnet restore -p:RestoreAdditionalProjectSources=$feed
+dotnet add package CheatEngine.SDK --version 3.0.0
 Remove-Item Class1.cs
 ```
 

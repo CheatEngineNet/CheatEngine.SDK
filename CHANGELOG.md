@@ -10,9 +10,29 @@ under [1.0.0](#100---2026-09-20) before upgrading.
 
 ## [Unreleased]
 
-- Move runtime projects from `libs/` to `src/` and examples from `exemples/` to `samples/`. Package IDs and namespaces stay the same.
+### Upgrading a plugin
 
-- Ship .NET 11 and .NET 10 runtime assemblies, default new examples to .NET 11, and retain support for .NET 10 consumers.
+- **NuGet consumers** can keep their package IDs, namespaces and existing `net10.0` projects. The SDK includes
+  runtime assemblies for both .NET 10 and .NET 11. No public API has been removed or renamed.
+- **New plugins** default to .NET 11 in the examples. Before targeting `net11.0`, check the host's
+  `ce.runtimeconfig.json` and the [x64 runtime requirements](README.md#requirements). A host configured
+  for .NET 10 needs a `net10.0` plugin. Changing the host affects every managed plugin it loads.
+
+### Updating a source checkout
+
+1. Change `libs/` to `src/` in direct project references, solution filters and build scripts. For example,
+   `libs/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj` becomes
+   [`src/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj`](src/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj).
+2. Replace links to `exemples/` with [`samples/`](samples/README.md). If a script lists source files individually,
+   use `PluginDescriptorOfT.cs` and `LuaCallbackOfT.cs` for the generic implementations.
+3. Use SDK `11.0.101` from `global.json` and run `dotnet restore CheatEngine.SDK.slnx --locked-mode` at the
+   repository root. This build pin does not change the target framework of a consuming project.
+
+### Changed
+
+- Both `Address.TryParse` span overloads now share hexadecimal and overflow checks. They still trim only
+  ASCII whitespace and return a zero address on failure.
+- Analyzer projects use the release documents registered by the analyzer package, avoiding duplicate inputs.
 
 ## [2.0.2] - 2026-12-10
 

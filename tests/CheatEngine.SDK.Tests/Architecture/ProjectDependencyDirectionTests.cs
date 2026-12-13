@@ -13,32 +13,23 @@ namespace CheatEngine.SDK.Tests.Architecture;
 /// </summary>
 public sealed class ProjectDependencyDirectionTests
 {
+	private const string AbiProject = "src/CheatEngine.SDK.Abi/CheatEngine.SDK.Abi.csproj";
+	private const string AnnotationsProject = "src/CheatEngine.SDK.Annotations/CheatEngine.SDK.Annotations.csproj";
+	private const string EngineProject = "src/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj";
+	private const string HostingProject = "src/CheatEngine.SDK.Hosting/CheatEngine.SDK.Hosting.csproj";
+	private const string LuaInteropProject = "src/CheatEngine.SDK.Lua.Interop/CheatEngine.SDK.Lua.Interop.csproj";
+	private const string LuaProject = "src/CheatEngine.SDK.Lua/CheatEngine.SDK.Lua.csproj";
 	private const string UmbrellaProject = "src/CheatEngine.SDK/CheatEngine.SDK.csproj";
 
 	private static readonly IReadOnlyDictionary<string, string[]> ExpectedLibraryRuntimeDependencies =
 		new Dictionary<string, string[]>(StringComparer.Ordinal)
 		{
-			["src/CheatEngine.SDK.Abi/CheatEngine.SDK.Abi.csproj"] = [],
-			["src/CheatEngine.SDK.Annotations/CheatEngine.SDK.Annotations.csproj"] = [],
-			["src/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj"] =
-			[
-				"src/CheatEngine.SDK.Annotations/CheatEngine.SDK.Annotations.csproj",
-				"src/CheatEngine.SDK.Lua.Interop/CheatEngine.SDK.Lua.Interop.csproj",
-				"src/CheatEngine.SDK.Lua/CheatEngine.SDK.Lua.csproj"
-			],
-			["src/CheatEngine.SDK.Hosting/CheatEngine.SDK.Hosting.csproj"] =
-			[
-				"src/CheatEngine.SDK.Abi/CheatEngine.SDK.Abi.csproj",
-				"src/CheatEngine.SDK.Annotations/CheatEngine.SDK.Annotations.csproj",
-				"src/CheatEngine.SDK.Lua.Interop/CheatEngine.SDK.Lua.Interop.csproj",
-				"src/CheatEngine.SDK.Lua/CheatEngine.SDK.Lua.csproj"
-			],
-			["src/CheatEngine.SDK.Lua.Interop/CheatEngine.SDK.Lua.Interop.csproj"] = [],
-			["src/CheatEngine.SDK.Lua/CheatEngine.SDK.Lua.csproj"] =
-			[
-				"src/CheatEngine.SDK.Annotations/CheatEngine.SDK.Annotations.csproj",
-				"src/CheatEngine.SDK.Lua.Interop/CheatEngine.SDK.Lua.Interop.csproj"
-			]
+			[AbiProject] = [],
+			[AnnotationsProject] = [],
+			[EngineProject] = [AnnotationsProject, LuaInteropProject, LuaProject],
+			[HostingProject] = [AbiProject, AnnotationsProject, LuaInteropProject, LuaProject],
+			[LuaInteropProject] = [],
+			[LuaProject] = [AnnotationsProject, LuaInteropProject]
 		};
 
 	[Fact]
@@ -181,7 +172,7 @@ public sealed class ProjectDependencyDirectionTests
 	[Fact]
 	public void Hosting_applies_the_SDK_analyzer_without_a_runtime_reference()
 	{
-		const string hostingProject = "src/CheatEngine.SDK.Hosting/CheatEngine.SDK.Hosting.csproj";
+		const string hostingProject = HostingProject;
 		const string analyzerProject = "analyzers/CheatEngine.SDK.Analyzers/CheatEngine.SDK.Analyzers.csproj";
 		List<string> violations = [];
 		bool foundAnalyzer = false;

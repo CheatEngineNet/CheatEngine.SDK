@@ -68,12 +68,12 @@ jobs:
           base_commit="$(git merge-base HEAD "$base")"
           scan_commit=HEAD
           moves="$RUNNER_TEMP/sonda-moves"
-          git diff --raw --no-abbrev -z --find-renames=90% --diff-filter=R "$base_commit" HEAD -- libs/ src/ > "$moves"
+          git diff --raw --no-abbrev -z --find-renames=90% --diff-filter=R "$base_commit" HEAD -- '*.cs' > "$moves"
           if [[ -s "$moves" ]]; then
             export GIT_INDEX_FILE="$RUNNER_TEMP/sonda-base-index"
             git read-tree "$base_commit"
             while IFS= read -r -d '' meta && IFS= read -r -d '' old && IFS= read -r -d '' new; do
-              [[ "$old" == libs/*.cs && "$new" == "src/${old#libs/}" ]] || continue
+              [[ "${old%/*}" == "${new%/*}" || ( "$old" == libs/*.cs && "$new" == "src/${old#libs/}" ) ]] || continue
               read -r mode _ blob _ <<< "$meta"
               printf '0 %s\t%s\0' "${blob//?/0}" "$old"
               printf '%s %s\t%s\0' "${mode#:}" "$blob" "$new"

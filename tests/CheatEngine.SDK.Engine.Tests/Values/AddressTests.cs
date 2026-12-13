@@ -44,8 +44,12 @@ public sealed class AddressTests
 			bool whitespace = c is ' ' or '\t' or '\n' or '\r' or '\f' or '\v';
 			text[0] = text[2] = c;
 			bool hex = char.IsAsciiHexDigit(c);
-			ulong expected = hex ? ulong.Parse(text, NumberStyles.HexNumber, CultureInfo.InvariantCulture)
-				: whitespace ? 1UL : 0UL;
+			ulong expected = (hex, whitespace) switch
+			{
+				(true, _) => ulong.Parse(text, NumberStyles.HexNumber, CultureInfo.InvariantCulture),
+				(_, true) => 1UL,
+				_ => 0UL
+			};
 			bool success = Address.TryParse(text, out Address result);
 			Assert.Equal(whitespace || hex, success);
 			Assert.Equal(expected, result.Value);

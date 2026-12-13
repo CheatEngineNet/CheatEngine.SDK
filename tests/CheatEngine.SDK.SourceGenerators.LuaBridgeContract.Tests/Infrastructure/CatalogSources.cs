@@ -3,6 +3,8 @@ namespace CheatEngine.SDK.SourceGenerators.LuaBridgeContract.Tests.Infrastructur
 /// <summary>Compact valid catalogue fixtures; full provenance is intentionally irrelevant to this managed projection.</summary>
 internal static class CatalogSources
 {
+	public const string OperationsPath = "src/CheatEngine.SDK.Lua.Interop/Protected/protected-operations.json";
+
 	public static readonly string ReverseOpcodeOrder = """
 	                                                   {
 	                                                     "schemaVersion": 1,

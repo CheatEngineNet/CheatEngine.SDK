@@ -14,7 +14,6 @@ namespace CESDK;
 ///     does not call it a record size, ABI version, or anything else. The normal SDK bootstrap remains the source of
 ///     production behaviour.
 /// </remarks>
-#pragma warning disable MA0048 // The file identifies the CE 7.7 probe; the host fixes the public bootstrap type name.
 #pragma warning disable MA0049 // CE's host requires CESDK.CESDK exactly.
 public static class CESDK
 {
@@ -48,4 +47,3 @@ public static class CESDK
 	}
 }
 #pragma warning restore MA0049
-#pragma warning restore MA0048

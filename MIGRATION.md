@@ -3,11 +3,11 @@
 **Rebuild every plugin that derives from `CheatEnginePlugin`.** SDK 3 changes the two abstract lifecycle methods.
 A plugin binary compiled against SDK 2 cannot override the new methods. Keep your existing deployment together until
 you have rebuilt and tested the replacement. For a Client plugin, use Client 2 with SDK 3 and follow
-[Client's guide](https://github.com/CheatEngineNet/CheatEngine.Client/blob/codex/major-api-refactor/MIGRATION.md).
+[Client's guide](https://github.com/CheatEngineNet/CheatEngine.Client/blob/main/MIGRATION.md).
 
 ## 1. Pick a runtime and package
 
-SDK 3 is under review. To try it locally, run these commands from the SDK checkout with .NET SDK 11.0.101.
+To test SDK 3 before publication, run these commands from the SDK checkout with .NET SDK 11.0.101.
 The version override creates a local test package. It does not publish to NuGet.
 
 ```powershell
@@ -23,7 +23,6 @@ a future published package of the same version.
 $env:NUGET_PACKAGES = Join-Path ([IO.Directory]::CreateTempSubdirectory()).FullName 'packages'
 dotnet add package CheatEngine.SDK --version 3.0.0 --no-restore
 dotnet restore -p:RestoreAdditionalProjectSources=$feed
-dotnet build -c Release --no-restore
 ```
 
 Use a direct package reference so you get the entry point, analyzers, Lua generator and native bridge.
@@ -57,13 +56,19 @@ to code outside these callbacks.
 | Disable | The same context arrives with its shutdown token cancelled. Lua is still attached during cleanup. | Stop work and release handles on the host thread before returning. |
 | Re-enable | The plugin instance may survive. The prior context is stale. | Create fresh resources. Do not reuse the previous Lua state or registration. |
 
-## 3. Verify Lua exports
+## 3. Rebuild and verify Lua exports
+
+After changing both overrides, build the plugin against the package restored in step 1.
+
+```powershell
+dotnet build -c Release --no-restore
+```
 
 The [complete greeting plugin](README.md#quick-start) demonstrates direct Lua access. Keep the lease returned
 by `TryRegisterLuaFunctions`. On failure, check the rollback outcome and release any remaining lease. On disable,
 check `ReleaseWithOutcome()` if you need to report incomplete cleanup. A lease removes only globals it still owns.
 
-Build in Release, deploy the complete output directory, and enable the plugin in a matching host. From the Lua
+Deploy the complete Release output directory and enable the plugin in a matching host. From the Lua
 window, run `print(greet("Ada"))`. Expect `Hello, Ada!`. Disable the plugin and check that its function is gone.
 Enable it again and repeat the call. If another plugin replaced the function, its replacement must survive disable.
 

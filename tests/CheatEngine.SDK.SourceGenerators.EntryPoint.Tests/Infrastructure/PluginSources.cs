@@ -5,9 +5,9 @@ internal static class PluginSources
 {
 	/// <summary>Overrides of the two abstract lifecycle methods, to paste into a plugin class body.</summary>
 	public const string LifecycleOverrides = """
-	                                         protected override void OnEnable() { }
+	                                         protected override void OnEnable(global::CheatEngine.SDK.Hosting.Context.PluginContext context) { }
 
-	                                             protected override void OnDisable() { }
+	                                             protected override void OnDisable(global::CheatEngine.SDK.Hosting.Context.PluginContext context) { }
 	                                         """;
 
 	/// <summary>The nominal plugin: <c>Demo.DemoPlugin</c>, display name <c>Demo Plugin</c>.</summary>

@@ -6,13 +6,17 @@ fixes, how to report a vulnerability privately, and how to check that a package 
 
 ## Supported versions
 
-| Version                                  | Package                              | Security fixes                                                   |
-|------------------------------------------|--------------------------------------|------------------------------------------------------------------|
-| 1.0.x, the latest published release line | `CheatEngine.SDK` on nuget.org       | Yes, as a new 1.0.x patch release                                |
-| 2.0.0 prereleases built from `main`      | CI artifacts and prerelease packages | On `main` only; a prerelease is never patched in place           |
-| 0.1.0 to 0.2.1                           | the former `CESDK` package ID        | No; move to `CheatEngine.SDK` (see [CHANGELOG.md](CHANGELOG.md)) |
+| Version | Package | How we handle security reports |
+|---|---|---|
+| 2.0.x, the latest published line | `CheatEngine.SDK` on NuGet | Report issues privately. See the backport limits below. |
+| 3.0 development builds | CI artifacts and local packages | Fixes go into the next development build on `main`. |
+| Earlier versions, including `CESDK` | Historical packages | Upgrade to the latest published [CheatEngine.SDK](CHANGELOG.md). |
 
-When a new release line ships, the previous line stops receiving fixes; the table is updated in the same pull request.
+We triage reports against the current published line while SDK 3 is in development. The
+[release workflow](.github/workflows/release.yml) accepts only tags on the first-parent history of `main`.
+The SDK 3 callback changes prevent repackaging the current source as a compatible 2.0.x patch.
+A 2.0.x backport would require a separately reviewed release path based on the published source.
+Check the advisory for affected versions, mitigations and the first release containing a fix.
 
 ## Reporting a vulnerability
 

@@ -15,6 +15,7 @@ public sealed class ReservedNamespaceTests
 {
 	private const string PluginInMyPlugin = """
 	                                        using CheatEngine.SDK.Annotations.Plugin;
+	                                        using CheatEngine.SDK.Hosting.Context;
 	                                        using CheatEngine.SDK.Hosting.Plugin;
 
 	                                        namespace MyPlugin;
@@ -22,8 +23,8 @@ public sealed class ReservedNamespaceTests
 	                                        [CheatEnginePlugin("Demo")]
 	                                        public sealed class DemoPlugin : CheatEnginePlugin
 	                                        {
-	                                            protected override void OnEnable() { }
-	                                            protected override void OnDisable() { }
+	                                            protected override void OnEnable(PluginContext context) { }
+	                                            protected override void OnDisable(PluginContext context) { }
 	                                        }
 	                                        """;
 
@@ -33,6 +34,7 @@ public sealed class ReservedNamespaceTests
 		await Verifier.VerifyAsync(
 			"""
 			using CheatEngine.SDK.Annotations.Plugin;
+			using CheatEngine.SDK.Hosting.Context;
 			using CheatEngine.SDK.Hosting.Plugin;
 
 			namespace {|#0:CESDK.MyPlugin|};
@@ -40,8 +42,8 @@ public sealed class ReservedNamespaceTests
 			[CheatEnginePlugin("Demo")]
 			public sealed class DemoPlugin : CheatEnginePlugin
 			{
-			    protected override void OnEnable() { }
-			    protected override void OnDisable() { }
+			    protected override void OnEnable(PluginContext context) { }
+			    protected override void OnDisable(PluginContext context) { }
 			}
 			""",
 			Reserved(0, "CESDK.MyPlugin"));
@@ -229,8 +231,8 @@ public sealed class ReservedNamespaceTests
 				                  [global::CheatEngine.SDK.Annotations.Plugin.CheatEnginePlugin("Demo")]
 				                  public sealed class DemoPlugin : global::CheatEngine.SDK.Hosting.Plugin.CheatEnginePlugin
 				                  {
-				                      protected override void OnEnable() { }
-				                      protected override void OnDisable() { }
+				                      protected override void OnEnable(global::CheatEngine.SDK.Hosting.Context.PluginContext context) { }
+				                      protected override void OnDisable(global::CheatEngine.SDK.Hosting.Context.PluginContext context) { }
 
 				                      public static CESDK.{|CS0426:Tools|}.Helper? Other => null;
 				                  }
@@ -274,8 +276,8 @@ public sealed class ReservedNamespaceTests
 				                  [CheatEnginePlugin("Demo")]
 				                  public sealed class DemoPlugin : CheatEngine.SDK.Hosting.Plugin.CheatEnginePlugin
 				                  {
-				                      protected override void OnEnable() { }
-				                      protected override void OnDisable() { }
+				                      protected override void OnEnable(CheatEngine.SDK.Hosting.Context.PluginContext context) { }
+				                      protected override void OnDisable(CheatEngine.SDK.Hosting.Context.PluginContext context) { }
 				                  }
 				              }
 				              """),
@@ -306,8 +308,8 @@ public sealed class ReservedNamespaceTests
 				                  [global::CheatEngine.SDK.Annotations.Plugin.CheatEnginePlugin("Demo")]
 				                  public sealed class DemoPlugin : global::CheatEngine.SDK.Hosting.Plugin.CheatEnginePlugin
 				                  {
-				                      protected override void OnEnable() { }
-				                      protected override void OnDisable() { }
+				                      protected override void OnEnable(global::CheatEngine.SDK.Hosting.Context.PluginContext context) { }
+				                      protected override void OnDisable(global::CheatEngine.SDK.Hosting.Context.PluginContext context) { }
 				                  }
 				              }
 				              """),
@@ -342,6 +344,7 @@ public sealed class ReservedNamespaceTests
 			[
 				("Plugin.cs", """
 				              using CheatEngine.SDK.Annotations.Plugin;
+				              using CheatEngine.SDK.Hosting.Context;
 				              using CheatEngine.SDK.Hosting.Plugin;
 				              using CESDK.Tools;
 
@@ -350,8 +353,8 @@ public sealed class ReservedNamespaceTests
 				              [CheatEnginePlugin("Demo")]
 				              public sealed class DemoPlugin : CheatEnginePlugin
 				              {
-				                  protected override void OnEnable() { }
-				                  protected override void OnDisable() { }
+				                  protected override void OnEnable(PluginContext context) { }
+				                  protected override void OnDisable(PluginContext context) { }
 
 				                  public static Helper? ViaUsing => null;
 

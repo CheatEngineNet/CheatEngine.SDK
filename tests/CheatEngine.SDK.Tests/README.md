@@ -77,7 +77,7 @@ repository, so they import none of its build settings. Each generated `NuGet.Con
 
 ## Run the tests
 
-Local run: the fixture packs the working tree (it needs nuget.org once, for package validation against 1.0.0).
+Local run: the fixture packs the working tree (it needs nuget.org once, for package validation against 2.0.2).
 
 ```powershell
 dotnet test --project tests/CheatEngine.SDK.Tests --fail-skips on

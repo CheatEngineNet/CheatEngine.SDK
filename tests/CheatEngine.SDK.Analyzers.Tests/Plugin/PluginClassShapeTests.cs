@@ -17,6 +17,7 @@ public sealed class PluginClassShapeTests
 	{
 		await Verifier.VerifyAsync("""
 		                           using CheatEngine.SDK.Annotations.Plugin;
+		                           using CheatEngine.SDK.Hosting.Context;
 		                           using CheatEngine.SDK.Hosting.Plugin;
 
 		                           namespace MyPlugin;
@@ -24,8 +25,8 @@ public sealed class PluginClassShapeTests
 		                           [CheatEnginePlugin("Demo")]
 		                           public sealed class DemoPlugin : CheatEnginePlugin
 		                           {
-		                               protected override void OnEnable() { }
-		                               protected override void OnDisable() { }
+		                               protected override void OnEnable(PluginContext context) { }
+		                               protected override void OnDisable(PluginContext context) { }
 		                           }
 		                           """);
 	}
@@ -35,6 +36,7 @@ public sealed class PluginClassShapeTests
 	{
 		await Verifier.VerifyAsync("""
 		                           using CheatEngine.SDK.Annotations.Plugin;
+		                           using CheatEngine.SDK.Hosting.Context;
 		                           using CheatEngine.SDK.Hosting.Plugin;
 
 		                           namespace MyPlugin;
@@ -44,8 +46,8 @@ public sealed class PluginClassShapeTests
 		                           {
 		                               internal DemoPlugin() { }
 		                               public DemoPlugin(int value) { }
-		                               protected override void OnEnable() { }
-		                               protected override void OnDisable() { }
+		                               protected override void OnEnable(PluginContext context) { }
+		                               protected override void OnDisable(PluginContext context) { }
 		                           }
 		                           """);
 	}
@@ -57,8 +59,8 @@ public sealed class PluginClassShapeTests
 		                           [CheatEngine.SDK.Annotations.Plugin.CheatEnginePlugin("Demo")]
 		                           public sealed class DemoPlugin : CheatEngine.SDK.Hosting.Plugin.CheatEnginePlugin
 		                           {
-		                               protected override void OnEnable() { }
-		                               protected override void OnDisable() { }
+		                               protected override void OnEnable(CheatEngine.SDK.Hosting.Context.PluginContext context) { }
+		                               protected override void OnDisable(CheatEngine.SDK.Hosting.Context.PluginContext context) { }
 		                           }
 		                           """);
 	}
@@ -84,6 +86,7 @@ public sealed class PluginClassShapeTests
 	{
 		await Verifier.VerifyAsync($$"""
 		                             using CheatEngine.SDK.Annotations.Plugin;
+		                             using CheatEngine.SDK.Hosting.Context;
 		                             using CheatEngine.SDK.Hosting.Plugin;
 
 		                             namespace MyPlugin;
@@ -93,8 +96,8 @@ public sealed class PluginClassShapeTests
 		                                 [CheatEnginePlugin("Demo")]
 		                                 {{accessibility}} sealed class DemoPlugin : CheatEnginePlugin
 		                                 {
-		                                     protected override void OnEnable() { }
-		                                     protected override void OnDisable() { }
+		                                     protected override void OnEnable(PluginContext context) { }
+		                                     protected override void OnDisable(PluginContext context) { }
 		                                 }
 		                             }
 		                             """);
@@ -109,6 +112,7 @@ public sealed class PluginClassShapeTests
 		await Verifier.VerifyAsync(
 			$$"""
 			  using CheatEngine.SDK.Annotations.Plugin;
+			  using CheatEngine.SDK.Hosting.Context;
 			  using CheatEngine.SDK.Hosting.Plugin;
 
 			  namespace MyPlugin;
@@ -118,8 +122,8 @@ public sealed class PluginClassShapeTests
 			      [CheatEnginePlugin("Demo")]
 			      {{accessibility}} sealed class {|#0:DemoPlugin|} : CheatEnginePlugin
 			      {
-			          protected override void OnEnable() { }
-			          protected override void OnDisable() { }
+			          protected override void OnEnable(PluginContext context) { }
+			          protected override void OnDisable(PluginContext context) { }
 			      }
 			  }
 			  """,
@@ -132,6 +136,7 @@ public sealed class PluginClassShapeTests
 		await Verifier.VerifyAsync(
 			"""
 			using CheatEngine.SDK.Annotations.Plugin;
+			using CheatEngine.SDK.Hosting.Context;
 			using CheatEngine.SDK.Hosting.Plugin;
 
 			namespace MyPlugin;
@@ -143,8 +148,8 @@ public sealed class PluginClassShapeTests
 			        [CheatEnginePlugin("Demo")]
 			        public sealed class {|#0:DemoPlugin|} : CheatEnginePlugin
 			        {
-			            protected override void OnEnable() { }
-			            protected override void OnDisable() { }
+			            protected override void OnEnable(PluginContext context) { }
+			            protected override void OnDisable(PluginContext context) { }
 			        }
 			    }
 			}
@@ -157,19 +162,20 @@ public sealed class PluginClassShapeTests
 	{
 		await Verifier.VerifyAsync("""
 		                           using CheatEngine.SDK.Annotations.Plugin;
+		                           using CheatEngine.SDK.Hosting.Context;
 		                           using CheatEngine.SDK.Hosting.Plugin;
 
 		                           namespace MyPlugin;
 
 		                           public abstract class PluginBase : CheatEnginePlugin
 		                           {
-		                               protected override void OnDisable() { }
+		                               protected override void OnDisable(PluginContext context) { }
 		                           }
 
 		                           [CheatEnginePlugin("Demo")]
 		                           public sealed class DemoPlugin : PluginBase
 		                           {
-		                               protected override void OnEnable() { }
+		                               protected override void OnEnable(PluginContext context) { }
 		                           }
 		                           """);
 	}
@@ -179,6 +185,7 @@ public sealed class PluginClassShapeTests
 	{
 		await Verifier.VerifyAsync("""
 		                           using CheatEngine.SDK.Annotations.Plugin;
+		                           using CheatEngine.SDK.Hosting.Context;
 		                           using CheatEngine.SDK.Hosting.Plugin;
 
 		                           namespace MyPlugin;
@@ -186,8 +193,8 @@ public sealed class PluginClassShapeTests
 		                           [CheatEnginePlugin("Demo")]
 		                           public sealed class DemoPlugin() : CheatEnginePlugin
 		                           {
-		                               protected override void OnEnable() { }
-		                               protected override void OnDisable() { }
+		                               protected override void OnEnable(PluginContext context) { }
+		                               protected override void OnDisable(PluginContext context) { }
 		                           }
 		                           """);
 	}
@@ -198,6 +205,7 @@ public sealed class PluginClassShapeTests
 		await Verifier.VerifyAsync(
 			"""
 			using CheatEngine.SDK.Annotations.Plugin;
+			using CheatEngine.SDK.Hosting.Context;
 			using CheatEngine.SDK.Hosting.Plugin;
 
 			namespace MyPlugin;
@@ -206,8 +214,8 @@ public sealed class PluginClassShapeTests
 			public sealed class {|#0:DemoPlugin|}(int value) : CheatEnginePlugin
 			{
 			    public int Value { get; } = value;
-			    protected override void OnEnable() { }
-			    protected override void OnDisable() { }
+			    protected override void OnEnable(PluginContext context) { }
+			    protected override void OnDisable(PluginContext context) { }
 			}
 			""",
 			Problem(0, "DemoPlugin", PluginShapeIssues.MissingParameterlessConstructor));
@@ -219,6 +227,7 @@ public sealed class PluginClassShapeTests
 		await Verifier.VerifyAsync(
 			"""
 			using CheatEngine.SDK.Annotations.Plugin;
+			using CheatEngine.SDK.Hosting.Context;
 			using CheatEngine.SDK.Hosting.Plugin;
 
 			namespace MyPlugin;
@@ -228,8 +237,8 @@ public sealed class PluginClassShapeTests
 			{
 			    public DemoPlugin(int value) { }
 			    public DemoPlugin(string text) { }
-			    protected override void OnEnable() { }
-			    protected override void OnDisable() { }
+			    protected override void OnEnable(PluginContext context) { }
+			    protected override void OnDisable(PluginContext context) { }
 			}
 			""",
 			Problem(0, "DemoPlugin", PluginShapeIssues.MissingParameterlessConstructor));
@@ -241,6 +250,7 @@ public sealed class PluginClassShapeTests
 		await Verifier.VerifyAsync(
 			"""
 			using CheatEngine.SDK.Annotations.Plugin;
+			using CheatEngine.SDK.Hosting.Context;
 			using CheatEngine.SDK.Hosting.Plugin;
 
 			namespace MyPlugin;
@@ -249,8 +259,8 @@ public sealed class PluginClassShapeTests
 			public sealed class {|#0:DemoPlugin|} : CheatEnginePlugin
 			{
 			    public DemoPlugin(int value = 0) { }
-			    protected override void OnEnable() { }
-			    protected override void OnDisable() { }
+			    protected override void OnEnable(PluginContext context) { }
+			    protected override void OnDisable(PluginContext context) { }
 			}
 			""",
 			Problem(0, "DemoPlugin", PluginShapeIssues.MissingParameterlessConstructor));
@@ -262,6 +272,7 @@ public sealed class PluginClassShapeTests
 		await Verifier.VerifyAsync(
 			"""
 			using CheatEngine.SDK.Annotations.Plugin;
+			using CheatEngine.SDK.Hosting.Context;
 			using CheatEngine.SDK.Hosting.Plugin;
 
 			namespace MyPlugin;
@@ -270,8 +281,8 @@ public sealed class PluginClassShapeTests
 			public sealed class {|#0:DemoPlugin|} : CheatEnginePlugin
 			{
 			    public DemoPlugin(params int[] xs) { }
-			    protected override void OnEnable() { }
-			    protected override void OnDisable() { }
+			    protected override void OnEnable(PluginContext context) { }
+			    protected override void OnDisable(PluginContext context) { }
 			}
 			""",
 			Problem(0, "DemoPlugin", PluginShapeIssues.MissingParameterlessConstructor));
@@ -283,6 +294,7 @@ public sealed class PluginClassShapeTests
 		await Verifier.VerifyAsync(
 			"""
 			using CheatEngine.SDK.Annotations.Plugin;
+			using CheatEngine.SDK.Hosting.Context;
 			using CheatEngine.SDK.Hosting.Plugin;
 
 			namespace MyPlugin;
@@ -292,8 +304,8 @@ public sealed class PluginClassShapeTests
 			{
 			    private DemoPlugin(int value = 0) { }
 			    internal DemoPlugin(string text = "") { }
-			    protected override void OnEnable() { }
-			    protected override void OnDisable() { }
+			    protected override void OnEnable(PluginContext context) { }
+			    protected override void OnDisable(PluginContext context) { }
 			}
 			""",
 			Problem(0, "DemoPlugin", PluginShapeIssues.MissingParameterlessConstructor));
@@ -309,6 +321,7 @@ public sealed class PluginClassShapeTests
 		await Verifier.VerifyAsync(
 			$$"""
 			  using CheatEngine.SDK.Annotations.Plugin;
+			  using CheatEngine.SDK.Hosting.Context;
 			  using CheatEngine.SDK.Hosting.Plugin;
 
 			  namespace MyPlugin;
@@ -317,8 +330,8 @@ public sealed class PluginClassShapeTests
 			  public sealed class {|#0:DemoPlugin|} : CheatEnginePlugin
 			  {
 			      {{accessibility}}DemoPlugin() { }
-			      protected override void OnEnable() { }
-			      protected override void OnDisable() { }
+			      protected override void OnEnable(PluginContext context) { }
+			      protected override void OnDisable(PluginContext context) { }
 			  }
 			  """,
 			Problem(0, "DemoPlugin", PluginShapeIssues.InaccessibleParameterlessConstructor));
@@ -333,6 +346,7 @@ public sealed class PluginClassShapeTests
 		await Verifier.VerifyAsync(
 			$$"""
 			  using CheatEngine.SDK.Annotations.Plugin;
+			  using CheatEngine.SDK.Hosting.Context;
 			  using CheatEngine.SDK.Hosting.Plugin;
 
 			  namespace MyPlugin;
@@ -341,8 +355,8 @@ public sealed class PluginClassShapeTests
 			  public sealed class {|#0:DemoPlugin|} : CheatEnginePlugin
 			  {
 			      {{members}}
-			      protected override void OnEnable() { }
-			      protected override void OnDisable() { }
+			      protected override void OnEnable(PluginContext context) { }
+			      protected override void OnDisable(PluginContext context) { }
 			  }
 			  """,
 			Problem(0, "DemoPlugin", PluginShapeIssues.RequiredMembers));
@@ -354,6 +368,7 @@ public sealed class PluginClassShapeTests
 		await Verifier.VerifyAsync(
 			"""
 			using CheatEngine.SDK.Annotations.Plugin;
+			using CheatEngine.SDK.Hosting.Context;
 			using CheatEngine.SDK.Hosting.Plugin;
 
 			namespace MyPlugin;
@@ -366,8 +381,8 @@ public sealed class PluginClassShapeTests
 			[CheatEnginePlugin("Demo")]
 			public sealed class {|#0:DemoPlugin|} : PluginBase
 			{
-			    protected override void OnEnable() { }
-			    protected override void OnDisable() { }
+			    protected override void OnEnable(PluginContext context) { }
+			    protected override void OnDisable(PluginContext context) { }
 			}
 			""",
 			Problem(0, "DemoPlugin", PluginShapeIssues.RequiredMembers));
@@ -379,6 +394,7 @@ public sealed class PluginClassShapeTests
 		await Verifier.VerifyAsync("""
 		                           using System.Diagnostics.CodeAnalysis;
 		                           using CheatEngine.SDK.Annotations.Plugin;
+		                           using CheatEngine.SDK.Hosting.Context;
 		                           using CheatEngine.SDK.Hosting.Plugin;
 
 		                           namespace MyPlugin;
@@ -392,8 +408,8 @@ public sealed class PluginClassShapeTests
 		                               public DemoPlugin(int value) => Value = value;
 
 		                               public required int Value { get; set; }
-		                               protected override void OnEnable() { }
-		                               protected override void OnDisable() { }
+		                               protected override void OnEnable(PluginContext context) { }
+		                               protected override void OnDisable(PluginContext context) { }
 		                           }
 		                           """);
 	}
@@ -409,6 +425,7 @@ public sealed class PluginClassShapeTests
 		await Verifier.VerifyAsync(
 			$$"""
 			  using CheatEngine.SDK.Annotations.Plugin;
+			  using CheatEngine.SDK.Hosting.Context;
 			  using CheatEngine.SDK.Hosting.Plugin;
 
 			  namespace MyPlugin;
@@ -423,8 +440,8 @@ public sealed class PluginClassShapeTests
 			          {{onConstructor}}
 			          public DemoPlugin() { }
 
-			          protected override void OnEnable() { }
-			          protected override void OnDisable() { }
+			          protected override void OnEnable(PluginContext context) { }
+			          protected override void OnDisable(PluginContext context) { }
 			      }
 			  }
 			  """,
@@ -439,6 +456,7 @@ public sealed class PluginClassShapeTests
 	{
 		await Verifier.VerifyAsync($$"""
 		                             using CheatEngine.SDK.Annotations.Plugin;
+		                             using CheatEngine.SDK.Hosting.Context;
 		                             using CheatEngine.SDK.Hosting.Plugin;
 
 		                             namespace MyPlugin;
@@ -450,8 +468,8 @@ public sealed class PluginClassShapeTests
 		                                 {{attribute}}
 		                                 public DemoPlugin() { }
 
-		                                 protected override void OnEnable() { }
-		                                 protected override void OnDisable() { }
+		                                 protected override void OnEnable(PluginContext context) { }
+		                                 protected override void OnDisable(PluginContext context) { }
 		                             }
 		                             """);
 	}
@@ -497,6 +515,7 @@ public sealed class PluginClassShapeTests
 		await Verifier.VerifyAsync(
 			"""
 			using CheatEngine.SDK.Annotations.Plugin;
+			using CheatEngine.SDK.Hosting.Context;
 			using CheatEngine.SDK.Hosting.Plugin;
 
 			namespace MyPlugin;
@@ -504,8 +523,8 @@ public sealed class PluginClassShapeTests
 			[CheatEnginePlugin("Demo")]
 			public sealed class {|#0:DemoPlugin|}<T> : CheatEnginePlugin
 			{
-			    protected override void OnEnable() { }
-			    protected override void OnDisable() { }
+			    protected override void OnEnable(PluginContext context) { }
+			    protected override void OnDisable(PluginContext context) { }
 			}
 			""",
 			Problem(0, "DemoPlugin<T>", PluginShapeIssues.Generic));
@@ -517,6 +536,7 @@ public sealed class PluginClassShapeTests
 		await Verifier.VerifyAsync(
 			"""
 			using CheatEngine.SDK.Annotations.Plugin;
+			using CheatEngine.SDK.Hosting.Context;
 			using CheatEngine.SDK.Hosting.Plugin;
 
 			namespace MyPlugin;
@@ -528,8 +548,8 @@ public sealed class PluginClassShapeTests
 			        [CheatEnginePlugin("Demo")]
 			        public sealed class {|#0:DemoPlugin|} : CheatEnginePlugin
 			        {
-			            protected override void OnEnable() { }
-			            protected override void OnDisable() { }
+			            protected override void OnEnable(PluginContext context) { }
+			            protected override void OnDisable(PluginContext context) { }
 			        }
 			    }
 			}
@@ -579,6 +599,7 @@ public sealed class PluginClassShapeTests
 		await Verifier.VerifyAsync(
 			"""
 			using CheatEngine.SDK.Annotations.Plugin;
+			using CheatEngine.SDK.Hosting.Context;
 			using CheatEngine.SDK.Hosting.Plugin;
 
 			namespace MyPlugin;
@@ -586,8 +607,8 @@ public sealed class PluginClassShapeTests
 			[CheatEnginePlugin("Demo")]
 			file sealed class {|#0:DemoPlugin|} : CheatEnginePlugin
 			{
-			    protected override void OnEnable() { }
-			    protected override void OnDisable() { }
+			    protected override void OnEnable(PluginContext context) { }
+			    protected override void OnDisable(PluginContext context) { }
 			}
 			""",
 			Problem(0, "DemoPlugin", PluginShapeIssues.FileLocal));
@@ -595,27 +616,24 @@ public sealed class PluginClassShapeTests
 
 	[Theory]
 	[InlineData(
-		"[CheatEnginePlugin(\"Demo\")] public sealed class {|#0:CESDK|} : CheatEnginePlugin { protected override void OnEnable() { } protected override void OnDisable() { } }",
+		"[CheatEnginePlugin(\"Demo\")] public sealed class {|#0:CESDK|} : CheatEnginePlugin { protected override void OnEnable(PluginContext context) { } protected override void OnDisable(PluginContext context) { } }",
 		"CESDK")]
 	[InlineData(
-		"public class CESDK { [CheatEnginePlugin(\"Demo\")] public sealed class {|#0:Inner|} : CheatEnginePlugin { protected override void OnEnable() { } protected override void OnDisable() { } } }",
+		"public class {|#2:CESDK|} { [CheatEnginePlugin(\"Demo\")] public sealed class {|#0:Inner|} : CheatEnginePlugin { protected override void OnEnable(PluginContext context) { } protected override void OnDisable(PluginContext context) { } } }",
 		"CESDK.Inner")]
 	public async Task Class_that_takes_the_name_of_the_generated_entry_point_reports_reserved_name(string declaration,
 		string displayName)
 	{
 		bool directCollision = string.Equals(displayName, "CESDK", StringComparison.Ordinal);
-		DiagnosticResult collision = directCollision
-			? Verifier.Diagnostic(DiagnosticDescriptors.GeneratedEntryPointCollision)
-				.WithSpan("Test0.cs", 6, 55, 6, 60)
-				.WithArguments("CESDK")
-			: Verifier.Diagnostic(DiagnosticDescriptors.GeneratedEntryPointCollision)
-				.WithSpan("Test0.cs", 6, 20, 6, 25)
-				.WithArguments("CESDK");
+		DiagnosticResult collision = Verifier.Diagnostic(DiagnosticDescriptors.GeneratedEntryPointCollision)
+			.WithLocation(directCollision ? 0 : 2)
+			.WithArguments("CESDK");
 		DiagnosticResult reservedName = Problem(0, displayName, PluginShapeIssues.ReservedEntryPointName);
 
 		await Verifier.VerifyAsync(
 			$$"""
 			    using CheatEngine.SDK.Annotations.Plugin;
+			    using CheatEngine.SDK.Hosting.Context;
 			    using CheatEngine.SDK.Hosting.Plugin;
 
 			    namespace {|#1:CESDK|}
@@ -643,6 +661,7 @@ public sealed class PluginClassShapeTests
 	{
 		await Verifier.VerifyAsync("""
 		                           using CheatEngine.SDK.Annotations.Plugin;
+		                           using CheatEngine.SDK.Hosting.Context;
 		                           using CheatEngine.SDK.Hosting.Plugin;
 
 		                           namespace MyPlugin;
@@ -650,8 +669,8 @@ public sealed class PluginClassShapeTests
 		                           [CheatEnginePlugin("Demo")]
 		                           public sealed class CESDK : CheatEnginePlugin
 		                           {
-		                               protected override void OnEnable() { }
-		                               protected override void OnDisable() { }
+		                               protected override void OnEnable(PluginContext context) { }
+		                               protected override void OnDisable(PluginContext context) { }
 		                           }
 		                           """);
 	}
@@ -665,6 +684,7 @@ public sealed class PluginClassShapeTests
 		await Verifier.VerifyAsync(
 			$$"""
 			  using CheatEngine.SDK.Annotations.Plugin;
+			  using CheatEngine.SDK.Hosting.Context;
 			  using CheatEngine.SDK.Hosting.Plugin;
 
 			  namespace MyPlugin;
@@ -672,8 +692,8 @@ public sealed class PluginClassShapeTests
 			  [{|#0:CheatEnginePlugin({{name}})|}]
 			  public sealed class DemoPlugin : CheatEnginePlugin
 			  {
-			      protected override void OnEnable() { }
-			      protected override void OnDisable() { }
+			      protected override void OnEnable(PluginContext context) { }
+			      protected override void OnDisable(PluginContext context) { }
 			  }
 			  """,
 			Problem(0, "DemoPlugin", PluginShapeIssues.InvalidName));

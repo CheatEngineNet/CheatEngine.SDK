@@ -14,9 +14,6 @@ namespace CheatEngine.SDK.SourceGenerators.EntryPoint.Tests.Generator;
 /// </summary>
 public sealed class ContractIdentityTests(RoslynFixture roslyn) : IClassFixture<RoslynFixture>
 {
-	private const string LifecycleOverrides =
-		"protected override void OnEnable() { } protected override void OnDisable() { }";
-
 	[Fact]
 	public void Generator_sdk_contract_symbols_from_the_expected_assemblies_emit_the_bootstrap()
 	{
@@ -89,13 +86,14 @@ public sealed class ContractIdentityTests(RoslynFixture roslyn) : IClassFixture<
 			roslyn.Environment.PluginReferences.Add(foreignAttribute.WithAliases(["foreign"])),
 			"""
 			extern alias foreign;
+			using CheatEngine.SDK.Hosting.Context;
 			using CheatEngine.SDK.Hosting.Plugin;
 
 			[foreign::CheatEngine.SDK.Annotations.Plugin.CheatEnginePlugin("Foreign")]
 			public sealed class P : CheatEnginePlugin
 			{
-			    protected override void OnEnable() { }
-			    protected override void OnDisable() { }
+			    protected override void OnEnable(PluginContext context) { }
+			    protected override void OnDisable(PluginContext context) { }
 			}
 			""");
 
@@ -112,28 +110,35 @@ public sealed class ContractIdentityTests(RoslynFixture roslyn) : IClassFixture<
 			roslyn.Environment,
 			"Foreign.Plugin.Hosting",
 			"""
+			namespace CheatEngine.SDK.Hosting.Context
+			{
+			    public sealed class PluginContext { }
+			}
+
 			namespace CheatEngine.SDK.Hosting.Plugin
 			{
 			    public abstract class CheatEnginePlugin
 			    {
-			        protected internal abstract void OnEnable();
-			        protected internal abstract void OnDisable();
+			        protected internal abstract void OnEnable(Context.PluginContext context);
+			        protected internal abstract void OnDisable(Context.PluginContext context);
 			    }
 			}
 			""");
 		CSharpCompilation compilation = CreateCompilation(
 			roslyn.Environment,
 			roslyn.Environment.PluginReferences.Add(foreignBase.WithAliases(["foreign"])),
-			$$"""
-			  extern alias foreign;
-			  using CheatEngine.SDK.Annotations.Plugin;
+			"""
+			extern alias foreign;
+			using CheatEngine.SDK.Annotations.Plugin;
+			using foreign::CheatEngine.SDK.Hosting.Context;
 
-			  [CheatEnginePlugin("Foreign")]
-			  public sealed class P : foreign::CheatEngine.SDK.Hosting.Plugin.CheatEnginePlugin
-			  {
-			      {{LifecycleOverrides}}
-			  }
-			  """);
+			[CheatEnginePlugin("Foreign")]
+			public sealed class P : foreign::CheatEngine.SDK.Hosting.Plugin.CheatEnginePlugin
+			{
+			    protected override void OnEnable(PluginContext context) { }
+			    protected override void OnDisable(PluginContext context) { }
+			}
+			""");
 
 		GeneratorRun run = RoslynFixture.Run(compilation);
 

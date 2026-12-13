@@ -16,12 +16,12 @@
     <PackageReleaseNotes>$(PackageProjectUrl)/blob/main/CHANGELOG.md</PackageReleaseNotes>
     <EnablePackageValidation>true</EnablePackageValidation>
     <!--
-      Compares lib/net10.0 with the published CheatEngine.SDK 1.0.0 (downloaded at restore as a PackageDownload, read from
+      Compares lib/net10.0 with the published CheatEngine.SDK 2.0.2 (downloaded at restore as a PackageDownload, read from
       the NuGet global packages folder at pack). Intentional breaks live in CompatibilitySuppressions.xml, regenerated only
       by the integrator; a stale suppression fails the pack (ApiCompatPermitUnnecessarySuppressions stays false). Strict
       mode stays off so additions remain legal. CESDK9006 guards these settings.
     -->
-    <PackageValidationBaselineVersion>1.0.0</PackageValidationBaselineVersion>
+    <PackageValidationBaselineVersion>2.0.2</PackageValidationBaselineVersion>
     <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);_CheatEngineSdkEmbedLibraries</TargetsForTfmSpecificBuildOutput>
     <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);_CheatEngineSdkPackRoslynComponents</TargetsForTfmSpecificContentInPackage>
   </PropertyGroup>

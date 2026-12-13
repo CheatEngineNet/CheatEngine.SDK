@@ -163,6 +163,18 @@ internal sealed unsafe class RecordingPlugin : CheatEnginePlugin
 		private set;
 	}
 
+	public PluginContext? ContextInOnDisable
+	{
+		get;
+		private set;
+	}
+
+	public bool ShutdownObservedInOnDisable
+	{
+		get;
+		private set;
+	}
+
 	public long LuaResultInOnEnable
 	{
 		get;
@@ -238,16 +250,16 @@ internal sealed unsafe class RecordingPlugin : CheatEnginePlugin
 		LastConstructed = null;
 	}
 
-	protected internal override void OnEnable()
+	protected internal override void OnEnable(PluginContext context)
 	{
 		EnableCalls++;
 		EnableThreadId = Environment.CurrentManagedThreadId;
 		RuntimeAttachedInOnEnable = LuaRuntime.IsAttached;
 		HostEnabledInOnEnable = PluginHost.IsEnabled;
 		MainThreadInOnEnable = MainThread.IsMainThread;
-		ContextInOnEnable = Context;
+		ContextInOnEnable = context;
 		OnEnableEntered?.Set();
-		ContinueOnEnable?.Wait(Context.ShutdownToken);
+		ContinueOnEnable?.Wait(context.ShutdownToken);
 
 		// The Lua layer must be usable here: run a chunk on the state the host hands out.
 		LuaState L = LuaRuntime.AcquireState();
@@ -301,9 +313,11 @@ internal sealed unsafe class RecordingPlugin : CheatEnginePlugin
 		}
 	}
 
-	protected internal override void OnDisable()
+	protected internal override void OnDisable(PluginContext context)
 	{
 		DisableCalls++;
+		ContextInOnDisable = context;
+		ShutdownObservedInOnDisable = context.ShutdownToken.IsCancellationRequested;
 		RuntimeAttachedInOnDisable = LuaRuntime.IsAttached;
 		HostEnabledInOnDisable = PluginHost.IsEnabled;
 		// A stable, deliberately logged marker: a test's log sink can react to it to observe exactly this point in

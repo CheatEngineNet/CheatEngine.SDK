@@ -97,6 +97,7 @@ using CheatEngine.SDK.Annotations.Plugin;
 using CheatEngine.SDK.Engine.Enums;
 using CheatEngine.SDK.Engine.Values;
 using CheatEngine.SDK.Hosting.Diagnostics;
+using CheatEngine.SDK.Hosting.Context;
 using CheatEngine.SDK.Hosting.Plugin;
 using CheatEngine.SDK.Lua.Calls;
 using CheatEngine.SDK.Lua.Runtime;
@@ -107,13 +108,13 @@ namespace WriteWatch;
 [CheatEnginePlugin("Write Watch")]
 public sealed class WriteWatchPlugin : CheatEnginePlugin
 {
-    protected override void OnEnable()
+    protected override void OnEnable(PluginContext context)
     {
         var status = WriteWatcher.RegisterLuaFunctions(LuaRuntime.AcquireState());
         if (!status.IsOk) throw new InvalidOperationException($"Lua registration failed: {status}.");
     }
 
-    protected override void OnDisable()
+    protected override void OnDisable(PluginContext context)
     {
         WriteWatcher.Stop();
         WriteWatcher.UnregisterLuaFunctions(LuaRuntime.AcquireState());

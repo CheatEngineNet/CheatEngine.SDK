@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Text;
 
 using CheatEngine.SDK.Lua.Calls;
 using CheatEngine.SDK.Lua.References;
@@ -55,7 +54,7 @@ public static class LuaRegistrationSet
 	}
 
 	internal static LuaRegistrationReleaseOutcome Release(LuaState state, LuaStateIdentity identity,
-		LeaseEntry[] entries, bool retainFailures, out LeaseEntry[]? residual)
+		ReadOnlySpan<LeaseEntry> entries, bool retainFailures, out LeaseEntry[]? residual)
 	{
 		residual = null;
 		if (!LuaRuntime.IsAttached || identity != LuaRuntime.CurrentStateIdentity)
@@ -99,8 +98,8 @@ public static class LuaRegistrationSet
 			if (hadPreviousValue && collisionPolicy == LuaRegistrationCollisionPolicy.RejectExisting)
 			{
 				state.SetTop(top);
-				ReleaseEntries(state, entriesToLease, index);
-				return Collision(entry.Name);
+				ReleaseReferences(state, entriesToLease.AsSpan(0, index));
+				return Failed(LuaRegistrationResultKind.Collision, entry.Name, LuaStatus.Ok);
 			}
 
 			LuaRef? previous = null;
@@ -114,7 +113,7 @@ public static class LuaRegistrationSet
 				}
 			}
 
-			entriesToLease[index] = new LeaseEntry(entry.Name, previous);
+			entriesToLease[index] = new LeaseEntry(entry, previous);
 			state.SetTop(top);
 		}
 
@@ -131,21 +130,21 @@ public static class LuaRegistrationSet
 			LuaStatus status = LuaRuntime.TryPushGeneratedFunction(state, entry.Function);
 			if (!status.IsOk)
 			{
-				return PublishFailure(state, top, identity, entriesToLease, index, entry.Name, status);
+				return RollBackPublication(state, top, identity, entriesToLease, index, entry.Name, status);
 			}
 
 			state.PushValue(-1);
 			status = state.TryCreateRef(out LuaRef? installed);
 			if (!status.IsOk || installed is null)
 			{
-				return PublishFailure(state, top, identity, entriesToLease, index, entry.Name, status);
+				return RollBackPublication(state, top, identity, entriesToLease, index, entry.Name, status);
 			}
 
 			entriesToLease[index].Installed = installed;
 			status = state.TrySetGlobal(entry.Utf8Name);
 			if (!status.IsOk)
 			{
-				return PublishFailure(state, top, identity, entriesToLease, index + 1, entry.Name, status);
+				return RollBackPublication(state, top, identity, entriesToLease, index + 1, entry.Name, status);
 			}
 
 			state.SetTop(top);
@@ -159,15 +158,22 @@ public static class LuaRegistrationSet
 		string name, LuaStatus status)
 	{
 		state.SetTop(top);
-		ReleaseEntries(state, entries, count);
+		ReleaseReferences(state, entries.AsSpan(0, count));
 		return Failed(LuaRegistrationResultKind.PreflightFailed, name, status);
 	}
 
-	private static LuaRegistrationResult PublishFailure(LuaState state, int top, LuaStateIdentity identity,
+	private static LuaRegistrationResult RollBackPublication(LuaState state, int top, LuaStateIdentity identity,
 		LeaseEntry[] entries, int count, string name, LuaStatus status)
 	{
 		state.SetTop(top);
-		return PublishFailed(state, identity, entries, count, name, status);
+		// A failing assignment may have changed the global. The caller includes it in count so
+		// rollback checks ownership before restoring the old value. Later entries only own references.
+		LuaRegistrationReleaseOutcome rollback = Release(state, identity, entries.AsSpan(0, count), true,
+			out LeaseEntry[]? residual);
+		ReleaseReferences(state, entries.AsSpan(count));
+		LuaRegistrationLease? lease = residual is null ? null : new LuaRegistrationLease(identity, residual);
+		return new LuaRegistrationResult(LuaRegistrationResultKind.PublicationFailed,
+			new LuaRegistrationFailure(name, status), rollback, lease);
 	}
 
 	private static void ReleaseEntry(LuaState state, LeaseEntry entry, int top, ReleaseAccumulator accumulator)
@@ -230,30 +236,12 @@ public static class LuaRegistrationSet
 		return state.TryPushRef(entry.Previous);
 	}
 
-	internal static void Forget(LeaseEntry[] entries)
+	internal static void Forget(ReadOnlySpan<LeaseEntry> entries)
 	{
 		for (int index = 0; index < entries.Length; index++)
 		{
 			Forget(entries[index]);
 		}
-	}
-
-	private static LuaRegistrationResult PublishFailed(LuaState state, LuaStateIdentity identity,
-		LeaseEntry[] entries, int count, string name, LuaStatus status)
-	{
-		LeaseEntry[] published = new LeaseEntry[count];
-		Array.Copy(entries, published, count);
-		LuaRegistrationReleaseOutcome rollback = Release(state, identity, published, true, out LeaseEntry[]? residual);
-		ReleaseEntries(state, entries, count, entries.Length);
-		LuaRegistrationLease? lease = residual is null ? null : new LuaRegistrationLease(identity, residual);
-		return new LuaRegistrationResult(LuaRegistrationResultKind.PublicationFailed,
-			new LuaRegistrationFailure(name, status), rollback, lease);
-	}
-
-	private static LuaRegistrationResult Collision(string name)
-	{
-		return new LuaRegistrationResult(LuaRegistrationResultKind.Collision,
-			new LuaRegistrationFailure(name, LuaStatus.Ok), LuaRegistrationReleaseOutcome.NotAttempted(), null);
 	}
 
 	private static LuaRegistrationResult Failed(LuaRegistrationResultKind kind, string name, LuaStatus status)
@@ -280,16 +268,11 @@ public static class LuaRegistrationSet
 		entry.Previous?.Release(default);
 	}
 
-	private static void ReleaseEntries(LuaState state, LeaseEntry[] entries, int count)
+	private static void ReleaseReferences(LuaState state, ReadOnlySpan<LeaseEntry> entries)
 	{
-		ReleaseEntries(state, entries, 0, count);
-	}
-
-	private static void ReleaseEntries(LuaState state, LeaseEntry[] entries, int start, int end)
-	{
-		for (int index = start; index < end; index++)
+		foreach (LeaseEntry entry in entries)
 		{
-			ReleaseReferences(state, entries[index]);
+			ReleaseReferences(state, entry);
 		}
 	}
 
@@ -313,24 +296,12 @@ public static class LuaRegistrationSet
 		}
 	}
 
-	internal sealed class LeaseEntry
+	internal sealed class LeaseEntry(LuaRegistrationEntry descriptor, LuaRef? previous)
 	{
-		internal LeaseEntry(string name, LuaRef? previous)
-		{
-			Name = name;
-			Utf8Name = Encoding.UTF8.GetBytes(name);
-			Previous = previous;
-		}
+		// Reuse the immutable name bytes prepared by the registration descriptor.
+		internal string Name => descriptor.Name;
 
-		internal string Name
-		{
-			get;
-		}
-
-		internal byte[] Utf8Name
-		{
-			get;
-		}
+		internal ReadOnlySpan<byte> Utf8Name => descriptor.Utf8Name;
 
 		internal LuaRef? Installed
 		{
@@ -338,10 +309,7 @@ public static class LuaRegistrationSet
 			set;
 		}
 
-		internal LuaRef? Previous
-		{
-			get;
-		}
+		internal LuaRef? Previous { get; } = previous;
 	}
 
 	private sealed class ReleaseAccumulator
@@ -351,7 +319,6 @@ public static class LuaRegistrationSet
 		private int _failureCount;
 		private int _removedCount;
 		private int _replacementCount;
-		private int _residualCount;
 		private int _restoredCount;
 
 		internal ReleaseAccumulator(int count, bool retainFailures)
@@ -365,7 +332,7 @@ public static class LuaRegistrationSet
 			_failures[_failureCount++] = new LuaRegistrationReleaseFailure(entry.Name, status);
 			if (_residual is not null)
 			{
-				_residual[_residualCount++] = entry;
+				_residual[_failureCount - 1] = entry;
 				return;
 			}
 
@@ -394,38 +361,12 @@ public static class LuaRegistrationSet
 
 		internal LuaRegistrationReleaseOutcome CreateOutcome(out LeaseEntry[]? residual)
 		{
-			residual = CopyResidual();
-			LuaRegistrationReleaseFailure[] failures = CopyFailures();
+			residual = _residual is not null && _failureCount > 0 ? _residual[.._failureCount] : null;
 			LuaRegistrationReleaseKind kind = _failureCount == 0
 				? LuaRegistrationReleaseKind.Released
 				: LuaRegistrationReleaseKind.PartiallyReleased;
-			int remainingCount = _residual is null ? _failureCount : _residualCount;
 			return new LuaRegistrationReleaseOutcome(kind, _removedCount, _restoredCount, _replacementCount,
-				remainingCount, failures);
-		}
-
-		private LuaRegistrationReleaseFailure[] CopyFailures()
-		{
-			if (_failureCount == 0)
-			{
-				return Array.Empty<LuaRegistrationReleaseFailure>();
-			}
-
-			LuaRegistrationReleaseFailure[] copy = new LuaRegistrationReleaseFailure[_failureCount];
-			Array.Copy(_failures, copy, _failureCount);
-			return copy;
-		}
-
-		private LeaseEntry[]? CopyResidual()
-		{
-			if (_residualCount == 0)
-			{
-				return null;
-			}
-
-			LeaseEntry[] copy = new LeaseEntry[_residualCount];
-			Array.Copy(_residual!, copy, _residualCount);
-			return copy;
+				_failureCount, _failureCount == 0 ? [] : _failures[.._failureCount]);
 		}
 	}
 }

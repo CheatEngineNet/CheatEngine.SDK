@@ -13,6 +13,7 @@ public sealed class PluginLifecycleAndOwnershipAnalyzerTests
 			"""
 			using CheatEngine.SDK.Annotations.Lifetime;
 			using CheatEngine.SDK.Annotations.Plugin;
+			using CheatEngine.SDK.Hosting.Context;
 			using CheatEngine.SDK.Hosting.Plugin;
 			using System.Threading.Tasks;
 
@@ -49,13 +50,13 @@ public sealed class PluginLifecycleAndOwnershipAnalyzerTests
 			        {|CESDK1001:new EnabledClient()|};
 			    }
 
-			    protected override async void {|CESDK1005:OnEnable|}()
+			    protected override async void {|CESDK1005:OnEnable|}(PluginContext context)
 			    {
 			        await Task.Yield();
 			        EnabledApi.Connect();
 			    }
 
-			    protected override async void {|CESDK1005:OnDisable|}()
+			    protected override async void {|CESDK1005:OnDisable|}(PluginContext context)
 			    {
 			        await Task.Yield();
 			    }

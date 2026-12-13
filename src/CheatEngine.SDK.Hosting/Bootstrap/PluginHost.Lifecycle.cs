@@ -275,15 +275,9 @@ public static unsafe partial class PluginHost // sonda-ignore: cs/unsafe-code
 		{
 			PluginContext context =
 				AttachAndPublishEnableContext(in exports, pluginId, out runtimeAttached, out shutdown);
-			PluginContext? previousCallbackContext = t_lifecycleCallbackInlineContext;
-			t_lifecycleCallbackInlineContext = context;
-			try
+			using (new LifecycleCallbackScope(context))
 			{
-				plugin.OnEnable();
-			}
-			finally
-			{
-				t_lifecycleCallbackInlineContext = previousCallbackContext;
+				plugin.OnEnable(context);
 			}
 
 			CompleteEnable(context, shutdown);
@@ -645,12 +639,12 @@ public static unsafe partial class PluginHost // sonda-ignore: cs/unsafe-code
 
 		if (plugin is not null)
 		{
-			PluginContext? previousCallbackContext = t_lifecycleCallbackInlineContext;
-			t_lifecycleCallbackInlineContext = context;
 			try
 			{
+				// End inline admission before a plugin-provided log sink can observe a callback failure.
+				using LifecycleCallbackScope callback = new(context);
 				// The runtime is still attached, so plugin cleanup can release Lua resources before Detach.
-				plugin.OnDisable();
+				plugin.OnDisable(context);
 			}
 			catch (Exception exception)
 			{
@@ -658,10 +652,24 @@ public static unsafe partial class PluginHost // sonda-ignore: cs/unsafe-code
 					"DisablePlugin: OnDisable threw; cleanup continues and detach determines the final disable result.",
 					exception);
 			}
-			finally
-			{
-				t_lifecycleCallbackInlineContext = previousCallbackContext;
-			}
+		}
+	}
+
+	// Inline main-thread work is permitted during the callback only, including synchronous rollback.
+	// A stack-only scope restores the previous permission even when plugin code throws.
+	private readonly ref struct LifecycleCallbackScope
+	{
+		private readonly PluginContext? _previous;
+
+		public LifecycleCallbackScope(PluginContext context)
+		{
+			_previous = t_lifecycleCallbackInlineContext;
+			t_lifecycleCallbackInlineContext = context;
+		}
+
+		public void Dispose()
+		{
+			t_lifecycleCallbackInlineContext = _previous;
 		}
 	}
 

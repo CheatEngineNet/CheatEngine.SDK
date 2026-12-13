@@ -21,11 +21,11 @@ because the parts are built and packed together.
 
 ## How to use it
 
-1. Create a class library for .NET 11 and add the package. For a .NET 10 host, replace `net11.0` with `net10.0` in the command and output path.
+1. Create a class library for .NET 11. The package command assumes a feed containing SDK 3.0.0. For a .NET 10 host, replace `net11.0` with `net10.0` in the command and output path.
    ```powershell
    dotnet new classlib -n MyPlugin -f net11.0
-   cd MyPlugin
-   dotnet add package CheatEngine.SDK
+   Set-Location MyPlugin
+   dotnet add package CheatEngine.SDK --version 3.0.0
    ```
 2. Add the following to the `PropertyGroup` of `MyPlugin.csproj`, then delete `Class1.cs`:
    ```xml
@@ -40,6 +40,7 @@ because the parts are built and packed together.
    ```csharp
    using CheatEngine.SDK.Annotations.Lua;
    using CheatEngine.SDK.Annotations.Plugin;
+   using CheatEngine.SDK.Hosting.Context;
    using CheatEngine.SDK.Hosting.Plugin;
    using CheatEngine.SDK.Lua.Registration;
    using CheatEngine.SDK.Lua.Runtime;
@@ -51,7 +52,7 @@ because the parts are built and packed together.
    {
        private LuaRegistrationLease? _commands;
 
-       protected override void OnEnable()
+       protected override void OnEnable(PluginContext context)
        {
            using var operation = LuaRuntime.AcquireOperation();
            var registration = Commands.TryRegisterLuaFunctions(operation.State);
@@ -63,7 +64,7 @@ because the parts are built and packed together.
            _commands = registration.Lease;
        }
 
-       protected override void OnDisable() => _commands?.Dispose();
+       protected override void OnDisable(PluginContext context) => _commands?.Dispose();
    }
 
    internal static partial class Commands

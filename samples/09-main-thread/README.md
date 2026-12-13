@@ -90,6 +90,7 @@ using CheatEngine.SDK.Annotations.Plugin;
 using CheatEngine.SDK.Engine.Generated;
 using CheatEngine.SDK.Engine.Values;
 using CheatEngine.SDK.Hosting.Diagnostics;
+using CheatEngine.SDK.Hosting.Context;
 using CheatEngine.SDK.Hosting.Plugin;
 using CheatEngine.SDK.Hosting.Threading;
 using CheatEngine.SDK.Lua.Runtime;
@@ -102,7 +103,7 @@ public sealed class ValueMonitorPlugin : CheatEnginePlugin
     private CancellationTokenSource? _stop;
     private Thread? _worker;
 
-    protected override void OnEnable()
+    protected override void OnEnable(PluginContext context)
     {
         var L = LuaRuntime.AcquireState();
         Functions.RegisterLuaFunctions(L).ThrowIfFailed(L);
@@ -114,7 +115,7 @@ public sealed class ValueMonitorPlugin : CheatEnginePlugin
         _worker.Start();
     }
 
-    protected override void OnDisable()
+    protected override void OnDisable(PluginContext context)
     {
         _stop?.Cancel();
 

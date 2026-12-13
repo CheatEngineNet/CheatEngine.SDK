@@ -71,9 +71,8 @@ called by generated code only.
 
 ## Install and build settings
 
-```powershell
-dotnet add package CheatEngine.SDK --version 1.0.0
-```
+Use the [SDK 3 installation instructions](../../MIGRATION.md#1-pick-a-runtime-and-package) for the callbacks in these examples.
+The [first plugin tutorial](../01-first-plugin/README.md) shows a complete project and a Lua function you can test.
 
 | Setting                            | Default from the package | Meaning                                                                                                                                                                        |
 |------------------------------------|--------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -117,8 +116,8 @@ localized diagnostic, not silently ignored.
 
 | Member        | Kind                                       | Notes                                                                                                                           |
 |---------------|--------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------|
-| `OnEnable()`  | abstract, override as `protected override` | Runs on the captured enable thread with the Lua runtime attached. Register functions, create objects. Throwing fails the enable |
-| `OnDisable()` | abstract, override as `protected override` | Runs on the captured enable thread while the runtime is still usable. Release everything `OnEnable` created                     |
+| `OnEnable(PluginContext context)`  | abstract, override as `protected override` | Runs on the captured enable thread with the Lua runtime attached. Register functions, create objects. Throwing fails the enable |
+| `OnDisable(PluginContext context)` | abstract, override as `protected override` | Runs on the captured enable thread while the runtime is still usable. Release everything `OnEnable` created                     |
 | `Context`     | `protected static`                         | The `PluginContext` of this enable. Throws while the plugin is disabled                                                         |
 
 `PluginContext` holds immutable facts of one enable, and you may read it from any thread.
@@ -416,6 +415,7 @@ using CheatEngine.SDK.Annotations.Plugin;
 using CheatEngine.SDK.Engine.Generated;
 using CheatEngine.SDK.Engine.Values;
 using CheatEngine.SDK.Hosting.Diagnostics;
+using CheatEngine.SDK.Hosting.Context;
 using CheatEngine.SDK.Hosting.Plugin;
 using CheatEngine.SDK.Lua.Runtime;
 
@@ -424,15 +424,15 @@ namespace Skeleton;
 [CheatEnginePlugin("Skeleton")]
 public sealed class SkeletonPlugin : CheatEnginePlugin
 {
-    protected override void OnEnable()
+    protected override void OnEnable(PluginContext context)
     {
-        HostLog.Write(HostLogLevel.Information, $"Enabled as plugin {Context.PluginId}, epoch {Context.Epoch}.");
+        HostLog.Write(HostLogLevel.Information, $"Enabled as plugin {context.PluginId}, epoch {context.Epoch}.");
 
         var status = Api.RegisterLuaFunctions(LuaRuntime.AcquireState());
         if (!status.IsOk) throw new InvalidOperationException($"Lua registration failed: {status}.");
     }
 
-    protected override void OnDisable() => Api.UnregisterLuaFunctions(LuaRuntime.AcquireState());
+    protected override void OnDisable(PluginContext context) => Api.UnregisterLuaFunctions(LuaRuntime.AcquireState());
 }
 
 internal static partial class Api

@@ -33,12 +33,18 @@ A Native AOT library cannot safely follow the host's unload lifecycle.
 
 ## Install
 
+This branch targets **SDK 3.0**. Read the [migration guide](MIGRATION.md) before upgrading.
+Until 3.0 ships, create a [local package](MIGRATION.md#1-pick-a-runtime-and-package) and keep `$feed` in your PowerShell session.
+For the published package, follow the [2.0.2 instructions](https://github.com/CheatEngineNet/CheatEngine.SDK/tree/v2.0.2).
+
 Create an x64 class library. For a .NET 10 host, substitute `net10.0` in the first command.
 
 ```powershell
 dotnet new classlib -n MyPlugin -f net11.0
 Set-Location MyPlugin
-dotnet add package CheatEngine.SDK --version 2.0.2
+$env:NUGET_PACKAGES = Join-Path ([IO.Directory]::CreateTempSubdirectory()).FullName 'packages'
+dotnet add package CheatEngine.SDK --version 3.0.0 --no-restore
+dotnet restore -p:RestoreAdditionalProjectSources=$feed
 ```
 
 Add the following settings inside the existing `PropertyGroup` in `MyPlugin.csproj`.
@@ -60,6 +66,7 @@ Replace `Class1.cs` with the complete example below.
 ```csharp
 using CheatEngine.SDK.Annotations.Lua;
 using CheatEngine.SDK.Annotations.Plugin;
+using CheatEngine.SDK.Hosting.Context;
 using CheatEngine.SDK.Hosting.Plugin;
 using CheatEngine.SDK.Lua.Registration;
 using CheatEngine.SDK.Lua.Runtime;
@@ -71,7 +78,7 @@ public sealed class HelloPlugin : CheatEnginePlugin
 {
     private LuaRegistrationLease? _commands;
 
-    protected override void OnEnable()
+    protected override void OnEnable(PluginContext context)
     {
         using var operation = LuaRuntime.AcquireOperation();
         var registration = Commands.TryRegisterLuaFunctions(operation.State);
@@ -86,7 +93,7 @@ public sealed class HelloPlugin : CheatEnginePlugin
         _commands = registration.Lease;
     }
 
-    protected override void OnDisable()
+    protected override void OnDisable(PluginContext context)
     {
         var cleanup = _commands?.ReleaseWithOutcome();
         _commands = null;
@@ -115,8 +122,8 @@ internal static partial class Commands
 ## API compatibility
 
 Packages built from source contain .NET 11 and .NET 10 assemblies with IntelliSense XML.
-The published 2.0.2 package contains .NET 10 assemblies that a .NET 11 project can also consume.
-Existing plugins can keep their target. This migration adds no deprecation warnings.
+SDK 3 passes the current plugin context directly to both lifecycle callbacks.
+Update both overrides and rebuild. Your plugin can keep its current target framework.
 
 [CESDK7001](analyzers/docs/CESDK7001.md) flags `PointerSize.FromArchitecture`, which remains callable.
 Use `TargetArchitectureObservation.ConfiguredPointerSize` for the configured width or `TargetArchitectureObservation.Bitness` for target bitness.

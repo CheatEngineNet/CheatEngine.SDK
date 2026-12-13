@@ -694,10 +694,7 @@ public static class EngineInspection
 		[NotNullWhen(true)] out string? value)
 	{
 		value = null;
-		if (!TryGetField(state, tableIndex, field))
-		{
-			return false;
-		}
+		PushField(state, tableIndex, field);
 
 		bool read = state.TryReadString(-1, out value);
 		state.Pop(1);
@@ -708,10 +705,7 @@ public static class EngineInspection
 		out string? value)
 	{
 		value = null;
-		if (!TryGetField(state, tableIndex, field))
-		{
-			return false;
-		}
+		PushField(state, tableIndex, field);
 
 		if (state.IsNil(-1))
 		{
@@ -727,10 +721,7 @@ public static class EngineInspection
 	private static bool TryReadAddressField(LuaState state, int tableIndex, ReadOnlySpan<byte> field, out Address value)
 	{
 		value = Address.Zero;
-		if (!TryGetField(state, tableIndex, field))
-		{
-			return false;
-		}
+		PushField(state, tableIndex, field);
 
 		bool read = Address.TryRead(state, -1, out value);
 		state.Pop(1);
@@ -740,10 +731,7 @@ public static class EngineInspection
 	private static bool TryReadBooleanField(LuaState state, int tableIndex, ReadOnlySpan<byte> field, out bool value)
 	{
 		value = false;
-		if (!TryGetField(state, tableIndex, field))
-		{
-			return false;
-		}
+		PushField(state, tableIndex, field);
 
 		bool read = state.TypeOf(-1) == LuaType.Boolean;
 		if (read)
@@ -772,10 +760,7 @@ public static class EngineInspection
 		out MemorySize? value)
 	{
 		value = null;
-		if (!TryGetField(state, tableIndex, field))
-		{
-			return false;
-		}
+		PushField(state, tableIndex, field);
 
 		if (state.IsNil(-1))
 		{
@@ -822,10 +807,7 @@ public static class EngineInspection
 	private static bool TryReadUInt64Field(LuaState state, int tableIndex, ReadOnlySpan<byte> field, out ulong value)
 	{
 		value = 0;
-		if (!TryGetField(state, tableIndex, field))
-		{
-			return false;
-		}
+		PushField(state, tableIndex, field);
 
 		bool read = state.TryReadInteger(-1, out long signed);
 		state.Pop(1);
@@ -848,14 +830,13 @@ public static class EngineInspection
 		};
 	}
 
-	private static bool TryGetField(LuaState state, int tableIndex, ReadOnlySpan<byte> field)
+	private static void PushField(LuaState state, int tableIndex, ReadOnlySpan<byte> field)
 	{
-		if (state.TryGetField(tableIndex, field).IsOk)
+		// The caller handles a missing or malformed value. A failed protected call is a Lua error.
+		if (!state.TryGetField(tableIndex, field).IsOk)
 		{
-			return true;
+			throw new LuaException("A protected inspection table-field lookup failed.");
 		}
-
-		throw new LuaException("A protected inspection table-field lookup failed.");
 	}
 
 	private static void ValidateModuleName(ModuleName moduleName)

@@ -28,10 +28,10 @@ public sealed class CheatEngineSdkLivePlugin : CheatEnginePlugin
 	private static int s_enableCount;
 
 	/// <inheritdoc />
-	protected override void OnEnable()
+	protected override void OnEnable(PluginContext context)
 	{
 		int enableCount = Interlocked.Increment(ref s_enableCount);
-		LogEnableDiagnostics(enableCount);
+		LogEnableDiagnostics(enableCount, context);
 
 		LuaState state = LuaRuntime.AcquireState();
 		LuaStatus registered = LiveFunctions.RegisterLuaFunctions(state);
@@ -44,7 +44,7 @@ public sealed class CheatEngineSdkLivePlugin : CheatEnginePlugin
 	}
 
 	/// <inheritdoc />
-	protected override void OnDisable()
+	protected override void OnDisable(PluginContext context)
 	{
 		LuaState state = LuaRuntime.AcquireState();
 		LuaStatus unregistered = LiveFunctions.UnregisterLuaFunctions(state);
@@ -56,9 +56,8 @@ public sealed class CheatEngineSdkLivePlugin : CheatEnginePlugin
 
 	// Logs, as one entry a person reads in DebugView, what Cheat Engine reported to the host: the two record sizes
 	// PluginHost observed, plus the exports record size and the slot presence that PluginContext reports.
-	private static void LogEnableDiagnostics(int enableCount)
+	private static void LogEnableDiagnostics(int enableCount, PluginContext context)
 	{
-		PluginContext context = Context;
 		string message = string.Create(
 			CultureInfo.InvariantCulture,
 			$"""

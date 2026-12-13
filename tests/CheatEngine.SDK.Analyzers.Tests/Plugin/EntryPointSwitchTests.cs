@@ -19,6 +19,7 @@ public sealed class EntryPointSwitchTests
 	// Two plugin classes, one of them abstract, in a namespace under CESDK: all three rules have something to say.
 	private const string Source = """
 	                              using CheatEngine.SDK.Annotations.Plugin;
+	                              using CheatEngine.SDK.Hosting.Context;
 	                              using CheatEngine.SDK.Hosting.Plugin;
 
 	                              namespace {|#0:CESDK.MyPlugin|}
@@ -32,8 +33,8 @@ public sealed class EntryPointSwitchTests
 	                              [CheatEnginePlugin("Second")]
 	                              public sealed class {|#2:SecondPlugin|} : FirstPlugin
 	                              {
-	                                  protected override void OnEnable() { }
-	                                  protected override void OnDisable() { }
+	                                  protected override void OnEnable(PluginContext context) { }
+	                                  protected override void OnDisable(PluginContext context) { }
 	                              }
 	                              }
 	                              """;

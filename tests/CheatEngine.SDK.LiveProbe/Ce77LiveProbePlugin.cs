@@ -1,5 +1,6 @@
 using System.Globalization;
 
+using CheatEngine.SDK.Hosting.Context;
 using CheatEngine.SDK.Hosting.Diagnostics;
 using CheatEngine.SDK.Hosting.Plugin;
 using CheatEngine.SDK.Lua.Calls;
@@ -19,7 +20,7 @@ namespace LiveProbe;
 internal sealed class Ce77LiveProbePlugin : CheatEnginePlugin
 {
 	/// <inheritdoc />
-	protected override void OnEnable()
+	protected override void OnEnable(PluginContext context)
 	{
 		LuaState state = LuaRuntime.AcquireState();
 		LuaStatus registration = ProbeConsole.RegisterLuaFunctions(state);
@@ -36,7 +37,7 @@ internal sealed class Ce77LiveProbePlugin : CheatEnginePlugin
 	}
 
 	/// <inheritdoc />
-	protected override void OnDisable()
+	protected override void OnDisable(PluginContext context)
 	{
 		LuaState state = LuaRuntime.AcquireState();
 		LuaStatus registration = ProbeConsole.UnregisterLuaFunctions(state);

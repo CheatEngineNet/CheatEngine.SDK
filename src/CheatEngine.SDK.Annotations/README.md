@@ -75,6 +75,7 @@ The project declares no references. The `CheatEngine.SDK` package embeds the ass
 using System;
 using CheatEngine.SDK.Annotations.Lua;
 using CheatEngine.SDK.Annotations.Plugin;
+using CheatEngine.SDK.Hosting.Context;
 using CheatEngine.SDK.Hosting.Plugin;
 using CheatEngine.SDK.Lua.Runtime;
 
@@ -83,13 +84,13 @@ namespace MyPlugin;
 [CheatEnginePlugin("Adder")]
 public sealed class AdderPlugin : CheatEnginePlugin
 {
-    protected override void OnEnable()
+    protected override void OnEnable(PluginContext context)
     {
         var status = Functions.RegisterLuaFunctions(LuaRuntime.AcquireState());
         if (!status.IsOk) throw new InvalidOperationException($"Lua registration failed: {status}.");
     }
 
-    protected override void OnDisable() { }
+    protected override void OnDisable(PluginContext context) { }
 }
 
 internal static partial class Functions

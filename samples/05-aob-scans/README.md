@@ -209,6 +209,7 @@ flowchart LR
 using CheatEngine.SDK.Annotations.Lua;
 using CheatEngine.SDK.Annotations.Plugin;
 using CheatEngine.SDK.Engine.Values;
+using CheatEngine.SDK.Hosting.Context;
 using CheatEngine.SDK.Hosting.Plugin;
 using CheatEngine.SDK.Lua.Runtime;
 
@@ -217,13 +218,13 @@ namespace SignatureTools;
 [CheatEnginePlugin("Signature Tools")]
 public sealed class SignatureToolsPlugin : CheatEnginePlugin
 {
-    protected override void OnEnable()
+    protected override void OnEnable(PluginContext context)
     {
         var status = SignatureFunctions.RegisterLuaFunctions(LuaRuntime.AcquireState());
         if (!status.IsOk) throw new InvalidOperationException($"Lua registration failed: {status}.");
     }
 
-    protected override void OnDisable() => SignatureFunctions.UnregisterLuaFunctions(LuaRuntime.AcquireState());
+    protected override void OnDisable(PluginContext context) => SignatureFunctions.UnregisterLuaFunctions(LuaRuntime.AcquireState());
 }
 
 internal static partial class SignatureFunctions

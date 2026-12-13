@@ -196,6 +196,7 @@ silent while the plugin is disabled, because no Lua state exists then.
 ```csharp
 using CheatEngine.SDK.Annotations.Plugin;
 using CheatEngine.SDK.Hosting.Diagnostics;
+using CheatEngine.SDK.Hosting.Context;
 using CheatEngine.SDK.Hosting.Plugin;
 using CheatEngine.SDK.Lua.Calls;
 
@@ -204,7 +205,7 @@ namespace LogSinks;
 [CheatEnginePlugin("Trainer Log")]
 public sealed class TrainerLogPlugin : CheatEnginePlugin
 {
-    protected override void OnEnable()
+    protected override void OnEnable(PluginContext context)
     {
         var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "TrainerLog");
 
@@ -214,10 +215,10 @@ public sealed class TrainerLogPlugin : CheatEnginePlugin
             new LuaOutputSink());
         HostLog.MinimumLevel = HostLogLevel.Information;
 
-        HostLog.Write(HostLogLevel.Information, $"Trainer Log enabled as plugin {Context.PluginId}.");
+        HostLog.Write(HostLogLevel.Information, $"Trainer Log enabled as plugin {context.PluginId}.");
     }
 
-    protected override void OnDisable()
+    protected override void OnDisable(PluginContext context)
     {
         HostLog.Write(HostLogLevel.Information, "Trainer Log disabled.");
         HostLog.Sink = DebugOutputLogSink.Instance;

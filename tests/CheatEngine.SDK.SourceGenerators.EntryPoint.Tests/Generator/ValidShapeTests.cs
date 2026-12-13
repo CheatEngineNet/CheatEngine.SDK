@@ -8,9 +8,10 @@ namespace CheatEngine.SDK.SourceGenerators.EntryPoint.Tests.Generator;
 /// </summary>
 public sealed class ValidShapeTests(RoslynFixture roslyn) : IClassFixture<RoslynFixture>
 {
-	private const string Usings = "using CheatEngine.SDK.Annotations.Plugin; using CheatEngine.SDK.Hosting.Plugin;\n";
+	private const string Usings =
+		"using CheatEngine.SDK.Annotations.Plugin; using CheatEngine.SDK.Hosting.Context; using CheatEngine.SDK.Hosting.Plugin;\n";
 
-	private const string Members = "protected override void OnEnable() { } protected override void OnDisable() { }";
+	private const string Members = "protected override void OnEnable(PluginContext context) { } protected override void OnDisable(PluginContext context) { }";
 
 	public static TheoryData<string, string> ValidShapes => new()
 	{
@@ -188,6 +189,7 @@ public sealed class ValidShapeTests(RoslynFixture roslyn) : IClassFixture<Roslyn
 	public void Generator_attribute_through_a_using_alias_is_recognised()
 	{
 		GeneratorRun run = roslyn.Run($$"""
+		                                using CheatEngine.SDK.Hosting.Context;
 		                                using Plugin = CheatEngine.SDK.Annotations.Plugin.CheatEnginePluginAttribute;
 
 		                                [Plugin("Aliased")]

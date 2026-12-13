@@ -38,9 +38,10 @@ namespace CheatEngine.SDK.Analyzers.Tests.Plugin;
 /// </remarks>
 public sealed class PluginShapeParityTests
 {
-	private const string Usings = "using CheatEngine.SDK.Annotations.Plugin; using CheatEngine.SDK.Hosting.Plugin;\n";
+	private const string Usings =
+		"using CheatEngine.SDK.Annotations.Plugin; using CheatEngine.SDK.Hosting.Context; using CheatEngine.SDK.Hosting.Plugin;\n";
 
-	private const string Body = "{ protected override void OnEnable() { } protected override void OnDisable() { } }";
+	private const string Body = "{ protected override void OnEnable(PluginContext context) { } protected override void OnDisable(PluginContext context) { } }";
 
 	private static readonly CSharpParseOptions ParseOptions = new(LanguageVersion.CSharp14);
 
@@ -129,8 +130,8 @@ public sealed class PluginShapeParityTests
 
 			    public required int Value { get; init; }
 
-			    protected override void OnEnable() { }
-			    protected override void OnDisable() { }
+			    protected override void OnEnable(PluginContext context) { }
+			    protected override void OnDisable(PluginContext context) { }
 			}
 			""",
 			true);

@@ -13,7 +13,11 @@ under [1.0.0](#100---2026-09-20) before upgrading.
 ### Upgrading a plugin
 
 - **NuGet consumers** can keep their package IDs, namespaces and existing `net10.0` projects. The SDK includes
-  runtime assemblies for both .NET 10 and .NET 11. No public API has been removed or renamed.
+  runtime assemblies for both .NET 10 and .NET 11.
+- **SDK 3.0 breaks source and binary compatibility** for plugins derived from `CheatEnginePlugin`.
+  Add a `PluginContext context` parameter to both `OnEnable` and `OnDisable`, then rebuild your plugin.
+  See the [migration guide](https://github.com/CheatEngineNet/CheatEngine.SDK/blob/main/MIGRATION.md)
+  for before and after examples, including Lua ownership. Client users should upgrade to Client 2.0 together with SDK 3.
 - **New plugins** default to .NET 11 in the examples. Before targeting `net11.0`, check the host's
   `ce.runtimeconfig.json` and the [x64 runtime requirements](https://github.com/CheatEngineNet/CheatEngine.SDK/blob/main/README.md#requirements).
   A host configured for .NET 10 needs a `net10.0` plugin. Changing the host affects every managed plugin it loads.

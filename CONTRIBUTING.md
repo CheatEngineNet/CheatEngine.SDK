@@ -263,7 +263,7 @@ request.
 
 ## Releases
 
-Versions are derived by MinVer from the nearest `v*` tag; the current minimum major/minor line is `2.0`, as configured
+Versions are derived by MinVer from the nearest `v*` tag; the current minimum major/minor line is `3.0`, as configured
 in [`Directory.Build.props`](Directory.Build.props). Pushing a valid `v<major>.<minor>.<patch>` tag (an optional SemVer
 prerelease is allowed) starts the draft-first release workflow. It builds and tests the tag, attests the package
 (provenance and SPDX 2.2 SBOM), and creates a draft release with the package, the SBOM, `SHA256SUMS` and the sigstore

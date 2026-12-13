@@ -24,6 +24,34 @@ public sealed unsafe class DisablePluginTests
 {
 	[Fact]
 	[Trait("Category", "NativeLua")]
+	public void Each_enable_passes_its_own_context_to_both_callbacks_and_signals_shutdown_before_disable()
+	{
+		HostingTest.RequireNativeLua();
+		HostingTest.Reset();
+		using NativeLuaState state = new();
+		using HostSimulator host = new();
+		RecordingPlugin plugin = HostingTest.Enable(host, state);
+		PluginContext first = Assert.IsType<PluginContext>(plugin.ContextInOnEnable);
+
+		Assert.False(first.ShutdownToken.IsCancellationRequested);
+		Assert.True(host.CallDisable().IsTrue);
+		Assert.Same(first, plugin.ContextInOnDisable);
+		Assert.True(plugin.ShutdownObservedInOnDisable);
+		Assert.False(first.IsCurrent);
+
+		ManagedExportedFunctions exports = FakeExports.Create();
+		Assert.True(host.CallEnable(&exports, first.PluginId).IsTrue);
+		PluginContext next = Assert.IsType<PluginContext>(plugin.ContextInOnEnable);
+		Assert.NotSame(first, next);
+		Assert.Same(PluginHost.Context, next);
+		Assert.False(next.ShutdownToken.IsCancellationRequested);
+		Assert.True(host.CallDisable().IsTrue);
+		Assert.Same(next, plugin.ContextInOnDisable);
+		Assert.True(plugin.ShutdownObservedInOnDisable);
+	}
+
+	[Fact]
+	[Trait("Category", "NativeLua")]
 	public void Disable_from_a_non_main_thread_is_refused_without_starting_cleanup()
 	{
 		HostingTest.RequireNativeLua();
@@ -393,6 +421,37 @@ public sealed unsafe class DisablePluginTests
 		Assert.False(LuaRuntime.IsAttached);
 		Assert.Equal(0, LuaApi.lua_gettop(state.L)); // the state is still open and balanced
 		host.Dispose(); // idempotent: the using statement disposes it again
+	}
+
+	[Fact]
+	[Trait("Category", "NativeLua")]
+	public void Logging_an_OnDisable_failure_cannot_dispatch_inline_work_after_the_callback()
+	{
+		HostingTest.RequireNativeLua();
+		CapturingLogSink sink = HostingTest.Reset();
+		using NativeLuaState state = new();
+		using HostSimulator host = new();
+		HostingTest.Enable(host, state);
+		RecordingPlugin.ThrowInOnDisable = true;
+		Exception? dispatchFailure = null;
+		bool executed = false;
+		sink.OnMessage = message =>
+		{
+			if (message.Contains("OnDisable threw", StringComparison.Ordinal))
+			{
+				// HostLog contains sink exceptions. Record the outcome and assert outside the sink.
+				dispatchFailure = Record.Exception(() => MainThread.Invoke(_ =>
+				{
+					executed = true;
+				}, 0));
+			}
+		};
+
+		Assert.True(host.CallDisable().IsTrue);
+
+		Assert.IsType<InvalidOperationException>(dispatchFailure);
+		Assert.False(executed);
+		Assert.False(LuaRuntime.IsAttached);
 	}
 
 	[Fact]

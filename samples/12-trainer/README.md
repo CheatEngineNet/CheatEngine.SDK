@@ -78,6 +78,7 @@ GoldRush/
 ```csharp
 using CheatEngine.SDK.Annotations.Plugin;
 using CheatEngine.SDK.Hosting.Diagnostics;
+using CheatEngine.SDK.Hosting.Context;
 using CheatEngine.SDK.Hosting.Plugin;
 using CheatEngine.SDK.Lua.Runtime;
 
@@ -86,7 +87,7 @@ namespace GoldRush;
 [CheatEnginePlugin("Gold Rush Trainer")]
 public sealed class GoldRushPlugin : CheatEnginePlugin
 {
-    protected override void OnEnable()
+    protected override void OnEnable(PluginContext context)
     {
         var status = Commands.RegisterLuaFunctions(LuaRuntime.AcquireState());
         if (!status.IsOk) throw new InvalidOperationException($"Lua registration failed: {status}.");
@@ -94,7 +95,7 @@ public sealed class GoldRushPlugin : CheatEnginePlugin
         HostLog.Write(HostLogLevel.Information, "Gold Rush is ready. Call gold_attach() in the Lua Engine window.");
     }
 
-    protected override void OnDisable()
+    protected override void OnDisable(PluginContext context)
     {
         Commands.StopGodMode();
         Commands.UnregisterLuaFunctions(LuaRuntime.AcquireState());

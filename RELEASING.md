@@ -228,14 +228,15 @@ failure: CI rebuilds the bridge with its pinned toolset.
 
 On `main`, in one pull request after the release:
 
-1. Raise `MinVerMinimumMajorMinor` in `Directory.Build.props` to the next development line so
-   untagged builds after `v3.0.0` start at `3.1.0-alpha.0.N` with a floor of `3.1`.
+1. Keep `MinVerMinimumMajorMinor` in `Directory.Build.props` at `3.0` while shipping 3.0.x patches from
+   this branch. The package tests reject versions below that floor. Raise it to `3.1` only when this branch
+   will no longer produce 3.0.x releases.
 2. Set `PackageValidationBaselineVersion` in `src/CheatEngine.SDK/CheatEngine.SDK.csproj` to the released version.
 3. Delete `src/CheatEngine.SDK/CompatibilitySuppressions.xml`: the new baseline already contains those changes.
 4. For each shipping library, apply the `*REMOVED*` lines of `PublicAPI.Unshipped.txt` to `PublicAPI.Shipped.txt`, move
    the other lines into `PublicAPI.Shipped.txt` (ordinally sorted), and leave `PublicAPI.Unshipped.txt` with its
    `#nullable enable` header only.
-5. Open a new empty `[Unreleased]` section in `CHANGELOG.md`.
+5. Keep one empty `[Unreleased]` section in `CHANGELOG.md` for the next changes.
 
 ## Re-running a release
 

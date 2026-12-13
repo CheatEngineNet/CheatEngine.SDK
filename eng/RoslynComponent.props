@@ -16,14 +16,8 @@
   <ItemGroup>
     <!-- The host compiler supplies Roslyn, so it is never shipped. NuGet does not resolve analyzer dependencies, so components take no other runtime dependency. -->
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" PrivateAssets="all"/>
+    <!-- The analyzer package adds both AnalyzerReleases.*.md files to AdditionalFiles when present. -->
     <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" PrivateAssets="all"/>
     <PackageReference Include="PolySharp" PrivateAssets="all"/>
-  </ItemGroup>
-
-  <ItemGroup Label="Analyzer release tracking (RS2008)">
-    <AdditionalFiles Include="$(MSBuildProjectDirectory)/AnalyzerReleases.Shipped.md"
-                     Condition="Exists('$(MSBuildProjectDirectory)/AnalyzerReleases.Shipped.md')"/>
-    <AdditionalFiles Include="$(MSBuildProjectDirectory)/AnalyzerReleases.Unshipped.md"
-                     Condition="Exists('$(MSBuildProjectDirectory)/AnalyzerReleases.Unshipped.md')"/>
   </ItemGroup>
 </Project>

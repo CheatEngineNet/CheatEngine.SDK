@@ -23,7 +23,7 @@ public sealed class LuaInteropPrimitiveMatrixDocumentTests
 	private const int MaximumProductionExceptions = 3;
 
 	private const string ManualAnchorPrefix = "https://www.lua.org/manual/5.3/manual.html#";
-	private const string RawApiDirectory = "libs/CheatEngine.SDK.Lua.Interop/Api/";
+	private const string RawApiDirectory = "src/CheatEngine.SDK.Lua.Interop/Api/";
 
 	[Fact]
 	public void Primitive_matrix_has_its_schema_identity()
@@ -254,7 +254,7 @@ public sealed class LuaInteropPrimitiveMatrixDocumentTests
 	private static IEnumerable<string> ProductionSources()
 	{
 		return RepositoryRoot.EnumerateSourceFiles("*.cs")
-			.Where(static file => file.StartsWith("libs/", StringComparison.Ordinal) &&
+			.Where(static file => file.StartsWith("src/", StringComparison.Ordinal) &&
 								  !file.StartsWith(RawApiDirectory, StringComparison.Ordinal))
 			.Order(StringComparer.Ordinal);
 	}

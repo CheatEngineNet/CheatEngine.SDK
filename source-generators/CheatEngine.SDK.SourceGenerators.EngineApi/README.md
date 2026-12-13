@@ -28,7 +28,7 @@ complete declarations, never the body half of a partial method.
 
 ## How it works
 
-`libs/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj` loads the generator as an analyzer and passes the spec as an
+`src/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj` loads the generator as an analyzer and passes the spec as an
 additional file:
 
 ```xml
@@ -168,7 +168,7 @@ A19-23). Three independent checks therefore exist:
 - **Contract**: the parsed spec model (`Parsing/ProductionSpecsTests.cs`, and
   `Reformatting_a_spec_keeps_its_contract_and_call_model`, which reformats a spec and requires an equal contract and
   call model);
-- **Public projection**: `libs/CheatEngine.SDK.Engine/PublicAPI.*.txt`, enforced by the build (RS0016/RS0017);
+- **Public projection**: `src/CheatEngine.SDK.Engine/PublicAPI.*.txt`, enforced by the build (RS0016/RS0017);
 - **Emitted code**: the committed `MemoryScalars` text (`Memory_scalars_output_is_unchanged_by_the_new_grammar`),
   compiled clean and executed against stand-in globals (`EndToEnd/`).
 

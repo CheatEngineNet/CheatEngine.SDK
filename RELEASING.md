@@ -114,7 +114,7 @@ releases were disabled.
     - `### Deployment`: package, native bridge, runtime policy or load-profile changes.
 
    `### Removed` and `### Deprecated` are used as Keep a Changelog defines them. Add a `### Qualification waivers`
-   section when the [qualification gate](#qualification-gate) needs one.
+   section for any open items identified during the [qualification review](#qualification).
 2. **Version line.** The 2.0 line is set by `MinVerMinimumMajorMinor` in `Directory.Build.props` (`2.0`); the exact
    version comes from the `v<major>.<minor>.<patch>` tag.
 3. **API compatibility.** Every pack validates `lib/net10.0` against the published 1.0.0 package, and

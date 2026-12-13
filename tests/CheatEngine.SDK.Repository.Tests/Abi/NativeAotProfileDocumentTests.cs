@@ -13,7 +13,7 @@ namespace CheatEngine.SDK.Repository.Tests.Abi;
 /// </summary>
 public sealed partial class NativeAotProfileDocumentTests
 {
-	private const string ProfilePage = "libs/CheatEngine.SDK.Abi/README.md";
+	private const string ProfilePage = "src/CheatEngine.SDK.Abi/README.md";
 	private const string UnloadRestriction = "https://learn.microsoft.com/dotnet/core/deploying/native-aot/libraries";
 
 	[Fact]
@@ -49,16 +49,16 @@ public sealed partial class NativeAotProfileDocumentTests
 	[Fact]
 	public void NativeExportNames_documentation_carries_the_FreeLibrary_caveat()
 	{
-		string source = Read("libs/CheatEngine.SDK.Abi/Native/NativeExportNames.cs");
+		string source = Read("src/CheatEngine.SDK.Abi/Native/NativeExportNames.cs");
 		string summary = source[..source.IndexOf("public static class NativeExportNames", StringComparison.Ordinal)];
 
 		Assert.Contains("FreeLibrary", summary, StringComparison.Ordinal);
 		Assert.Contains("not a supported CheatEngine.SDK profile", summary, StringComparison.Ordinal);
-		Assert.Contains("libs/CheatEngine.SDK.Abi/README.md", summary, StringComparison.Ordinal);
+		Assert.Contains("src/CheatEngine.SDK.Abi/README.md", summary, StringComparison.Ordinal);
 		Assert.Contains("Not a replacement for the managed bootstrap", summary, StringComparison.Ordinal);
 		Assert.DoesNotContain("the path a Native AOT build of a plugin would take", source, StringComparison.Ordinal);
 		Assert.DoesNotContain("Native (Native AOT) load path only",
-			Read("libs/CheatEngine.SDK.Abi/Native/PluginType.cs"),
+			Read("src/CheatEngine.SDK.Abi/Native/PluginType.cs"),
 			StringComparison.Ordinal);
 	}
 
@@ -70,7 +70,7 @@ public sealed partial class NativeAotProfileDocumentTests
 		Assert.Contains("## Load profiles and limits", readme, StringComparison.Ordinal);
 		Assert.DoesNotContain("## AOT status", readme, StringComparison.Ordinal);
 		Assert.Contains(
-			"https://github.com/CheatEngineNet/CheatEngine.SDK/blob/main/libs/CheatEngine.SDK.Abi/README.md", readme,
+			"https://github.com/CheatEngineNet/CheatEngine.SDK/blob/main/src/CheatEngine.SDK.Abi/README.md", readme,
 			StringComparison.Ordinal);
 		Assert.Contains(UnloadRestriction, readme, StringComparison.Ordinal);
 		Assert.Contains("| NativeAOT plugin DLL | Not supported", readme, StringComparison.Ordinal);

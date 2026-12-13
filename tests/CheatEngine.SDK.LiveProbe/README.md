@@ -53,7 +53,7 @@ containing sensitive paths, or captured process memory in source control.
 
 | File                                                                                | Content                                                                                                                                                                                                             |
 |-------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `CE77LiveProbeBootstrap.cs`                                                         | The hand-written `CESDK.CESDK.CEPluginInitialize(nint, int)`. It records the second integer raw, then forwards to `PluginHost.InitializeManaged`. With `LIVEPROBE_NON_ASCII_NAME` it selects the non-ASCII factory. |
+| `CESDK.cs`                                                                          | The hand-written `CESDK.CESDK.CEPluginInitialize(nint, int)`. It records the second integer raw, then forwards to `PluginHost.InitializeManaged`. With `LIVEPROBE_NON_ASCII_NAME` it selects the non-ASCII factory. |
 | `ProbePluginFactory.cs`, `ProbePluginFactoryNonAscii.cs`                            | The factories. `Create` first evaluates the fault switch. The non-ASCII factory exists only in the `-p:LiveProbeNonAsciiName=true` build.                                                                           |
 | `Ce77LiveProbePlugin.cs`                                                            | `OnEnable` registers the console commands, re-checks the gates and applies the `OnEnable` fault; `OnDisable` unregisters them and applies the `OnDisable` fault.                                                    |
 | `ProbeConsole.cs`, `ProbeHostGlobals.cs`                                            | The `[LuaFunction]` console commands below and the one `[LuaGlobal("getOpenedProcessID")]` binding.                                                                                                                 |
@@ -104,7 +104,7 @@ actually threw. The runner writes and deletes the file in the bundle folder; it 
 defines `LIVEPROBE_NON_ASCII_NAME`, and the bootstrap then registers the name `CheatEngine.SDK Live Probe é 日本` (one
 Latin-1 character and two characters outside code page 1252). It settles, by observation, whether Cheat Engine 7.7
 decodes the name the SDK converts to the process ANSI code page ([
-`AnsiNameBuffer`](../../libs/CheatEngine.SDK.Hosting/Bootstrap/AnsiNameBuffer.cs)). The default build keeps the ASCII
+`AnsiNameBuffer`](../../src/CheatEngine.SDK.Hosting/Bootstrap/AnsiNameBuffer.cs)). The default build keeps the ASCII
 name `CheatEngine.SDK CE 7.7 Live Probe`. The switch writes to the same output folder, so rebuild without it afterwards.
 
 ## Build and load

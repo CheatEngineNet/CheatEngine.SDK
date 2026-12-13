@@ -51,7 +51,7 @@ reviews:
       - name: Native ABI evidence
         mode: warning
         instructions: >-
-          Applies only when the pull request changes files under libs/CheatEngine.SDK.Abi/, native/ or
+          Applies only when the pull request changes files under src/CheatEngine.SDK.Abi/, native/ or
           tests/native-abi-fixture/, or changes a StructLayout, FieldOffset, function-pointer signature,
           UnmanagedCallersOnly or LibraryImport declaration anywhere; otherwise pass. Pass when the description or the
           changed documentation names the upstream Cheat Engine source (file and symbol, pinned to a commit or tested
@@ -63,7 +63,7 @@ reviews:
         mode: warning
         instructions: >-
           Applies only when the pull request changes code that pushes, pops, calls or references values on a Lua stack
-          in libs/CheatEngine.SDK.Lua/, libs/CheatEngine.SDK.Lua.Interop/,
+          in src/CheatEngine.SDK.Lua/, src/CheatEngine.SDK.Lua.Interop/,
           source-generators/CheatEngine.SDK.SourceGenerators.LuaBindings/ or native/cheatengine-sdk-lua-bridge/;
           otherwise pass. Pass when tests assert that the stack top is restored on success and on every touched failure
           path (conversion failure, callback exception, protected-call error) and that registry references and
@@ -72,7 +72,7 @@ reviews:
       - name: Lua concurrency contract
         mode: warning
         instructions: >-
-          Applies only when the pull request changes libs/CheatEngine.SDK.Lua/Runtime/**; otherwise pass. Fail when
+          Applies only when the pull request changes src/CheatEngine.SDK.Lua/Runtime/**; otherwise pass. Fail when
           worker-thread Lua admission is widened, exposed or defaulted to on without staying behind
           `[Experimental("CESDK5001")]`, when a comment or doc claims worker-thread admission is qualified before the
           Q19 C3 and C4 receipts both pass, or when new code assumes the SDK serializes two plugins or two SDK copies
@@ -89,7 +89,7 @@ reviews:
       - name: Public API documentation and changelog
         mode: warning
         instructions: >-
-          Applies when public or protected API in libs/, src/, analyzers/ or source-generators/ is added, removed or
+          Applies when public or protected API in src/, analyzers/ or source-generators/ is added, removed or
           changes signature or behavior, or when an analyzer diagnostic identifier or message changes; otherwise pass.
           Pass when every new public member has XML documentation, the owning project's sibling README.md is updated
           where it documents the contract, CHANGELOG.md has a matching entry under [Unreleased] (removals and behavior
@@ -100,7 +100,7 @@ reviews:
         instructions: >-
           Fail when any project, source file or package reference references CheatEngine.Client, CheatEngine.Mcp or
           their namespaces or packages, when Client-level policy (fluent APIs, dependency-injection registration,
-          application workflows) is added to this SDK, or when a shipping project under src/ or libs/ gains a new
+          application workflows) is added to this SDK, or when a shipping project under src/ gains a new
           PackageReference without a reason stated in the description. Otherwise pass.
       - name: Workflow hygiene
         mode: warning
@@ -120,7 +120,7 @@ reviews:
       - name: Public API and compatibility
         mode: warning
         instructions: >-
-          Applies when the pull request changes public or protected API under libs/ or src/, a PublicAPI.Shipped.txt
+          Applies when the pull request changes public or protected API under src/, a PublicAPI.Shipped.txt
           or PublicAPI.Unshipped.txt file, src/CheatEngine.SDK/CompatibilitySuppressions.xml, or a packages.lock.json
           file; otherwise pass. Pass when every public API change is recorded in the owning library's
           PublicAPI.Unshipped.txt (a changed or removed shipped declaration also gets a *REMOVED* line);
@@ -158,7 +158,7 @@ reviews:
     - '!**/*.nupkg'
     - '!**/*.snupkg'
   path_instructions:
-    - path: 'libs/CheatEngine.SDK.Abi/**'
+    - path: 'src/CheatEngine.SDK.Abi/**'
       instructions: >-
         This is the low-level Cheat Engine ABI boundary. Treat layouts, offsets, packing, signatures, calling
         conventions and marshalling as compatibility contracts. Require x64 fixture evidence and never infer live-host
@@ -168,11 +168,11 @@ reviews:
         Review native bridge changes for exported symbol names, x64 ABI stability, deterministic builds and source
         fingerprints. Do not weaken reproducibility or substitute fixture evidence for interaction with a live Cheat
         Engine process.
-    - path: 'libs/CheatEngine.SDK.Lua/**'
+    - path: 'src/CheatEngine.SDK.Lua/**'
       instructions: >-
         Preserve Lua stack balance, native error boundaries, callback lifetime and explicit ownership. Protected Lua
         operation invariants are enforced by C# contract tests; do not propose restoring retired script-only CI gates.
-    - path: 'libs/CheatEngine.SDK.Lua.Interop/**'
+    - path: 'src/CheatEngine.SDK.Lua.Interop/**'
       instructions: >-
         Preserve generated binding names, P/Invoke shapes, callback lifetime and protected Lua boundary behavior.
         Flag changes that silently alter the public native contract or move Cheat Engine mappings into the Client.

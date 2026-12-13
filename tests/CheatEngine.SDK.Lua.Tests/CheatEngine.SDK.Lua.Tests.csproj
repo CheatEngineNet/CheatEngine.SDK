@@ -5,7 +5,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="../../libs/CheatEngine.SDK.Lua/CheatEngine.SDK.Lua.csproj"/>
+    <ProjectReference Include="../../src/CheatEngine.SDK.Lua/CheatEngine.SDK.Lua.csproj"/>
     <ProjectReference Include="../CheatEngine.SDK.Lua.FailureProbe/CheatEngine.SDK.Lua.FailureProbe.csproj"/>
   </ItemGroup>
 
@@ -21,7 +21,7 @@
 
   <ItemGroup>
     <!-- The failure evidence of every protected operation (Q13); embedded so the test needs no workspace path. -->
-    <EmbeddedResource Include="../../libs/CheatEngine.SDK.Lua.Interop/Protected/protected-operations.json"
+    <EmbeddedResource Include="../../src/CheatEngine.SDK.Lua.Interop/Protected/protected-operations.json"
                       LogicalName="CheatEngine.SDK.Lua.Tests.ProtectedOperations.json"/>
   </ItemGroup>
 

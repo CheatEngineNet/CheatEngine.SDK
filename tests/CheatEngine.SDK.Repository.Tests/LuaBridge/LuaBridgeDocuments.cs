@@ -13,7 +13,7 @@ namespace CheatEngine.SDK.Repository.Tests.LuaBridge;
 /// </summary>
 internal static class LuaBridgeDocuments
 {
-	internal const string CataloguePath = "libs/CheatEngine.SDK.Lua.Interop/Protected/protected-operations.json";
+	internal const string CataloguePath = "src/CheatEngine.SDK.Lua.Interop/Protected/protected-operations.json";
 
 	internal const string MatrixPath =
 		"tests/CheatEngine.SDK.Repository.Tests/LuaBridge/TestData/lua-interop-primitives.json";

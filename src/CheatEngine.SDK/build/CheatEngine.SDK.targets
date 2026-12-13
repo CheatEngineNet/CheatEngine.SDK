@@ -19,7 +19,7 @@
     (with or without NativeLib) therefore gets a warning at build time, before anything is published. An executable
     (Exe or WinExe) is a different artefact and is not warned: publishing an AOT-compatible tool is fine. The warning is
     suppressible with NoWarn (MSBuild demotes it to a message); see
-    https://github.com/CheatEngineNet/CheatEngine.SDK/blob/main/libs/CheatEngine.SDK.Abi/README.md.
+    https://github.com/CheatEngineNet/CheatEngine.SDK/blob/main/src/CheatEngine.SDK.Abi/README.md.
   -->
   <Target Name="CheatEngineSdkWarnNativeAotPluginProfile"
           BeforeTargets="BeforeBuild"

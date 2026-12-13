@@ -14,7 +14,7 @@ namespace CheatEngine.SDK.Repository.Tests.Diagnostics;
 /// </summary>
 /// <remarks>
 ///     This project has no ProjectReference by design, so the attributes are read from the committed sources of
-///     <c>libs/</c> and <c>src/</c> rather than by reflection over built assemblies. Only code is scanned: comments,
+///     <c>src/</c> rather than by reflection over built assemblies. Only code is scanned: comments,
 ///     including XML documentation that quotes an attribute in a <c>&lt;c&gt;</c> element, and string or character
 ///     literals never count as a declaration. An attribute is found alone, inside an attribute list
 ///     (<c>[EditorBrowsable(...), Obsolete(...)]</c>) and after a target specifier (<c>[method: Obsolete(...)]</c>).
@@ -39,7 +39,7 @@ public sealed partial class ApiDiagnosticIdTests
 		IReadOnlyList<ApiDiagnosticId> ids = ScanApiDiagnosticIds();
 
 		Assert.Contains(ids, static id => id is { Kind: ApiDiagnosticKind.Obsolete, Id: "CESDK7001" } &&
-										  string.Equals(id.File, "libs/CheatEngine.SDK.Engine/Runtime/PointerSize.cs",
+										  string.Equals(id.File, "src/CheatEngine.SDK.Engine/Runtime/PointerSize.cs",
 											  StringComparison.Ordinal));
 	}
 
@@ -240,8 +240,7 @@ public sealed partial class ApiDiagnosticIdTests
 		List<ApiDiagnosticId> ids = [];
 		foreach (string file in RepositoryRoot.EnumerateSourceFiles("*.cs"))
 		{
-			if (!file.StartsWith("libs/", StringComparison.Ordinal) &&
-				!file.StartsWith("src/", StringComparison.Ordinal))
+			if (!file.StartsWith("src/", StringComparison.Ordinal))
 			{
 				continue;
 			}

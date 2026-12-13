@@ -14,15 +14,14 @@ public sealed class CatalogDiagnosticsTests
 	{
 		string text = CatalogSources.ReverseOpcodeOrder.Replace("0x0000000000000401", "0x0000000000000001",
 			StringComparison.Ordinal);
-		const string Path = "libs/CheatEngine.SDK.Lua.Interop/Protected/protected-operations.json";
-		GeneratorRun run = RoslynFixture.Run(Path, text);
+		GeneratorRun run = RoslynFixture.Run(CatalogSources.OperationsPath, text);
 
 		Assert.Empty(run.GeneratedSources);
 		Diagnostic diagnostic = Assert.Single(run.GeneratorDiagnostics);
 		Assert.Equal("CESDK4001", diagnostic.Id);
 		Assert.Equal(LocationKind.ExternalFile, diagnostic.Location.Kind);
 		FileLinePositionSpan lineSpan = diagnostic.Location.GetLineSpan();
-		Assert.Equal(Path, lineSpan.Path);
+		Assert.Equal(CatalogSources.OperationsPath, lineSpan.Path);
 		Assert.Equal(7, lineSpan.StartLinePosition.Line);
 		Assert.Contains("operationBitmap", diagnostic.GetMessage(CultureInfo.InvariantCulture),
 			StringComparison.Ordinal);
@@ -35,7 +34,7 @@ public sealed class CatalogDiagnosticsTests
 			.Replace("\"opcode\": 10", "\"opcode\": 0", StringComparison.Ordinal)
 			.Replace("0x0000000000000401", "0x0000000000000001", StringComparison.Ordinal);
 		GeneratorRun run =
-			RoslynFixture.Run("libs/CheatEngine.SDK.Lua.Interop/Protected/protected-operations.json", text);
+			RoslynFixture.Run(CatalogSources.OperationsPath, text);
 
 		Assert.Empty(run.GeneratedSources);
 		Assert.Equal(2, run.GeneratorDiagnostics.Length);
@@ -91,29 +90,27 @@ public sealed class CatalogDiagnosticsTests
 	[Fact]
 	public void Malformed_json_reports_the_additional_file_and_emits_nothing()
 	{
-		const string Path = "libs/CheatEngine.SDK.Lua.Interop/Protected/protected-operations.json";
-		GeneratorRun run = RoslynFixture.Run(Path, "{ \"schemaVersion\":");
+		GeneratorRun run = RoslynFixture.Run(CatalogSources.OperationsPath, "{ \"schemaVersion\":");
 
 		Assert.Empty(run.GeneratedSources);
 		Diagnostic diagnostic = Assert.Single(run.GeneratorDiagnostics);
 		Assert.Equal("CESDK4001", diagnostic.Id);
 		Assert.Equal(LocationKind.ExternalFile, diagnostic.Location.Kind);
-		Assert.Equal(Path, diagnostic.Location.GetLineSpan().Path);
+		Assert.Equal(CatalogSources.OperationsPath, diagnostic.Location.GetLineSpan().Path);
 	}
 
 	[Fact]
 	public void A_duplicate_json_property_reports_the_second_property_and_emits_nothing()
 	{
-		const string Path = "libs/CheatEngine.SDK.Lua.Interop/Protected/protected-operations.json";
 		const string Text = "{\n  \"schemaVersion\": 1,\n  \"schemaVersion\": 1\n}";
-		GeneratorRun run = RoslynFixture.Run(Path, Text);
+		GeneratorRun run = RoslynFixture.Run(CatalogSources.OperationsPath, Text);
 
 		Assert.Empty(run.GeneratedSources);
 		Diagnostic diagnostic = Assert.Single(run.GeneratorDiagnostics);
 		Assert.Equal("CESDK4001", diagnostic.Id);
 		Assert.Equal(LocationKind.ExternalFile, diagnostic.Location.Kind);
 		FileLinePositionSpan lineSpan = diagnostic.Location.GetLineSpan();
-		Assert.Equal(Path, lineSpan.Path);
+		Assert.Equal(CatalogSources.OperationsPath, lineSpan.Path);
 		Assert.Equal(2, lineSpan.StartLinePosition.Line);
 		Assert.Equal(2, lineSpan.StartLinePosition.Character);
 		Assert.Contains("duplicated", diagnostic.GetMessage(CultureInfo.InvariantCulture), StringComparison.Ordinal);

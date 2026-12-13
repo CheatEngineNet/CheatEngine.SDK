@@ -127,7 +127,7 @@ public sealed class NativeFailureProcessTests
 	}
 
 	/// <summary>
-	///     Data-driven from <c>libs/CheatEngine.SDK.Lua.Interop/Protected/protected-operations.json</c>: every operation that
+	///     Data-driven from <c>src/CheatEngine.SDK.Lua.Interop/Protected/protected-operations.json</c>: every operation that
 	///     can raise names its
 	///     failure evidence, and every probe marker it names is printed by one run of the failure probe. The probe prints a
 	///     marker only after the failure returned a status and the Lua stack was restored, so a missing marker is a

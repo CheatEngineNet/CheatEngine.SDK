@@ -17,10 +17,10 @@
 
   <!-- Direct references to the libs, not to src/CheatEngine.SDK: it embeds them with PrivateAssets=all, so their types do not flow through it (CS0234). -->
   <ItemGroup>
-    <ProjectReference Include="../../libs/CheatEngine.SDK.Annotations/CheatEngine.SDK.Annotations.csproj"/>
-    <ProjectReference Include="../../libs/CheatEngine.SDK.Lua.Interop/CheatEngine.SDK.Lua.Interop.csproj"/>
-    <ProjectReference Include="../../libs/CheatEngine.SDK.Lua/CheatEngine.SDK.Lua.csproj"/>
-    <ProjectReference Include="../../libs/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj"/>
+    <ProjectReference Include="../../src/CheatEngine.SDK.Annotations/CheatEngine.SDK.Annotations.csproj"/>
+    <ProjectReference Include="../../src/CheatEngine.SDK.Lua.Interop/CheatEngine.SDK.Lua.Interop.csproj"/>
+    <ProjectReference Include="../../src/CheatEngine.SDK.Lua/CheatEngine.SDK.Lua.csproj"/>
+    <ProjectReference Include="../../src/CheatEngine.SDK.Engine/CheatEngine.SDK.Engine.csproj"/>
     <!-- A normal runtime reference, deliberately distinct from the analyzer reference used to generate BenchGlobals. -->
     <ProjectReference Include="../../source-generators/CheatEngine.SDK.SourceGenerators.EngineApi/CheatEngine.SDK.SourceGenerators.EngineApi.csproj"/>
   </ItemGroup>

@@ -189,6 +189,9 @@ public sealed partial class WorkflowContractTests
 		string prepare = WorkflowFile.Scalar(analyze.Step("Prepare the comparison"), "run") ?? "";
 		Assert.Contains("git show", prepare, StringComparison.Ordinal);
 		Assert.Contains("git worktree add", prepare, StringComparison.Ordinal);
+		Assert.Contains("git merge-base HEAD", prepare, StringComparison.Ordinal);
+		Assert.Contains("git diff --exit-code --name-only --find-renames=100% --diff-filter=r", prepare, StringComparison.Ordinal);
+		Assert.Contains("git diff --quiet HEAD \"$scan_commit\"", prepare, StringComparison.Ordinal);
 		string scan = WorkflowFile.Scalar(analyze.Step("Scan and enforce the quality gate"), "run") ?? "";
 		Assert.Contains("--sandbox require", scan, StringComparison.Ordinal);
 		Assert.Contains("--new-code", scan, StringComparison.Ordinal);

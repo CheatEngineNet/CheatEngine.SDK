@@ -16,7 +16,7 @@ a missing probe export, or any unexpected extra export.
 The CI `aot` job publishes the probe and runs the harness, but before this project its PE reader and its refusal rules
 had no unit test and the job checked exit codes only. A harness that accepted anything would look exactly like a harness
 that works. A NativeAOT publish that succeeds is never a Cheat Engine load success; see the
-[NativeAOT profile](../../libs/CheatEngine.SDK.Abi/README.md).
+[NativeAOT profile](../../src/CheatEngine.SDK.Abi/README.md).
 
 ## How it works
 

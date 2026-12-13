@@ -9,9 +9,9 @@
 // `sizeof(...)` of the managed records by CheatEngine.SDK.Hosting.Tests (see the "Emulator_abi_header_declares_the_
 // managed_record_sizes" test).
 //
-//   CheatEngine.SDK.Abi.Managed.PluginInitRecord        (libs/CheatEngine.SDK.Abi/Managed/PluginInitRecord.cs)
-//   CheatEngine.SDK.Abi.Managed.ManagedExportedFunctions (libs/CheatEngine.SDK.Abi/Managed/ManagedExportedFunctions.cs)
-//   CheatEngine.SDK.Abi.PluginVersion                    (libs/CheatEngine.SDK.Abi/PluginVersion.cs)
+//   CheatEngine.SDK.Abi.Managed.PluginInitRecord        (src/CheatEngine.SDK.Abi/Managed/PluginInitRecord.cs)
+//   CheatEngine.SDK.Abi.Managed.ManagedExportedFunctions (src/CheatEngine.SDK.Abi/Managed/ManagedExportedFunctions.cs)
+//   CheatEngine.SDK.Abi.PluginVersion                    (src/CheatEngine.SDK.Abi/PluginVersion.cs)
 
 #pragma once
 
@@ -29,7 +29,7 @@ typedef uint8_t CeBool8;
 
 #define CE_STDCALL __stdcall
 
-// PluginVersion (libs/CheatEngine.SDK.Abi/PluginVersion.cs): natural alignment, 16 bytes.
+// PluginVersion (src/CheatEngine.SDK.Abi/PluginVersion.cs): natural alignment, 16 bytes.
 #pragma pack(push, 8)
 typedef struct CePluginVersion
 {
@@ -56,7 +56,7 @@ typedef CeBool8(CE_STDCALL* CeCheckSynchronizeFn)(int32_t);
 // `CESDK.CESDK.CEPluginInitialize(IntPtr, int)` bootstrap method.
 typedef int32_t(__stdcall* CeComponentEntryPointFn)(void*, int32_t);
 
-// PluginInitRecord (libs/CheatEngine.SDK.Abi/Managed/PluginInitRecord.cs): the managed plugin's bootstrap writes this,
+// PluginInitRecord (src/CheatEngine.SDK.Abi/Managed/PluginInitRecord.cs): the managed plugin's bootstrap writes this,
 // byte-packed, 36 bytes, no tail padding. Every field here is directly callable/usable, unlike the fixture's own
 // deliberately generic ABI contract header, because this emulator calls through every one of them.
 #pragma pack(push, 1)
@@ -70,7 +70,7 @@ typedef struct CePluginInitRecord
 } CePluginInitRecord;
 #pragma pack(pop)
 
-// ManagedExportedFunctions (libs/CheatEngine.SDK.Abi/Managed/ManagedExportedFunctions.cs): the emulator (host)
+// ManagedExportedFunctions (src/CheatEngine.SDK.Abi/Managed/ManagedExportedFunctions.cs): the emulator (host)
 // fills this in and hands it to EnablePlugin. Natural alignment, 48 bytes. `LuaRegister` stays `void*`: the managed
 // side declares it untyped on purpose ("do not call"), so this mirror keeps it untyped too.
 #pragma pack(push, 8)

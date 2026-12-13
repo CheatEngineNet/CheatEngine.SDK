@@ -12,7 +12,7 @@ namespace CheatEngine.SDK.Repository.Tests.HostContract;
 public sealed class ConcurrencyContractDocumentationTests
 {
 	// This test's own source quotes the banned phrases verbatim (as the pattern it looks for and in this remark), so
-	// it is excluded from its own scan; every other file under libs/ and tests/ is still checked.
+	// it is excluded from its own scan; every other file under src/ and tests/ is still checked.
 	private const string SelfPath =
 		"tests/CheatEngine.SDK.Repository.Tests/HostContract/ConcurrencyContractDocumentationTests.cs";
 
@@ -26,7 +26,7 @@ public sealed class ConcurrencyContractDocumentationTests
 		List<string> offenders = [];
 		foreach (string relative in RepositoryRoot.EnumerateSourceFiles("*.cs")
 					 .Concat(RepositoryRoot.EnumerateSourceFiles("*.md"))
-					 .Where(static path => (path.StartsWith("libs/", StringComparison.Ordinal)
+					 .Where(static path => (path.StartsWith("src/", StringComparison.Ordinal)
 											|| path.StartsWith("tests/", StringComparison.Ordinal))
 										   && !string.Equals(path, SelfPath, StringComparison.Ordinal))
 					 .Distinct(StringComparer.Ordinal)
@@ -48,7 +48,7 @@ public sealed class ConcurrencyContractDocumentationTests
 	public void Hosting_readme_publishes_the_ADR_07_concurrency_contract()
 	{
 		string readme =
-			File.ReadAllText(Path.Combine(RepositoryRoot.Path, "libs", "CheatEngine.SDK.Hosting", "README.md"));
+			File.ReadAllText(Path.Combine(RepositoryRoot.Path, "src", "CheatEngine.SDK.Hosting", "README.md"));
 		Assert.Contains("Threading and Lua concurrency contract (ADR-07)", readme, StringComparison.Ordinal);
 		int sectionStart = readme.IndexOf("Threading and Lua concurrency contract (ADR-07)", StringComparison.Ordinal);
 		string section = readme[sectionStart..];
@@ -63,7 +63,7 @@ public sealed class ConcurrencyContractDocumentationTests
 	[Fact]
 	public void Lua_readme_states_that_admission_is_not_a_heap_lock()
 	{
-		string readme = File.ReadAllText(Path.Combine(RepositoryRoot.Path, "libs", "CheatEngine.SDK.Lua", "README.md"));
+		string readme = File.ReadAllText(Path.Combine(RepositoryRoot.Path, "src", "CheatEngine.SDK.Lua", "README.md"));
 		Assert.Contains("not", readme, StringComparison.Ordinal);
 		Assert.True(
 			readme.Contains("not a process-wide Lua mutex", StringComparison.Ordinal)

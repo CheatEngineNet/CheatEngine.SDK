@@ -15,7 +15,7 @@ it being called.
 
 A NativeAOT plugin DLL is not a supported CheatEngine.SDK profile: Cheat Engine unloads plugins with `FreeLibrary`,
 which .NET does not support for NativeAOT libraries (see the
-[NativeAOT plugin profile](../../libs/CheatEngine.SDK.Abi/README.md#nativeaot-plugin-profile-f02)). The CI `aot` job
+[NativeAOT plugin profile](../../src/CheatEngine.SDK.Abi/README.md#nativeaot-plugin-profile-f02)). The CI `aot` job
 still publishes the probe, so that a publish regression or an unexpected export is seen. Before this harness checked
 the surface exactly, it would also have accepted a DLL with a classic `CEPlugin_*` entry point.
 

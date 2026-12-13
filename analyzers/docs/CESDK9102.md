@@ -34,7 +34,7 @@ of that for the better and produces an artefact Cheat Engine cannot unload.
 
 "The shipping libraries are AOT-compatible" is a statement about trimming and AOT analysis of the libraries, verified by
 a probe executable; it is not a promise that a NativeAOT plugin DLL can be loaded or removed. See the
-[NativeAOT plugin profile](../../libs/CheatEngine.SDK.Abi/README.md) page.
+[NativeAOT plugin profile](../../src/CheatEngine.SDK.Abi/README.md) page.
 
 ## What is checked
 

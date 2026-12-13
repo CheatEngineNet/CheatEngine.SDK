@@ -2,6 +2,7 @@ using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Runtime.CompilerServices;
+using System.Text;
 
 using CheatEngine.SDK.Annotations.Lua;
 using CheatEngine.SDK.Lua.Marshalling;
@@ -223,7 +224,7 @@ public readonly struct Address :
 	/// </returns>
 	public static bool TryParse(ReadOnlySpan<byte> utf8, out Address address)
 	{
-		ReadOnlySpan<byte> digits = TrimAsciiWhitespace(utf8);
+		ReadOnlySpan<byte> digits = utf8[Ascii.Trim(utf8)];
 		if (digits.Length >= 2 && digits[0] == (byte) '0' && (digits[1] | 0x20) == (byte) 'x')
 		{
 			digits = digits[2..];
@@ -239,13 +240,11 @@ public readonly struct Address :
 		foreach (byte b in digits)
 		{
 			int digit = HexDigitValue(b);
-			if (digit < 0 || value >> 60 != 0)
+			if (!TryAppendHexDigit(ref value, digit))
 			{
 				address = default;
 				return false;
 			}
-
-			value = (value << 4) | (uint) digit;
 		}
 
 		address = new Address(value);
@@ -261,7 +260,7 @@ public readonly struct Address :
 	/// <returns><see langword="false" /> when the text is not a hexadecimal address.</returns>
 	public static bool TryParse(ReadOnlySpan<char> text, out Address address)
 	{
-		ReadOnlySpan<char> digits = TrimAsciiWhitespace(text);
+		ReadOnlySpan<char> digits = text[Ascii.Trim(text)];
 		if (digits.Length >= 2 && digits[0] == '0' && (digits[1] | 0x20) == 'x')
 		{
 			digits = digits[2..];
@@ -277,13 +276,11 @@ public readonly struct Address :
 		foreach (char c in digits)
 		{
 			int digit = c <= 0x7F ? HexDigitValue((byte) c) : -1;
-			if (digit < 0 || value >> 60 != 0)
+			if (!TryAppendHexDigit(ref value, digit))
 			{
 				address = default;
 				return false;
 			}
-
-			value = (value << 4) | (uint) digit;
 		}
 
 		address = new Address(value);
@@ -513,44 +510,15 @@ public readonly struct Address :
 		return format;
 	}
 
-	private static ReadOnlySpan<byte> TrimAsciiWhitespace(ReadOnlySpan<byte> utf8)
+	private static bool TryAppendHexDigit(ref ulong value, int digit)
 	{
-		int start = 0;
-		int end = utf8.Length;
-		while (start < end && IsAsciiWhitespace(utf8[start]))
+		if (digit < 0 || value >> 60 != 0)
 		{
-			start++;
+			return false;
 		}
 
-		while (end > start && IsAsciiWhitespace(utf8[end - 1]))
-		{
-			end--;
-		}
-
-		return utf8[start..end];
-	}
-
-	// Same rule as the UTF-8 form: ASCII whitespace only, so that both forms accept exactly the same text.
-	private static ReadOnlySpan<char> TrimAsciiWhitespace(ReadOnlySpan<char> text)
-	{
-		int start = 0;
-		int end = text.Length;
-		while (start < end && text[start] <= 0x7F && IsAsciiWhitespace((byte) text[start]))
-		{
-			start++;
-		}
-
-		while (end > start && text[end - 1] <= 0x7F && IsAsciiWhitespace((byte) text[end - 1]))
-		{
-			end--;
-		}
-
-		return text[start..end];
-	}
-
-	private static bool IsAsciiWhitespace(byte b)
-	{
-		return b is (byte) ' ' or (byte) '\t' or (byte) '\n' or (byte) '\r' or (byte) '\f' or (byte) '\v';
+		value = (value << 4) | (uint) digit;
+		return true;
 	}
 
 	private static int HexDigitValue(byte b)

@@ -11,7 +11,7 @@ The generator turns each `[LuaFunction("name")]` static method into a function t
 `[LuaGlobal("name")]` static partial method into a typed call of a Cheat Engine Lua global, and each
 `[LuaClass("name")] readonly partial struct` into a borrowed `CEObject` handle with generated
 `[LuaMethod]`/`[LuaProperty]` members. The emitted code uses only the public APIs of
-[`CheatEngine.SDK.Lua`](../../libs/CheatEngine.SDK.Lua/README.md) and `CheatEngine.SDK.Engine.Objects`.
+[`CheatEngine.SDK.Lua`](../../src/CheatEngine.SDK.Lua/README.md) and `CheatEngine.SDK.Engine.Objects`.
 
 ## Why it exists
 
@@ -144,7 +144,7 @@ helper, as above. That keeps the public `int` API from receiving an unsigned val
 - `LuaOptional<T>` is not supported on `[LuaMethod]` and `[LuaProperty]` members yet ([
   `CESDK2013`](../../analyzers/docs/CESDK2013.md)), nor with `ReadOnlySpan<byte>`.
 - Integer, 64-bit and address values never pass through a `double`: a float at or above 2^53 is refused, not rounded
-  (see the marshaller policy of [`CheatEngine.SDK.Lua`](../../libs/CheatEngine.SDK.Lua/README.md)).
+  (see the marshaller policy of [`CheatEngine.SDK.Lua`](../../src/CheatEngine.SDK.Lua/README.md)).
 - There are no table or object results: a table where a scalar is declared is `InvalidResult`.
 - A `[LuaClass]` declaration is a non-generic `readonly partial struct`, including partial enclosing types. It is a
   borrowed handle only: the generated type implements `ICEObject<T>` and `ILuaMarshaller<T>` around `CEObject`.

@@ -7,7 +7,7 @@ namespace CheatEngine.SDK.Repository.Tests.ApiGates;
 
 /// <summary>
 ///     Every <c>[Experimental("CESDKxxxx")]</c> and <c>[Obsolete(DiagnosticId = "CESDKxxxx")]</c> declared by shipping
-///     source (<c>libs/</c>, <c>src/</c>) is a public diagnostic without an analyzer descriptor: the compiler reports it.
+///     source (<c>src/</c>) is a public diagnostic without an analyzer descriptor: the compiler reports it.
 ///     Like an analyzer rule it needs a help link and a page (shared contracts section 3.2): the attribute uses the
 ///     repository's <c>UrlFormat</c>, <c>analyzers/docs/&lt;id&gt;.md</c> exists and starts with the id, and the
 ///     diagnostics index lists it. Experimental gates use the <c>CESDK5xxx</c> range.
@@ -30,7 +30,7 @@ public sealed class ApiGateDiagnosticTests
 		"https://github.com/CheatEngineNet/CheatEngine.SDK/blob/main/analyzers/docs/{0}.md";
 
 	/// <summary>
-	///     The shipping assemblies (<c>libs/</c> + <c>src/CheatEngine.SDK</c> itself), loaded once per test process from
+	///     The shipping assemblies (<c>src/</c> + <c>src/CheatEngine.SDK</c> itself), loaded once per test process from
 	///     the current configuration's build output. The configuration is read from this test module's own output
 	///     directory name (<c>artifacts/bin/CheatEngine.SDK.Repository.Tests/&lt;configuration&gt;</c>), never
 	///     hard-coded, so the same test scans whichever leg (Debug or Release) built it.

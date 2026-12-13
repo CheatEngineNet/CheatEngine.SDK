@@ -17,10 +17,10 @@ namespace CheatEngine.SDK.Analyzers.Tests.Architecture;
 public sealed class LuaDirectApiBoundaryGuardTests
 {
 	private const string LuaApiQualifiedName = "CheatEngine.SDK.Lua.Interop.Api.LuaApi";
-	private const string CataloguePath = "libs/CheatEngine.SDK.Lua.Interop/Protected/protected-operations.json";
-	private const string LibrariesPath = "libs";
-	private const string RawApiPath = "libs/CheatEngine.SDK.Lua.Interop/Api/";
-	private const string LightCFunctionFastPathSourcePath = "libs/CheatEngine.SDK.Lua/State/LuaState.Callbacks.cs";
+	private const string CataloguePath = "src/CheatEngine.SDK.Lua.Interop/Protected/protected-operations.json";
+	private const string LibrariesPath = "src";
+	private const string RawApiPath = "src/CheatEngine.SDK.Lua.Interop/Api/";
+	private const string LightCFunctionFastPathSourcePath = "src/CheatEngine.SDK.Lua/State/LuaState.Callbacks.cs";
 
 	[Fact]
 	public void Production_layers_route_catalogued_risky_LuaApi_operations_through_the_native_boundary()

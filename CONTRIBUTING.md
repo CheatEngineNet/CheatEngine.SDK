@@ -92,6 +92,12 @@ JSON report, including analyzer warnings. `sonda.toml` defines the scan scope an
 base commit's policy once it contains the configuration. Tests stay in the scan, while coverage measures product
 source and generators.
 
+Sonda 0.4.1 matches files by path. CI follows C# renames detected by Git at 90% similarity or above within
+one directory or from `libs/` to `src/` with the rest of the path unchanged. In the runner's temporary comparison,
+the original base content appears under the new path. Git checks that the base differs only by exact renames
+and that the scanned tree is identical to the checkout. All edits, new files, coverage rules and thresholds
+still apply. Neither temporary commit is pushed.
+
 For a local survey, install the version pinned in `.github/workflows/sonda.yml` using the
 [Sonda release instructions](https://github.com/lvaoliveira/sonda/blob/v0.4.1/docs/install.md) and run
 `sonda scan . --new-code none --no-gate`. For upgrades, update the version and Linux asset SHA-256 together and
@@ -140,7 +146,7 @@ required.
 exception: the worker-side half of `MainThread.Invoke`'s `synchronize` hand-off. Admitting arbitrary worker threads is
 an explicit, `[Experimental("CESDK5001")]` opt-in (`LuaRuntime.AdmitWorkerThreads()`), held unqualified until Q19
 passes at both C3 (local qualification) and C4 (two-copy qualification) — see
-[`libs/CheatEngine.SDK.Hosting/README.md`](libs/CheatEngine.SDK.Hosting/README.md) for the full contract text and
+[`src/CheatEngine.SDK.Hosting/README.md`](src/CheatEngine.SDK.Hosting/README.md) for the full contract text and
 [`analyzers/docs/CESDK5001.md`](analyzers/docs/CESDK5001.md) for the diagnostic. An external `resetLuaState()` call the
 SDK was not told about is detected deterministically and refuses old owners; there is no public SDK reset API.
 
@@ -165,7 +171,7 @@ rules and their fixes.
 
 ## Public API and compatibility
 
-- The six shipping libraries under `libs/` track their public API in `PublicAPI.Shipped.txt`, the surface of the
+- The six shipping libraries under `src/` track their public API in `PublicAPI.Shipped.txt`, the surface of the
   published 1.0.0 package, and `PublicAPI.Unshipped.txt`, the delta. A public API change updates
   `PublicAPI.Unshipped.txt` in the same commit (RS0016 and RS0017 fail the build otherwise). `PublicAPI.Shipped.txt`
   changes only at a release.

@@ -8,7 +8,7 @@ using CheatEngine.SDK.Repository.Tests.SourceScanning;
 namespace CheatEngine.SDK.Repository.Tests.LuaBridge;
 
 /// <summary>
-///     <c>libs/CheatEngine.SDK.Lua.Interop/Protected/protected-operations.json</c>, the catalogue of the C11 Lua
+///     <c>src/CheatEngine.SDK.Lua.Interop/Protected/protected-operations.json</c>, the catalogue of the C11 Lua
 ///     protection bridge: every rule of the retired <c>Test-ProtectedOperationCatalog.ps1</c> that still applies
 ///     (uniqueness, derived bitmap, native enum and switch, direct-call policy — the schema-file part of that script
 ///     is gone with it, since the repository keeps no JSON Schema infrastructure) plus the failure evidence of every
@@ -193,7 +193,7 @@ public sealed partial class ProtectedOperationCatalogTests
 		string[] documents =
 		[
 			LuaBridgeDocuments.CataloguePath, LuaBridgeDocuments.MatrixPath, LuaBridgeDocuments.FailureProbePath,
-			"native/cheatengine-sdk-lua-bridge/README.md", "libs/CheatEngine.SDK.Lua.Interop/README.md",
+			"native/cheatengine-sdk-lua-bridge/README.md", "src/CheatEngine.SDK.Lua.Interop/README.md",
 			"analyzers/docs/internal-lua-direct-api-boundary.md"
 		];
 
@@ -211,7 +211,7 @@ public sealed partial class ProtectedOperationCatalogTests
 				StringComparison.Ordinal));
 		Assert.Contains("Q23", pusher.GetProperty("provenance")[0].GetProperty("verification").GetString(),
 			StringComparison.Ordinal);
-		Assert.Contains("Q23", RepositoryDocument.ReadNormalizedText("libs/CheatEngine.SDK.Lua.Interop/README.md"),
+		Assert.Contains("Q23", RepositoryDocument.ReadNormalizedText("src/CheatEngine.SDK.Lua.Interop/README.md"),
 			StringComparison.Ordinal);
 	}
 

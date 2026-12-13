@@ -212,6 +212,7 @@ CheatEngine.SDK.Engine.Assembly.InstructionAssembly.Target.get -> CheatEngine.SD
 CheatEngine.SDK.Engine.Assembly.InstructionAssembly.Target.init -> void
 CheatEngine.SDK.Engine.Assembly.InstructionAssembly.Written.get -> int
 CheatEngine.SDK.Engine.Assembly.InstructionAssembly.Written.init -> void
+CheatEngine.SDK.Engine.Assembly.InstructionComments
 CheatEngine.SDK.Engine.Assembly.InstructionDisassembler
 CheatEngine.SDK.Engine.Assembly.InstructionDisassembly
 CheatEngine.SDK.Engine.Assembly.InstructionDisassembly.Address.get -> CheatEngine.SDK.Engine.Values.Address
@@ -269,6 +270,7 @@ CheatEngine.SDK.Engine.Errors.EngineTargetIdentityException.EngineTargetIdentity
 CheatEngine.SDK.Engine.Errors.EngineTargetIdentityException.Operation.get -> string!
 CheatEngine.SDK.Engine.Generated.RuntimeCapabilityProbes
 CheatEngine.SDK.Engine.Inspection.AddressResolutionOptions.AddressResolutionOptions(bool Shallow = false) -> void
+CheatEngine.SDK.Engine.Inspection.HostDiagnostics
 CheatEngine.SDK.Engine.Inspection.SymbolList
 CheatEngine.SDK.Engine.Inspection.SymbolList.Equals(CheatEngine.SDK.Engine.Inspection.SymbolList other) -> bool
 CheatEngine.SDK.Engine.Inspection.SymbolList.Handle.get -> CheatEngine.SDK.Engine.Objects.CEObject
@@ -711,6 +713,7 @@ const CheatEngine.SDK.Engine.Assembly.AutoAssemblerOptions.MaxHostTextBytesLimit
 const CheatEngine.SDK.Engine.Assembly.AutoAssemblerOptions.MinDisableInfoEntries = 1 -> int
 const CheatEngine.SDK.Engine.Assembly.AutoAssemblerOptions.MinDisableInfoNameBytes = 1 -> int
 const CheatEngine.SDK.Engine.Assembly.AutoAssemblerOptions.MinHostTextBytes = 1 -> int
+const CheatEngine.SDK.Engine.Assembly.InstructionComments.MaximumUtf8Bytes = 65536 -> int
 const CheatEngine.SDK.Engine.Scanning.Values.MemoryScanSession.HostErrorTextMaximumUtf8Bytes = 1024 -> int
 override CheatEngine.SDK.Engine.Allocation.TargetMemoryAllocationOutcome.GetHashCode() -> int
 override CheatEngine.SDK.Engine.Allocation.TargetMemoryOperationOutcome.GetHashCode() -> int
@@ -779,6 +782,9 @@ static CheatEngine.SDK.Engine.Assembly.InstructionAssembler.TryAssemble(CheatEng
 static CheatEngine.SDK.Engine.Assembly.InstructionAssembler.TryAssemble(CheatEngine.SDK.Engine.Assembly.InstructionTargetProfile targetProfile, string! instruction, CheatEngine.SDK.Engine.Values.Address address, System.Span<byte> destination, out int written, out int requiredLength) -> CheatEngine.SDK.Engine.Assembly.InstructionOperationStatus
 static CheatEngine.SDK.Engine.Assembly.InstructionAssembly.operator !=(CheatEngine.SDK.Engine.Assembly.InstructionAssembly left, CheatEngine.SDK.Engine.Assembly.InstructionAssembly right) -> bool
 static CheatEngine.SDK.Engine.Assembly.InstructionAssembly.operator ==(CheatEngine.SDK.Engine.Assembly.InstructionAssembly left, CheatEngine.SDK.Engine.Assembly.InstructionAssembly right) -> bool
+static CheatEngine.SDK.Engine.Assembly.InstructionComments.TryClear(CheatEngine.SDK.Engine.Assembly.InstructionTargetProfile targetProfile, CheatEngine.SDK.Engine.Values.Address address, out bool callAttempted) -> CheatEngine.SDK.Engine.Assembly.InstructionOperationStatus
+static CheatEngine.SDK.Engine.Assembly.InstructionComments.TryGet(CheatEngine.SDK.Engine.Assembly.InstructionTargetProfile targetProfile, CheatEngine.SDK.Engine.Values.Address address, int maximumUtf8Bytes, out string! comment, out int requiredUtf8Bytes) -> CheatEngine.SDK.Engine.Assembly.InstructionOperationStatus
+static CheatEngine.SDK.Engine.Assembly.InstructionComments.TrySet(CheatEngine.SDK.Engine.Assembly.InstructionTargetProfile targetProfile, CheatEngine.SDK.Engine.Values.Address address, string! comment, out bool callAttempted) -> CheatEngine.SDK.Engine.Assembly.InstructionOperationStatus
 static CheatEngine.SDK.Engine.Assembly.InstructionDisassembler.TryDisassemble(CheatEngine.SDK.Engine.Assembly.InstructionTargetProfile targetProfile, CheatEngine.SDK.Engine.Values.Address address, int maximumUtf8Bytes, out CheatEngine.SDK.Engine.Assembly.InstructionDisassembly instruction, out int requiredUtf8Bytes) -> CheatEngine.SDK.Engine.Assembly.InstructionOperationStatus
 static CheatEngine.SDK.Engine.Assembly.InstructionDisassembly.operator !=(CheatEngine.SDK.Engine.Assembly.InstructionDisassembly left, CheatEngine.SDK.Engine.Assembly.InstructionDisassembly right) -> bool
 static CheatEngine.SDK.Engine.Assembly.InstructionDisassembly.operator ==(CheatEngine.SDK.Engine.Assembly.InstructionDisassembly left, CheatEngine.SDK.Engine.Assembly.InstructionDisassembly right) -> bool
@@ -805,6 +811,11 @@ static CheatEngine.SDK.Engine.Generated.RuntimeCapabilityProbes.IsTargetAndroid(
 static CheatEngine.SDK.Engine.Generated.RuntimeCapabilityProbes.IsTargetArm() -> bool
 static CheatEngine.SDK.Engine.Generated.RuntimeCapabilityProbes.IsTargetX86() -> bool
 static CheatEngine.SDK.Engine.Inspection.EngineInspection.ResolveHostAddress(CheatEngine.SDK.Engine.Inspection.SymbolExpression expression, CheatEngine.SDK.Engine.Inspection.AddressResolutionOptions options, out CheatEngine.SDK.Engine.Memory.HostAddress address) -> CheatEngine.SDK.Engine.Inspection.InspectionStatus
+static CheatEngine.SDK.Engine.Inspection.HostDiagnostics.TryGetBreakpoints(System.Span<CheatEngine.SDK.Engine.Values.Address> destination, out int count) -> CheatEngine.SDK.Engine.Inspection.InspectionStatus
+static CheatEngine.SDK.Engine.Inspection.HostDiagnostics.TryGetDbvmInitialized(out bool initialized) -> CheatEngine.SDK.Engine.Inspection.InspectionStatus
+static CheatEngine.SDK.Engine.Inspection.HostDiagnostics.TryGetDebuggerPaused(out bool paused) -> CheatEngine.SDK.Engine.Inspection.InspectionStatus
+static CheatEngine.SDK.Engine.Inspection.HostDiagnostics.TryGetDebuggerStarted(out bool started) -> CheatEngine.SDK.Engine.Inspection.InspectionStatus
+static CheatEngine.SDK.Engine.Inspection.HostDiagnostics.TryGetSpeed(out double speed) -> CheatEngine.SDK.Engine.Inspection.InspectionStatus
 static CheatEngine.SDK.Engine.Inspection.SymbolList.FromHandle(CheatEngine.SDK.Engine.Objects.CEObject handle) -> CheatEngine.SDK.Engine.Inspection.SymbolList
 static CheatEngine.SDK.Engine.Inspection.SymbolList.Null.get -> CheatEngine.SDK.Engine.Inspection.SymbolList
 static CheatEngine.SDK.Engine.Inspection.SymbolList.Push(CheatEngine.SDK.Lua.State.LuaState state, CheatEngine.SDK.Engine.Inspection.SymbolList value) -> void

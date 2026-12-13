@@ -58,6 +58,9 @@ behavior.
   unknown, raising and malformed probes keep distinct statuses, and the probes touch only a read-only allowlist of
   globals (`RuntimeProcessOperationsTests`, `RuntimeHostOperationsTests`, `RuntimeObservationsTests`,
   `InstructionOperationsTests`, `InstructionAssemblerTests`, `RuntimeCapabilityProbesTests`).
+- `InstructionCommentsTests` checks bounded UTF-8, edit outcomes, target switches and stack restoration.
+  `HostDiagnosticsTests` covers explicit status queries, empty and missing lists, malformed entries and
+  all-or-nothing breakpoint snapshots.
 - `TargetSelection` emits local creation-time evidence only when `isConnectedToCEServer()` returned `false`; CEServer,
   unknown-backend and file-as-process selections are refused without a process lookup (`TargetSelectionTests`). Every
   fixture that models a qualified local target therefore defines `isConnectedToCEServer` (use

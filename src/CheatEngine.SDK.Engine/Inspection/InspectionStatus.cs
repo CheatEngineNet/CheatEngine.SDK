@@ -5,7 +5,7 @@ namespace CheatEngine.SDK.Engine.Inspection;
 /// </summary>
 /// <remarks>
 ///     <see cref="Success" /> is the only outcome that writes a complete result. <see cref="NotFound" /> is an
-///     expected value-level absence (a Lua <c>nil</c> from <c>getAddressSafe</c> or <c>getSymbolInfo</c>), while
+///     expected absence (for example a missing symbol or a debugger with no list), while
 ///     <see cref="GlobalUnavailable" />, <see cref="LuaFailure" /> and <see cref="InvalidResult" /> are binding
 ///     failures. Callers must not treat a binding failure as an address of zero or an empty collection.
 /// </remarks>
@@ -14,7 +14,7 @@ public enum InspectionStatus
 	/// <summary>The operation completed and all returned fields matched their documented Lua shapes.</summary>
 	Success,
 
-	/// <summary>The requested symbol or symbol metadata does not exist; this is represented by Lua <c>nil</c>.</summary>
+	/// <summary>Cheat Engine returned no symbol, symbol metadata or debugger list.</summary>
 	NotFound,
 
 	/// <summary>The output collection is larger than the caller-supplied destination; no item was written.</summary>

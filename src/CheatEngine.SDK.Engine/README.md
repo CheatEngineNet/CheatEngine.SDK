@@ -28,9 +28,9 @@ Cheat Engine. This library encodes each rule once, in a type.
 | `CheatEngine.SDK.Engine.Enums`       | Enums, `CEEnumNames`, `EnumMarshaller<TEnum>`                                                                                                                                        | Numeric constants, their Cheat Engine names, and Lua integer marshalling                                                                                             |
 | `CheatEngine.SDK.Engine.Runtime`     | `RuntimeInfo` (SDK-produced or caller-supplied), `RuntimeCapabilities`, `CheatEngineHostObservation`, `TargetArchitectureObservation`, `CheatEngineOperatingSystem`, `TargetBackend` | Separate host, target ISA family, bitness, configured pointer size, ABI, OS, Android and backend facts; never inferred from one another                              |
 | `CheatEngine.SDK.Engine.Memory`      | `TargetMemory`, `HostMemory`, `HostAddress`                                                                                                                                          | Separate target/CE-host scalar, bounded span, target-width pointer, string and byte-table access                                                                     |
-| `CheatEngine.SDK.Engine.Inspection`  | `EngineInspection`, `SymbolRegistry`, `SymbolLists`, `SymbolList`                                                                                                                    | Copied modules, sections, symbols, address resolution and memory-region snapshots; symbol registration leases and plugin-owned symbol lists                          |
+| `CheatEngine.SDK.Engine.Inspection`  | `EngineInspection`, `HostDiagnostics`, `SymbolRegistry`, `SymbolLists`, `SymbolList`                                                                                                 | Copied snapshots of modules, regions, symbols and host diagnostics, address resolution, symbol registration leases and plugin-owned symbol lists                     |
 | `CheatEngine.SDK.Engine.Allocation`  | `TargetMemoryAllocator`, `AllocatedRegion`, `TargetAllocationAcquireOutcome`                                                                                                         | Explicit ownership for target allocation, via a reviewed binding seam; never a live address without an owner or a reported compensation                              |
-| `CheatEngine.SDK.Engine.Assembly`    | `AutoAssemblerPatcher`, `AutoAssemblerPatch`, `InstructionProfiles`, `InstructionAssembler`, `InstructionDisassembler`, `InstructionNavigator`                                       | Auto Assembler owns a single `disableInfo`; separately, bounded profile-qualified Lua instruction operations return copied values and structured outcomes            |
+| `CheatEngine.SDK.Engine.Assembly`    | `AutoAssemblerPatcher`, `AutoAssemblerPatch`, `InstructionProfiles`, `InstructionAssembler`, `InstructionDisassembler`, `InstructionNavigator`, `InstructionComments`                | Auto Assembler owns one `disableInfo`. Bounded profile-based operations return instruction data, edit disassembler comments and report structured outcomes.          |
 | `CheatEngine.SDK.Engine.Scanning`    | `AobScanner`, `AobScanBounds`, `StringList`, `MemoryScanSession`                                                                                                                     | AOB result ownership, the bounded exhaustive AOB route, and conservative MemScan/FoundList state transitions                                                         |
 | `CheatEngine.SDK.Engine.AddressList` | `AddressListMutations`, `MemoryRecordId`, `MemoryRecordActivationOutcome`                                                                                                            | ID-addressed record commands, including activation with its real effect; borrowed GUI views never become managed owners                                              |
 | `CheatEngine.SDK.Engine.Errors`      | `EngineException` hierarchy, `EngineResourceHandoffException`                                                                                                                        | Stable distinction between expected CE, unavailable global, Lua, binding and marshalling failures; post-effect ownership publication reports its one cleanup attempt |
@@ -44,12 +44,12 @@ host has the same contract.
 |----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `Runtime`                  | `RuntimeInfo`, `RuntimeCapabilities`, `RuntimeCapabilityContract`, `CheatEngineHostObservation`, `TargetArchitectureObservation`, `TargetBackend`; produced by `Processes.RuntimeObservations`             | An immutable snapshot of explicitly observed version, architecture, configured pointer size, backend and availability facts. Unknown remains unknown; an available global does not fill an unobserved ownership, thread or return field, and no fact is derived from another (see [Runtime facts and target backends](#runtime-facts-and-target-backends)).                                                                                         |
 | `Memory`                   | `TargetMemory`, `HostMemory`, `Address`, `HostAddress`, `PointerSize`, `MemoryAccessFailure`                                                                                                               | Keeps attached-target addresses distinct from CE-host addresses. Target-width pointer, scalar, bounded-span, and string calls report expected CE/binding/Lua/result failures through `Try*` results; they do not claim a universal GUI-thread rule.                                                                                                                                                                                                 |
-| `Inspection`               | `EngineInspection` and module, section, symbol and region value types                                                                                                                                      | Returns copied managed snapshots. `NotFound` is used only where the CE 7.7 Lua contract documents `nil`; malformed data and Lua failures remain distinct status values.                                                                                                                                                                                                                                                                             |
+| `Inspection`               | `EngineInspection`, `HostDiagnostics` and module, section, symbol and region value types                                                                                                                   | Returns copied managed snapshots. `NotFound` marks an absent item or debugger list. Malformed results and Lua failures have distinct status values.                                                                                                                                                                                                                                                                                                 |
 | `Allocation`               | `TargetMemoryAllocator`, `AllocatedRegion`, `TargetAllocationAcquireOutcome`                                                                                                                               | Models one target allocation as an explicit, single-use owner bound to its Lua runtime identity and target incarnation. It does not infer a GUI-thread requirement from an unspecific CE global, and reports a failed post-effect owner handoff with its one compensation outcome.                                                                                                                                                                  |
 | `Objects` / `Scanning.Aob` | `StringList`, `StringLists`, `AobScanner`, `AobScanBounds`, `AobBoundedScanResult`                                                                                                                         | `StringLists.TryCreate` and a successful `AobScanner.TryScan` out value yield `Owned<StringList>` only after a host object is returned; a failed owner publication destroys the raw list once. `TryScanWithinBounds` is the bounded, exhaustive AOB route. A list borrowed from CE must never be wrapped or destroyed by plugin code.                                                                                                               |
 | `Scanning.Values`          | `MemScan`, `FoundList`, `MemoryScanSessions`, `MemoryScanSession`, scan requests and states                                                                                                                | The factory creates and owns the scanner/child pair, retains rollback authority through publication, and the session serializes documented state transitions, stops a running scan cooperatively on release, and releases the child before the parent. It is explicitly main-thread-only; the generic `Owned<T>` wrapper is not.                                                                                                                    |
 | `AddressList`              | `AddressListAccess`, `AddressList`, `MemoryRecord`, `MemoryRecordId`, `AddressListMutations`                                                                                                               | The current GUI list and records are borrowed CE-owned handles. Mutations resolve IDs inside one protected command and report completed, not-started, or indeterminate effect (activation: before/after state, host refusal, pending); they do not promise historic record identity.                                                                                                                                                                |
-| `Assembly`                 | `InstructionTargetProfile`, `InstructionAssembler`, `InstructionAssembly`, `AssemblePreference`, `InstructionDisassembler`, `InstructionNavigator`, `InstructionDisassembly`, `InstructionOperationStatus` | `InstructionProfiles` observes PID/probe/PID under one Lua admission and maps CE's x86 family plus 64-bit flag to x64. Each instruction call validates target width and rechecks that PID before and after CE's ambient operation; its result is copied and bounded, and the detailed assembler overload echoes the origin, jump preference and range-check option it sent. That coherence check is not a target lock or a live-host qualification. |
+| `Assembly`                 | `InstructionTargetProfile`, `InstructionAssembler`, `InstructionAssembly`, `AssemblePreference`, `InstructionDisassembler`, `InstructionNavigator`, `InstructionDisassembly`, `InstructionOperationStatus` | `InstructionProfiles` observes PID/probe/PID under one Lua admission and maps CE's x86 family plus 64-bit flag to x64. Each call checks address width and the current PID before and after the CE operation. Instruction results are bounded and copied. The detailed assembler overload echoes the origin, jump preference and range-check option. `InstructionComments` reads and edits CE annotations with the same PID checks.                  |
 | `Errors`                   | `EngineException` and stable subclasses                                                                                                                                                                    | Separates expected operation failure, global absence, Lua failure, binding violation and marshalling violation instead of exposing a raw Lua stack error as the public Engine contract.                                                                                                                                                                                                                                                             |
 
 The per-capability provenance, minimum CE version, architecture, thread, ownership and return semantics are tracked
@@ -444,6 +444,54 @@ checks reduce that risk without making an operation a transaction or a lock (A12
 
 These behaviours are proven by fixture tests (C1/C2) only, never by a run on a Cheat Engine host (audit ADR-04): the
 host-level (C3/C4) scenarios Q30, Q31, Q32 and Q45 are not executed.
+
+### Disassembler comments and host diagnostics
+
+Use these operations from an enabled plugin on a host thread with a Lua state. Call each diagnostic explicitly.
+The ordinary runtime snapshot never queries debugger, speed or DBVM state.
+
+To read a comment from Memory View, observe the selected instruction profile and pass an address together with
+a UTF-8 byte limit. In an enabled plugin method with an `Address address` parameter, a typical read looks like this.
+
+```csharp
+if (InstructionProfiles.TryObserveCurrent(out InstructionTargetProfile profile) == InstructionOperationStatus.Success)
+{
+    InstructionOperationStatus status = InstructionComments.TryGet(profile, address, 4096,
+        out string text, out int bytes);
+    if (status == InstructionOperationStatus.Success)
+    {
+        // Empty text means this address has no user comment.
+    }
+    else if (status == InstructionOperationStatus.OutputTooLong)
+    {
+        // bytes reports the full encoded length. The SDK returned no partial text.
+    }
+}
+```
+
+Import `CheatEngine.SDK.Engine.Assembly` and `CheatEngine.SDK.Engine.Values`. To edit an annotation, first show the
+current text to the user. Call `InstructionComments.TrySet(profile, address, newText, out bool attempted)` to
+replace it or `TryClear(profile, address, out bool attempted)` to remove it. Text must be valid Unicode with no NUL
+and fit in 65,536 UTF-8 bytes. Cheat Engine displays `%s` as its automatic guess when available.
+
+An edit changes shared Cheat Engine metadata and can outlive the plugin. The SDK checks the selected PID before and
+after the call. If the operation fails and `attempted` is true, the edit may already be visible. Check the selection
+and read the comment again before offering another edit.
+
+For a status panel, import `CheatEngine.SDK.Engine.Inspection`. Only display output values when the return status
+is `InspectionStatus.Success`. A missing binding (`GlobalUnavailable`) or a protected failure (`LuaFailure`)
+leaves the observation unknown.
+
+| Operation | How to interpret the result |
+| --- | --- |
+| `HostDiagnostics.TryGetDebuggerStarted(out bool started)` | Whether the host has started its debugger. |
+| `HostDiagnostics.TryGetDebuggerPaused(out bool paused)` | Whether a thread is currently stopped in the debugger. |
+| `HostDiagnostics.TryGetBreakpoints(destination, out int count)` | Pass a bounded `Span<Address>`. No debugger list gives `NotFound`. An empty list succeeds with zero addresses. `DestinationTooSmall` reports the required count and leaves the buffer untouched. |
+| `HostDiagnostics.TryGetSpeed(out double speed)` | The last reported speed factor. A value of one alone cannot establish whether speed control is active. |
+| `HostDiagnostics.TryGetDbvmInitialized(out bool initialized)` | Whether the host reports DBVM is loaded and working. This query never requests initialization. |
+
+Each observation is independent. A debugger session or selection may change between calls. A new list can be larger
+than the previous count, so keep a fixed application limit when retrying.
 
 ## Ownership and origin (Checkpoint D)
 

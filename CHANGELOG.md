@@ -35,6 +35,14 @@ in project references with `src/`. Keep `analyzers/docs/` links and NuGet analyz
 3. Use SDK `11.0.101` from `global.json` and run `dotnet restore CheatEngine.SDK.slnx --locked-mode` at the
    repository root. This build pin does not change the target framework of a consuming project.
 
+### Added
+
+- `InstructionComments` reads, edits and clears user annotations in Memory View. A failed edit reports whether
+  the setter was attempted. Check the current selection and text before retrying an uncertain edit.
+- `HostDiagnostics` reads debugger status, a bounded list of existing breakpoint addresses, the reported speed
+  factor and DBVM initialization status. These calls are explicit and leave normal runtime probes unchanged.
+  See [disassembler comments and host diagnostics](src/CheatEngine.SDK.Engine/README.md#disassembler-comments-and-host-diagnostics).
+
 ### Changed
 
 - Both `Address.TryParse` span overloads now share hexadecimal and overflow checks. They still trim only

@@ -7,22 +7,12 @@ you have rebuilt and tested the replacement. For a Client plugin, use Client 2 w
 
 ## 1. Pick a runtime and package
 
-To test SDK 3 before publication, run these commands from the SDK checkout with .NET SDK 11.0.101.
-The version override creates a local test package. It does not publish to NuGet.
+Run this command in the directory containing your plugin project to upgrade from NuGet.
+If you tested a local 3.0.0 build, remove its temporary feed from the project and restore with a fresh
+NuGet package cache so the rehearsal binaries cannot shadow the published package.
 
 ```powershell
-dotnet restore CheatEngine.SDK.slnx --locked-mode
-dotnet pack src/CheatEngine.SDK -c Release --no-restore -p:MinVerVersionOverride=3.0.0 -o artifacts/preview
-$feed = (Resolve-Path artifacts/preview).Path
-```
-
-In a separate plugin checkout, set `$feed` to that absolute path. Use an isolated cache to avoid conflicts with
-a future published package of the same version.
-
-```powershell
-$env:NUGET_PACKAGES = Join-Path ([IO.Directory]::CreateTempSubdirectory()).FullName 'packages'
-dotnet add package CheatEngine.SDK --version 3.0.0 --no-restore
-dotnet restore -p:RestoreAdditionalProjectSources=$feed
+dotnet add package CheatEngine.SDK --version 3.0.0
 ```
 
 Use a direct package reference so you get the entry point, analyzers, Lua generator and native bridge.

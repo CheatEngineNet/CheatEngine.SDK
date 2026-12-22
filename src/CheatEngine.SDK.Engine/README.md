@@ -392,6 +392,15 @@ CE's nonzero process handle, then reads the PID once to confirm the selection. A
 | Target ABI                        | `getABI`                     | `TargetArchitectureObservation.AbiCode`, `.Abi`                                                                                          | absent global, or an undocumented code (kept raw)        |
 | CE's configured pointer size      | `getPointerSize`             | `RuntimeProcessOperations.TryGetConfiguredPointerSize`, `TargetArchitectureObservation.ConfiguredPointerSize`, `RuntimeInfo.PointerSize` | absent global, or any value other than 4 or 8 (kept raw) |
 
+`RuntimeInfo.HostVersionRelation` classifies only the complete observed version: below the minimum reference
+(7.7.0.10621), the minimum itself, an unverified build between the references, the newest observed reference
+(7.7.3.10978), a newer unverified build, or unknown. Call `CheatEngineVersion.ClassifyHostVersion` for the same
+comparison without creating a runtime snapshot; `CheatEngineVersion.MinimumHostReference` and
+`CheatEngineVersion.NewestObservedHostReference` expose the comparison endpoints to diagnostics. These are reference
+versions, not an inclusive compatibility range
+or an upstream latest-version lookup. An exact version match is not proof of executable identity or qualification;
+retain the existing hash-pinned live evidence, ABI/architecture checks and per-capability observation gates.
+
 `RuntimeObservations.TryObserveRuntimeInfo` reads all of them in one admission and produces a `RuntimeInfo`;
 `RuntimeCapabilityProbes` (generated from the `ce77` runtime spec) exposes the raw values for callers that need them.
 Both are projections of the same globals. Their integer policies differ: a generated `int32` result goes through the

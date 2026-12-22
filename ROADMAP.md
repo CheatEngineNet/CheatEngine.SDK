@@ -1,8 +1,23 @@
 # CheatEngine.SDK Roadmap
 
-**Planning baseline: September 21, 2026.** This is an outcome-based plan, not a delivery-date commitment. The initial
-preparation session was denied GitHub writes; this branch is the later reviewable import. The roadmap describes planned
-outcomes, never implementation, package, fixture, or live-host completion.
+**Updated December 22, 2026.** Outcome-based plan, not a delivery-date commitment. Current published baseline: SDK 3.0.0, used by Client 2.0.0 and MCP 2.1.0; see [changelog](CHANGELOG.md#300---2026-12-13) and [host profiles](tests/CheatEngine.SDK.LiveProbe/README.md#safety-boundary). Historical September work-item IDs and dependencies are preserved below.
+
+## Current development priorities
+
+Package semantic versions are independent of CE host file versions. SDK owns host-version references and native capability observations; Client consumes the released containing SDK artifact, and MCP consumes the exact reviewed SDK/Client pair. Do not copy separate version tables into runtime layers. Distinguish the declared minimum (7.7.0.10621 x64), latest recorded host reference (7.7.3.10978 x64), and the upstream release (the [official Patreon posted 7.7.3 on November 23](https://www.patreon.com/cheatengine/posts/cheat-engine-7-7-176197582)). A version match alone does not establish an executable hash, native ABI, .NET host runtime or feature qualification. Report unknown/newer builds as unverified. Keep .NET 11 default and the existing .NET 10 compatibility profile unless separately reviewed.
+
+**Release qualification:** maintain evidence of exact host build, executable/script hashes, architecture, .NET runtime, package versions/hashes, test scenario and actual outcome. Verify the declared minimum and newest official builds separately, plus relevant intermediate builds when genuinely available; do not infer every build in the range from endpoint tests. Use fresh disposable Windows Sandbox/VM sessions and disposable development targets, not the owner's installed CE. Do not redistribute restricted CE binaries or automatically trust changed hashes. Driver/hypervisor-specific cases may require a separate suitable environment. Portable CI/fixtures, exact packaged-consumer tests, and live host qualification are separate gates; report skipped and unknown results truthfully.
+
+| Priority | Work | Evidence / exit criteria |
+|---|---|---|
+| P0 | Current host-version diagnostics and one source of truth | [Draft #131](https://github.com/CheatEngineNet/CheatEngine.SDK/pull/131) introduces reference endpoints and typed relations. Exact-source assertions passed on .NET 10 and 11; full locked restore/package/Windows tests pending. Preserve native exact-host and ABI checks. |
+| P0 | Disposable host compatibility matrix | Reuse existing [live probe](tests/CheatEngine.SDK.LiveProbe/README.md), qualification target, Client private-copy runner and MCP smoke runner. Automate safe preparation/evidence collection where practical; review new official builds before widening support. |
+| P1 | Native interop and lifecycle reliability | Expand deterministic tests for thread affinity, activation rollback, re-enable, multi-plugin coexistence and stale Lua-state ownership. Publish diagnostics only for proven host rules; retain managed plugin loading rather than assuming Native AOT DLL unload support. |
+| P1 | Typed UI/forms and structure foundations | Inventory official CE Lua/host contracts; start with read-only object/form introspection and ownership-aware wrappers. Verify threading, cleanup and native host evidence before expanding typed wrappers; no guessed bindings. |
+| P1 | Generator and developer experience | Improve generated API ergonomics, diagnostics, template compatibility, documentation/IntelliSense and packed-consumer tests. Keep native details owned by SDK, not repeated in Client or MCP. |
+| P2 | Release compatibility and performance | Automated public API baseline and package-chain verification; measured startup, allocation and host-boundary latency with disposable test targets. Optimize observed bottlenecks. |
+
+## Historical plan (September 2026)
 
 The `SDK-0xx` work-item pages were retired on 2026-09-22 and are not restored; the identifiers below are plain text.
 

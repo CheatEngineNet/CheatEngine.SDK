@@ -51,6 +51,7 @@ public sealed class EnumContractTests
 		["CheatEngine.SDK.Engine.Inspection.SymbolRegistrationReleaseKind"] = EnumCategory.StatusOrOutcome,
 		["CheatEngine.SDK.Engine.Objects.EngineEffectState"] = EnumCategory.StatusOrOutcome,
 		["CheatEngine.SDK.Engine.Processes.ProcessOperationStatusKind"] = EnumCategory.StatusOrOutcome,
+		["CheatEngine.SDK.Engine.Runtime.CheatEngineHostVersionRelation"] = EnumCategory.StatusOrOutcome,
 		["CheatEngine.SDK.Engine.Runtime.CheatEngineOperatingSystem"] = EnumCategory.ReasonOrEvidence,
 		["CheatEngine.SDK.Engine.Runtime.TargetBackend"] = EnumCategory.ReasonOrEvidence,
 		["CheatEngine.SDK.Engine.Scanning.Aob.AobBoundedScanOutcomeKind"] = EnumCategory.StatusOrOutcome,

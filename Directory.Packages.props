@@ -39,7 +39,7 @@
     <PackageVersion Include="Microsoft.Testing.Extensions.HangDump" Version="2.5.3"/>
     <PackageVersion Include="Microsoft.Testing.Extensions.CrashDump" Version="2.5.3"/>
     <!-- Workflow contract tests parse .github/workflows/*.yml. -->
-    <PackageVersion Include="YamlDotNet" Version="18.1.0"/>
+    <PackageVersion Include="YamlDotNet" Version="18.1.2"/>
   </ItemGroup>
 
   <!-- Added to every project as build-only assets (PrivateAssets=all). -->

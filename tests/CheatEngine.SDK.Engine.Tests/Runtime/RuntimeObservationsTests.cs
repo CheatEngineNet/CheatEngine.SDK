@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 
 using CheatEngine.SDK.Engine.Assembly;
@@ -98,6 +99,40 @@ public sealed class RuntimeObservationsTests
 		Assert.Equal(0, scope.State.Top);
 	}
 
+	[Theory]
+	[InlineData(7, 7, 0, 10620, CheatEngineHostVersionRelation.BelowMinimum)]
+	[InlineData(7, 7, 0, 10621, CheatEngineHostVersionRelation.MinimumReference)]
+	[InlineData(7, 7, 1, 0, CheatEngineHostVersionRelation.BetweenReferencesUnverified)]
+	[InlineData(7, 7, 3, 10978, CheatEngineHostVersionRelation.NewestObservedReference)]
+	[InlineData(7, 7, 3, 10979, CheatEngineHostVersionRelation.NewerUnverified)]
+	[InlineData(8, 0, 0, 0, CheatEngineHostVersionRelation.NewerUnverified)]
+	public void runtime_snapshot_classifies_the_reported_host_version_without_inventing_capabilities(int major, int minor,
+		int release, int build, CheatEngineHostVersionRelation expected)
+	{
+		EngineTest.RequireNativeLua();
+		using NativeLuaState state = new();
+		using HostScope scope = new(state);
+		FakeHost.InstallCe77HostFacts(scope.State);
+		FakeHost.InstallCe77X64TargetFacts(scope.State, 0);
+		long packed = ((long) major << 48) | ((long) minor << 32) | ((long) release << 16) | (uint) build;
+		string fixture = string.Create(CultureInfo.InvariantCulture,
+			$"rt_file_version = {packed}; rt_file_version_table = {{ major = {major}, minor = {minor}, release = {release}, build = {build} }}");
+		EngineTest.Run(scope.State, Encoding.UTF8.GetBytes(fixture));
+
+		ProcessOperationStatus status = RuntimeObservations.TryObserveRuntimeInfo(out RuntimeInfo? info);
+
+		Assert.True(status.IsSuccess);
+		Assert.NotNull(info);
+		Assert.Equal(new CheatEngineVersion(major, minor, release, build), info.Host?.FileVersion);
+		Assert.Equal(expected, info.HostVersionRelation);
+		Assert.Equal(RuntimeCapabilityAvailabilityState.Available,
+			info.Capabilities.GetState(RuntimeCapabilityId.CheatEngineVersion));
+		Assert.Equal(RuntimeCapabilityAvailabilityState.Unknown,
+			info.Capabilities.GetState(RuntimeCapabilityId.ProcessSelection));
+		Assert.Null(info.Target);
+		Assert.Equal(0, scope.State.Top);
+	}
+
 	[Fact]
 	[Trait("Qualification", "Q32")]
 	public void try_observe_runtime_info_without_a_target_keeps_host_facts_and_no_target_facts()
@@ -158,6 +193,7 @@ public sealed class RuntimeObservationsTests
 		ProcessOperationStatusKind.ProtectedLuaFailure)]
 	[InlineData("function cheatEngineIs64Bit() return nil end", ProcessOperationStatusKind.InvalidResult)]
 	[InlineData("rt_file_version_table.build = 1", ProcessOperationStatusKind.InvalidResult)]
+	[InlineData("rt_file_version = nil", ProcessOperationStatusKind.InvalidResult)]
 	public void try_observe_runtime_info_keeps_target_change_lua_failure_and_malformed_results(string fixture,
 		ProcessOperationStatusKind expected)
 	{
@@ -226,6 +262,7 @@ public sealed class RuntimeObservationsTests
 		Assert.Null(info.Host?.FileVersion);
 		Assert.Null(info.Host?.CheatEngineIs64Bit);
 		Assert.Equal(default, info.Version);
+		Assert.Equal(CheatEngineHostVersionRelation.Unknown, info.HostVersionRelation);
 		Assert.Equal(TargetBackend.Unknown, info.Target?.Backend);
 		Assert.Null(info.Target?.IsArmFamily);
 		Assert.Equal(CheatEngineArchitecture.Unknown, info.TargetArchitecture);

@@ -16,6 +16,11 @@ under [1.0.0](#100---2026-09-20) before upgrading.
   (7.7.3.10978) with `CheatEngineVersion.ClassifyHostVersion` or `RuntimeInfo.HostVersionRelation`. Other builds remain
   unverified by this comparison; the existing exact-binary qualification and runtime capability checks are unchanged.
 
+### Fixed
+
+- Treat a host file-version response with a missing packed version and a non-nil second value as malformed, rather than
+  silently accepting it as an unknown host version. A legitimately unreadable version resource still reports no value.
+
 ## [3.0.0] - 2026-12-13
 
 ### Upgrading a plugin

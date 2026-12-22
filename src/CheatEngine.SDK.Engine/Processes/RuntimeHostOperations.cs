@@ -108,7 +108,8 @@ public static class RuntimeHostOperations
 	///     The protected binding result: <see cref="LuaOperationStatusKind.NilResult" /> when CE returned no value (the
 	///     public source returns nothing when the executable's version resource is unreadable) and
 	///     <see cref="LuaOperationStatusKind.InvalidResult" /> when the packed integer is not a non-negative Lua integer,
-	///     the second value is neither a table nor <c>nil</c>, or the table's <c>major</c>, <c>minor</c>,
+	///     the first value is <c>nil</c> but the second is not, the second value is neither a table nor <c>nil</c>, or
+	///     the table's <c>major</c>, <c>minor</c>,
 	///     <c>release</c> or <c>build</c> field is not the integer the packed value encodes.
 	/// </returns>
 	/// <exception cref="InvalidOperationException">The plugin is not enabled or the calling thread has no Lua state.</exception>
@@ -408,7 +409,9 @@ public static class RuntimeHostOperations
 			int tableIndex = top + 2;
 			if (state.IsNil(packedIndex))
 			{
-				return LuaOperationStatus.NilResult;
+				// An unreadable version resource returns no values. A non-nil second value without the
+				// authoritative packed version is a malformed result, not an absent optional observation.
+				return state.IsNil(tableIndex) ? LuaOperationStatus.NilResult : LuaOperationStatus.InvalidResult;
 			}
 
 			if (!state.IsInteger(packedIndex) || !state.TryReadInteger(packedIndex, out long packed) ||

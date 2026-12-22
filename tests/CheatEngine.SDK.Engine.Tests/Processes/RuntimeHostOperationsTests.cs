@@ -146,6 +146,28 @@ public sealed class RuntimeHostOperationsTests
 		Assert.Equal(0, scope.State.Top);
 	}
 
+	[Theory]
+	[InlineData("function getCheatEngineFileVersion() return nil, {major=7,minor=7,release=3,build=10978} end")]
+	[InlineData("function getCheatEngineFileVersion() return nil, false end")]
+	[InlineData("function getCheatEngineFileVersion() return nil, 1 end")]
+	[InlineData("function getCheatEngineFileVersion() return nil, '7.7.3.10978' end")]
+	public void file_version_without_a_packed_value_but_with_a_second_result_is_malformed(string fixture)
+	{
+		EngineTest.RequireNativeLua();
+		using NativeLuaState state = new();
+		using HostScope scope = new(state);
+		EngineTest.Run(scope.State, Encoding.UTF8.GetBytes(fixture));
+		scope.State.PushInteger(17);
+
+		LuaOperationStatus status = RuntimeHostOperations.TryGetCheatEngineFileVersion(out CheatEngineVersion version);
+
+		Assert.Equal(LuaOperationStatusKind.InvalidResult, status.Kind);
+		Assert.Equal(default, version);
+		Assert.Equal(1, scope.State.Top);
+		Assert.True(scope.State.TryReadInteger(-1, out long retained));
+		Assert.Equal(17L, retained);
+	}
+
 	[Fact]
 	public void file_version_and_other_host_globals_keep_absence_and_lua_failure_distinct()
 	{

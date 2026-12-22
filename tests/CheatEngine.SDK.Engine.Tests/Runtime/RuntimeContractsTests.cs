@@ -30,6 +30,55 @@ public sealed class RuntimeContractsTests
 	}
 
 	[Theory]
+	[InlineData(0, 0, 0, 0, CheatEngineHostVersionRelation.Unknown)]
+	[InlineData(7, 7, 0, 10620, CheatEngineHostVersionRelation.BelowMinimum)]
+	[InlineData(7, 6, 9, 65535, CheatEngineHostVersionRelation.BelowMinimum)]
+	[InlineData(7, 7, 0, 10621, CheatEngineHostVersionRelation.MinimumReference)]
+	[InlineData(7, 7, 0, 10622, CheatEngineHostVersionRelation.BetweenReferencesUnverified)]
+	[InlineData(7, 7, 2, 65535, CheatEngineHostVersionRelation.BetweenReferencesUnverified)]
+	[InlineData(7, 7, 3, 10977, CheatEngineHostVersionRelation.BetweenReferencesUnverified)]
+	[InlineData(7, 7, 3, 10978, CheatEngineHostVersionRelation.NewestObservedReference)]
+	[InlineData(7, 7, 3, 10979, CheatEngineHostVersionRelation.NewerUnverified)]
+	[InlineData(7, 8, 0, 0, CheatEngineHostVersionRelation.NewerUnverified)]
+	[InlineData(8, 0, 0, 0, CheatEngineHostVersionRelation.NewerUnverified)]
+	public void HostVersionClassification_distinguishes_reference_builds_from_unverified_versions(int major, int minor,
+		int release, int build, CheatEngineHostVersionRelation expected)
+	{
+		CheatEngineVersion version = new(major, minor, release, build);
+		Assert.Equal(expected, CheatEngineVersion.ClassifyHostVersion(version));
+	}
+
+	[Fact]
+	public void HostVersionClassification_unknown_remains_unknown()
+	{
+		Assert.Equal(CheatEngineHostVersionRelation.Unknown, CheatEngineVersion.ClassifyHostVersion(null));
+		Assert.Equal(CheatEngineHostVersionRelation.Unknown, CheatEngineVersion.ClassifyHostVersion(default(CheatEngineVersion)));
+		Assert.Equal(new CheatEngineVersion(7, 7, 0, 10621), CheatEngineVersion.MinimumHostReference);
+		Assert.Equal(new CheatEngineVersion(7, 7, 3, 10978), CheatEngineVersion.NewestObservedHostReference);
+	}
+
+	[Fact]
+	public void RuntimeInfo_version_relation_is_independent_of_architecture_and_capability_evidence()
+	{
+		CheatEngineHostObservation host = new(CheatEngineVersion.NewestObservedHostReference, CheatEngineArchitecture.Unknown, null,
+			CheatEngineOperatingSystem.Unknown);
+		RuntimeInfo info = new(host, null, RuntimeCapabilities.Empty);
+		Assert.Equal(CheatEngineHostVersionRelation.NewestObservedReference, info.HostVersionRelation);
+		Assert.Equal(CheatEngineArchitecture.Unknown, info.SystemArchitecture);
+		Assert.Equal(RuntimeCapabilityAvailabilityState.Unknown,
+			info.Capabilities.GetState(RuntimeCapabilityId.CheatEngineVersion));
+		RuntimeInfo missing = new(host with
+		{
+			FileVersion = null
+		}, null, RuntimeCapabilities.Empty);
+		Assert.Equal(CheatEngineHostVersionRelation.Unknown, missing.HostVersionRelation);
+		RuntimeInfo newer = new(new CheatEngineVersion(7, 8, 0, 0), CheatEngineArchitecture.X64,
+			CheatEngineArchitecture.Unknown, PointerSize.Unknown, TargetAbi.Unknown, RuntimeCapabilities.Empty);
+		Assert.Equal(CheatEngineHostVersionRelation.NewerUnverified, newer.HostVersionRelation);
+		Assert.Null(newer.Host);
+	}
+
+	[Theory]
 	[InlineData(-1, 0, 0, 0)]
 	[InlineData(0, -1, 0, 0)]
 	[InlineData(0, 0, -1, 0)]

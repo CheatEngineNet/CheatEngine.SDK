@@ -21,6 +21,46 @@ public readonly struct CheatEngineVersion : IEquatable<CheatEngineVersion>, ICom
 	/// <summary>The CE 7.7.0.10621 build that defines this SDK's current compatibility reference.</summary>
 	public static CheatEngineVersion Ce77010621 => new(7, 7, 0, 10621);
 
+	/// <summary>Gets the SDK's minimum CE host reference build, independent of the SDK package version.</summary>
+	public static CheatEngineVersion MinimumHostReference => Ce77010621;
+
+	/// <summary>Gets the newest CE reference build observed by the SDK's live host qualification at this revision.</summary>
+	/// <remarks>
+	///     Only recorded qualification scenarios on the exact binary apply. This is not an upstream latest-version query.
+	/// </remarks>
+	public static CheatEngineVersion NewestObservedHostReference => new(7, 7, 3, 10978);
+
+	/// <summary>Classifies a full host file version against the SDK's minimum and newest observed references.</summary>
+	/// <param name="version">The observed file version; a null or all-zero value means unknown.</param>
+	/// <returns>The version relation, without making a runtime support or qualification decision.</returns>
+	/// <remarks>
+	///     Matching a reference is not sufficient for compatibility. Live qualification remains tied to exact binary
+	///     identity and its recorded evidence. Existing ABI, architecture, runtime and capability checks still apply.
+	/// </remarks>
+	public static CheatEngineHostVersionRelation ClassifyHostVersion(CheatEngineVersion? version)
+	{
+		if (version is not { } observed || observed == default)
+		{
+			return CheatEngineHostVersionRelation.Unknown;
+		}
+
+		int minimum = observed.CompareTo(MinimumHostReference);
+		if (minimum <= 0)
+		{
+			return minimum == 0
+				? CheatEngineHostVersionRelation.MinimumReference
+				: CheatEngineHostVersionRelation.BelowMinimum;
+		}
+
+		int newest = observed.CompareTo(NewestObservedHostReference);
+		return newest switch
+		{
+			< 0 => CheatEngineHostVersionRelation.BetweenReferencesUnverified,
+			0 => CheatEngineHostVersionRelation.NewestObservedReference,
+			_ => CheatEngineHostVersionRelation.NewerUnverified
+		};
+	}
+
 	/// <summary>Initializes a complete Cheat Engine file version.</summary>
 	/// <param name="major">The non-negative major component.</param>
 	/// <param name="minor">The non-negative minor component.</param>

@@ -112,6 +112,10 @@ public sealed class RuntimeInfo
 		get;
 	}
 
+	/// <summary>Gets the host file version's relation to the SDK's reference builds, independently of capability observations.</summary>
+	/// <remarks>Version equality does not establish binary identity or qualify the observed host.</remarks>
+	public CheatEngineHostVersionRelation HostVersionRelation => CheatEngineVersion.ClassifyHostVersion(Version);
+
 	/// <summary>Gets the CE host architecture reported by CE's <c>getSystemArchitecture</c> global.</summary>
 	public CheatEngineArchitecture SystemArchitecture
 	{

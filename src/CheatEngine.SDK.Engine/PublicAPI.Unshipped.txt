@@ -527,6 +527,13 @@ CheatEngine.SDK.Engine.Runtime.CheatEngineHostObservation.OperatingSystem.get ->
 CheatEngine.SDK.Engine.Runtime.CheatEngineHostObservation.OperatingSystem.init -> void
 CheatEngine.SDK.Engine.Runtime.CheatEngineHostObservation.SystemArchitecture.get -> CheatEngine.SDK.Engine.Runtime.CheatEngineArchitecture
 CheatEngine.SDK.Engine.Runtime.CheatEngineHostObservation.SystemArchitecture.init -> void
+CheatEngine.SDK.Engine.Runtime.CheatEngineHostVersionRelation
+CheatEngine.SDK.Engine.Runtime.CheatEngineHostVersionRelation.BelowMinimum = 1 -> CheatEngine.SDK.Engine.Runtime.CheatEngineHostVersionRelation
+CheatEngine.SDK.Engine.Runtime.CheatEngineHostVersionRelation.BetweenReferencesUnverified = 3 -> CheatEngine.SDK.Engine.Runtime.CheatEngineHostVersionRelation
+CheatEngine.SDK.Engine.Runtime.CheatEngineHostVersionRelation.MinimumReference = 2 -> CheatEngine.SDK.Engine.Runtime.CheatEngineHostVersionRelation
+CheatEngine.SDK.Engine.Runtime.CheatEngineHostVersionRelation.NewerUnverified = 5 -> CheatEngine.SDK.Engine.Runtime.CheatEngineHostVersionRelation
+CheatEngine.SDK.Engine.Runtime.CheatEngineHostVersionRelation.NewestObservedReference = 4 -> CheatEngine.SDK.Engine.Runtime.CheatEngineHostVersionRelation
+CheatEngine.SDK.Engine.Runtime.CheatEngineHostVersionRelation.Unknown = 0 -> CheatEngine.SDK.Engine.Runtime.CheatEngineHostVersionRelation
 CheatEngine.SDK.Engine.Runtime.CheatEngineOperatingSystem
 CheatEngine.SDK.Engine.Runtime.CheatEngineOperatingSystem.Linux = 3 -> CheatEngine.SDK.Engine.Runtime.CheatEngineOperatingSystem
 CheatEngine.SDK.Engine.Runtime.CheatEngineOperatingSystem.MacOS = 2 -> CheatEngine.SDK.Engine.Runtime.CheatEngineOperatingSystem
@@ -535,6 +542,7 @@ CheatEngine.SDK.Engine.Runtime.CheatEngineOperatingSystem.Windows = 1 -> CheatEn
 CheatEngine.SDK.Engine.Runtime.PointerSize.TryReadLittleEndian(System.ReadOnlySpan<byte> source, out ulong value) -> bool
 CheatEngine.SDK.Engine.Runtime.PointerSize.TryWriteLittleEndian(ulong value, System.Span<byte> destination) -> bool
 CheatEngine.SDK.Engine.Runtime.RuntimeInfo.Host.get -> CheatEngine.SDK.Engine.Runtime.CheatEngineHostObservation?
+CheatEngine.SDK.Engine.Runtime.RuntimeInfo.HostVersionRelation.get -> CheatEngine.SDK.Engine.Runtime.CheatEngineHostVersionRelation
 CheatEngine.SDK.Engine.Runtime.RuntimeInfo.RuntimeInfo(CheatEngine.SDK.Engine.Runtime.CheatEngineHostObservation host, CheatEngine.SDK.Engine.Runtime.TargetArchitectureObservation? target, CheatEngine.SDK.Engine.Runtime.RuntimeCapabilities! capabilities) -> void
 CheatEngine.SDK.Engine.Runtime.RuntimeInfo.Target.get -> CheatEngine.SDK.Engine.Runtime.TargetArchitectureObservation?
 CheatEngine.SDK.Engine.Runtime.TargetArchitectureObservation
@@ -1074,6 +1082,9 @@ static CheatEngine.SDK.Engine.Processes.RuntimeProcessOperations.SelectAndObserv
 static CheatEngine.SDK.Engine.Processes.RuntimeProcessOperations.TryGetConfiguredPointerSize(out int rawBytes, out CheatEngine.SDK.Engine.Runtime.PointerSize pointerSize) -> CheatEngine.SDK.Engine.Processes.ProcessOperationStatus
 static CheatEngine.SDK.Engine.Runtime.CheatEngineHostObservation.operator !=(CheatEngine.SDK.Engine.Runtime.CheatEngineHostObservation left, CheatEngine.SDK.Engine.Runtime.CheatEngineHostObservation right) -> bool
 static CheatEngine.SDK.Engine.Runtime.CheatEngineHostObservation.operator ==(CheatEngine.SDK.Engine.Runtime.CheatEngineHostObservation left, CheatEngine.SDK.Engine.Runtime.CheatEngineHostObservation right) -> bool
+static CheatEngine.SDK.Engine.Runtime.CheatEngineVersion.ClassifyHostVersion(CheatEngine.SDK.Engine.Runtime.CheatEngineVersion? version) -> CheatEngine.SDK.Engine.Runtime.CheatEngineHostVersionRelation
+static CheatEngine.SDK.Engine.Runtime.CheatEngineVersion.MinimumHostReference.get -> CheatEngine.SDK.Engine.Runtime.CheatEngineVersion
+static CheatEngine.SDK.Engine.Runtime.CheatEngineVersion.NewestObservedHostReference.get -> CheatEngine.SDK.Engine.Runtime.CheatEngineVersion
 static CheatEngine.SDK.Engine.Runtime.RuntimeCapabilityId.CheatEngineBitness.get -> CheatEngine.SDK.Engine.Runtime.RuntimeCapabilityId
 static CheatEngine.SDK.Engine.Runtime.RuntimeCapabilityId.ConfiguredPointerSize.get -> CheatEngine.SDK.Engine.Runtime.RuntimeCapabilityId
 static CheatEngine.SDK.Engine.Runtime.RuntimeCapabilityId.CurrentProcess.get -> CheatEngine.SDK.Engine.Runtime.RuntimeCapabilityId

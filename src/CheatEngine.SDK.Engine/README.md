@@ -5,6 +5,34 @@
 The typed Cheat Engine object model for CheatEngine.SDK plugins: object handles, explicit ownership, addresses,
 zero-based indices and Cheat Engine's numeric constants.
 
+## Inspect a structure
+
+From an enabled plugin on the main thread, import `CheatEngine.SDK.Engine.Inspection`.
+For example, read up to 16 fields from the first global definition.
+
+```csharp
+StructureElementInfo[] fields = new StructureElementInfo[16];
+InspectionStatus result = StructureCatalog.TryReadElements(0, 0, fields, out StructureInfo header, out int copied);
+if (result == InspectionStatus.Success)
+{
+    foreach (StructureElementInfo field in fields.AsSpan(0, copied))
+    {
+        Console.WriteLine($"{header.Name}.{field.Name} +{field.Offset} ({field.ByteSize} bytes)");
+    }
+}
+```
+
+Use `TryGetStructures(headers, out int count)` to choose a definition. Supply a bounded
+`StructureInfo[]`. If it is too short, the call returns `DestinationTooSmall` and the required
+count. For a field page, advance the start index by the number copied. Stop at
+`header.ElementCount`. An empty buffer requests just the header. A start past the end or
+a missing definition returns `NotFound`. Check the status before using the buffer.
+
+Both indices start at zero. Names can repeat, and edits can reorder definitions between
+calls. Check the returned header on each page. Treat the results as snapshots, never as
+persistent identifiers. The raw `VariableTypeCode` also preserves unfamiliar CE types.
+These calls do not read process values, follow pointers or transfer ownership.
+
 ## Objective
 
 Give plugin code a small, typed vocabulary for the objects and values that Cheat Engine's Lua API hands out. A plugin

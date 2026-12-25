@@ -1,6 +1,6 @@
 # CheatEngine.SDK Roadmap
 
-**Updated December 22, 2026.** Outcome-based plan, not a delivery-date commitment. Current published baseline: SDK 3.0.0, used by Client 2.0.0 and MCP 2.1.0; see [changelog](CHANGELOG.md#300---2026-12-13) and [host profiles](tests/CheatEngine.SDK.LiveProbe/README.md#safety-boundary). Historical September work-item IDs and dependencies are preserved below.
+**Updated December 26, 2026.** Outcome-based plan, not a delivery-date commitment. Current published baseline: SDK 3.0.0, used by Client 2.0.0 and MCP 2.1.0; see [changelog](CHANGELOG.md#300---2026-12-13) and [host profiles](tests/CheatEngine.SDK.LiveProbe/README.md#safety-boundary). Historical September work-item IDs and dependencies are preserved below.
 
 ## Current development priorities
 
@@ -10,10 +10,10 @@ Package semantic versions are independent of CE host file versions. SDK owns hos
 
 | Priority | Work | Evidence / exit criteria |
 |---|---|---|
-| P0 | Current host-version diagnostics and one source of truth | [Draft #131](https://github.com/CheatEngineNet/CheatEngine.SDK/pull/131) introduces reference endpoints and typed relations. Exact-source assertions passed on .NET 10 and 11; full locked restore/package/Windows tests pending. Preserve native exact-host and ABI checks. |
+| P0 | Current host-version diagnostics and one source of truth | [Merged #131](https://github.com/CheatEngineNet/CheatEngine.SDK/pull/131) introduced reference endpoints and typed relations. Keep exact-source checks for both runtime profiles. Preserve native exact-host and ABI checks. |
 | P0 | Disposable host compatibility matrix | Reuse existing [live probe](tests/CheatEngine.SDK.LiveProbe/README.md), qualification target, Client private-copy runner and MCP smoke runner. Automate safe preparation/evidence collection where practical; review new official builds before widening support. |
 | P1 | Native interop and lifecycle reliability | Expand deterministic tests for thread affinity, activation rollback, re-enable, multi-plugin coexistence and stale Lua-state ownership. Publish diagnostics only for proven host rules; retain managed plugin loading rather than assuming Native AOT DLL unload support. |
-| P1 | Typed UI/forms and structure foundations | Inventory official CE Lua/host contracts; start with read-only object/form introspection and ownership-aware wrappers. Verify threading, cleanup and native host evidence before expanding typed wrappers; no guessed bindings. |
+| P1 | Read-only structure inspection | [#132](https://github.com/CheatEngineNet/CheatEngine.SDK/issues/132) adds bounded catalog and field reads. See the [fixture and host evidence](tests/CheatEngine.SDK.LivePlugin/README.md#verify-structure-inspection). The minimum host remains unverified. |
 | P1 | Generator and developer experience | Improve generated API ergonomics, diagnostics, template compatibility, documentation/IntelliSense and packed-consumer tests. Keep native details owned by SDK, not repeated in Client or MCP. |
 | P2 | Release compatibility and performance | Automated public API baseline and package-chain verification; measured startup, allocation and host-boundary latency with disposable test targets. Optimize observed bottlenecks. |
 

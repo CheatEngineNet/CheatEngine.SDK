@@ -389,6 +389,31 @@ CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo.ProcessId.get -> int?
 CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo.ProcessId.init -> void
 CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo.RegisteredSymbolListInfo() -> void
 CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo.RegisteredSymbolListInfo(string? Name, int? ProcessId) -> void
+CheatEngine.SDK.Engine.Inspection.StructureCatalog
+CheatEngine.SDK.Engine.Inspection.StructureElementInfo
+CheatEngine.SDK.Engine.Inspection.StructureElementInfo.ByteSize.get -> int
+CheatEngine.SDK.Engine.Inspection.StructureElementInfo.ByteSize.init -> void
+CheatEngine.SDK.Engine.Inspection.StructureElementInfo.Deconstruct(out string! Name, out int Offset, out int ByteSize, out int VariableTypeCode) -> void
+CheatEngine.SDK.Engine.Inspection.StructureElementInfo.Equals(CheatEngine.SDK.Engine.Inspection.StructureElementInfo other) -> bool
+CheatEngine.SDK.Engine.Inspection.StructureElementInfo.Name.get -> string!
+CheatEngine.SDK.Engine.Inspection.StructureElementInfo.Name.init -> void
+CheatEngine.SDK.Engine.Inspection.StructureElementInfo.Offset.get -> int
+CheatEngine.SDK.Engine.Inspection.StructureElementInfo.Offset.init -> void
+CheatEngine.SDK.Engine.Inspection.StructureElementInfo.StructureElementInfo() -> void
+CheatEngine.SDK.Engine.Inspection.StructureElementInfo.StructureElementInfo(string! Name, int Offset, int ByteSize, int VariableTypeCode) -> void
+CheatEngine.SDK.Engine.Inspection.StructureElementInfo.VariableTypeCode.get -> int
+CheatEngine.SDK.Engine.Inspection.StructureElementInfo.VariableTypeCode.init -> void
+CheatEngine.SDK.Engine.Inspection.StructureInfo
+CheatEngine.SDK.Engine.Inspection.StructureInfo.Deconstruct(out string! Name, out int Size, out int ElementCount) -> void
+CheatEngine.SDK.Engine.Inspection.StructureInfo.ElementCount.get -> int
+CheatEngine.SDK.Engine.Inspection.StructureInfo.ElementCount.init -> void
+CheatEngine.SDK.Engine.Inspection.StructureInfo.Equals(CheatEngine.SDK.Engine.Inspection.StructureInfo other) -> bool
+CheatEngine.SDK.Engine.Inspection.StructureInfo.Name.get -> string!
+CheatEngine.SDK.Engine.Inspection.StructureInfo.Name.init -> void
+CheatEngine.SDK.Engine.Inspection.StructureInfo.Size.get -> int
+CheatEngine.SDK.Engine.Inspection.StructureInfo.Size.init -> void
+CheatEngine.SDK.Engine.Inspection.StructureInfo.StructureInfo() -> void
+CheatEngine.SDK.Engine.Inspection.StructureInfo.StructureInfo(string! Name, int Size, int ElementCount) -> void
 CheatEngine.SDK.Engine.Inspection.SymbolList
 CheatEngine.SDK.Engine.Inspection.SymbolList.Equals(CheatEngine.SDK.Engine.Inspection.SymbolList other) -> bool
 CheatEngine.SDK.Engine.Inspection.SymbolList.Handle.get -> CheatEngine.SDK.Engine.Objects.CEObject
@@ -902,6 +927,8 @@ override CheatEngine.SDK.Engine.Inspection.DebuggerObservation.GetHashCode() -> 
 override CheatEngine.SDK.Engine.Inspection.ModuleMembership.GetHashCode() -> int
 override CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo.GetHashCode() -> int
 override CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo.GetHashCode() -> int
+override CheatEngine.SDK.Engine.Inspection.StructureElementInfo.GetHashCode() -> int
+override CheatEngine.SDK.Engine.Inspection.StructureInfo.GetHashCode() -> int
 override CheatEngine.SDK.Engine.Inspection.SymbolList.Equals(object? obj) -> bool
 override CheatEngine.SDK.Engine.Inspection.SymbolList.GetHashCode() -> int
 override CheatEngine.SDK.Engine.Inspection.SymbolList.ToString() -> string!
@@ -1026,6 +1053,12 @@ static CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo.operator !=(CheatE
 static CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo.operator ==(CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo left, CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo right) -> bool
 static CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo.operator !=(CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo left, CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo right) -> bool
 static CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo.operator ==(CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo left, CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo right) -> bool
+static CheatEngine.SDK.Engine.Inspection.StructureCatalog.TryGetStructures(System.Span<CheatEngine.SDK.Engine.Inspection.StructureInfo> destination, out int count) -> CheatEngine.SDK.Engine.Inspection.InspectionStatus
+static CheatEngine.SDK.Engine.Inspection.StructureCatalog.TryReadElements(int structureIndex, int startIndex, System.Span<CheatEngine.SDK.Engine.Inspection.StructureElementInfo> destination, out CheatEngine.SDK.Engine.Inspection.StructureInfo structure, out int count) -> CheatEngine.SDK.Engine.Inspection.InspectionStatus
+static CheatEngine.SDK.Engine.Inspection.StructureElementInfo.operator !=(CheatEngine.SDK.Engine.Inspection.StructureElementInfo left, CheatEngine.SDK.Engine.Inspection.StructureElementInfo right) -> bool
+static CheatEngine.SDK.Engine.Inspection.StructureElementInfo.operator ==(CheatEngine.SDK.Engine.Inspection.StructureElementInfo left, CheatEngine.SDK.Engine.Inspection.StructureElementInfo right) -> bool
+static CheatEngine.SDK.Engine.Inspection.StructureInfo.operator !=(CheatEngine.SDK.Engine.Inspection.StructureInfo left, CheatEngine.SDK.Engine.Inspection.StructureInfo right) -> bool
+static CheatEngine.SDK.Engine.Inspection.StructureInfo.operator ==(CheatEngine.SDK.Engine.Inspection.StructureInfo left, CheatEngine.SDK.Engine.Inspection.StructureInfo right) -> bool
 static CheatEngine.SDK.Engine.Inspection.SymbolList.FromHandle(CheatEngine.SDK.Engine.Objects.CEObject handle) -> CheatEngine.SDK.Engine.Inspection.SymbolList
 static CheatEngine.SDK.Engine.Inspection.SymbolList.Null.get -> CheatEngine.SDK.Engine.Inspection.SymbolList
 static CheatEngine.SDK.Engine.Inspection.SymbolList.Push(CheatEngine.SDK.Lua.State.LuaState state, CheatEngine.SDK.Engine.Inspection.SymbolList value) -> void
@@ -1185,6 +1218,10 @@ static CheatEngine.SDK.Engine.Targets.TargetSelectionObservation.operator ==(Che
 ~override CheatEngine.SDK.Engine.Inspection.RegisteredSymbolInfo.ToString() -> string
 ~override CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo.Equals(object obj) -> bool
 ~override CheatEngine.SDK.Engine.Inspection.RegisteredSymbolListInfo.ToString() -> string
+~override CheatEngine.SDK.Engine.Inspection.StructureElementInfo.Equals(object obj) -> bool
+~override CheatEngine.SDK.Engine.Inspection.StructureElementInfo.ToString() -> string
+~override CheatEngine.SDK.Engine.Inspection.StructureInfo.Equals(object obj) -> bool
+~override CheatEngine.SDK.Engine.Inspection.StructureInfo.ToString() -> string
 ~override CheatEngine.SDK.Engine.Inspection.SymbolRegistrationOptions.Equals(object obj) -> bool
 ~override CheatEngine.SDK.Engine.Inspection.SymbolRegistrationOptions.ToString() -> string
 ~override CheatEngine.SDK.Engine.Objects.EngineResourceOrigin.Equals(object obj) -> bool

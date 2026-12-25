@@ -12,6 +12,9 @@ under [1.0.0](#100---2026-09-20) before upgrading.
 
 ### Added
 
+- Read global structure definitions with `StructureCatalog.TryGetStructures` and page through their fields with
+  `TryReadElements`. Both calls copy metadata on the enabled plugin's main thread. They leave the supplied buffer
+  unchanged on failure. See the [usage example](src/CheatEngine.SDK.Engine/README.md#inspect-a-structure).
 - Classify a complete host file version against the minimum SDK reference (7.7.0.10621) and newest observed reference
   (7.7.3.10978) with `CheatEngineVersion.ClassifyHostVersion` or `RuntimeInfo.HostVersionRelation`. Other builds remain
   unverified by this comparison; the existing exact-binary qualification and runtime capability checks are unchanged.

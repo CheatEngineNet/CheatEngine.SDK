@@ -7,6 +7,8 @@
     <!-- An explicit number, never latest or preview. PolySharp supplies the compiler-recognized types; features that need runtime support stay unavailable. -->
     <LangVersion>14.0</LangVersion>
     <IsRoslynComponent>true</IsRoslynComponent>
+    <!-- Let design-time builds resolve project references between netstandard2.0 compiler components. -->
+    <ProduceReferenceAssembly>true</ProduceReferenceAssembly>
     <!-- RS1035: no file system, environment, console, current culture or Random inside the compiler. -->
     <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
     <!-- Second copy of the Roslyn pin on purpose: Directory.Build.targets fails the build (CESDK9002) when Directory.Packages.props disagrees. -->

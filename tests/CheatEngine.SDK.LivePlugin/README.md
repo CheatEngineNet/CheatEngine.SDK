@@ -5,6 +5,36 @@
 A real x64 Cheat Engine plugin, built with the same components a package consumer gets, that you load into Cheat Engine
 by hand.
 
+## Verify structure inspection
+
+Enable this plugin in a disposable host with an empty global structure list.
+From the Lua console run the following, adjusting the path to the checked-out script.
+
+```lua
+assert(dofile([[C:\fixtures\VerifyStructure.lua]])(cheatengine_sdk_live_field))
+```
+
+The script creates two fields at offsets 0 and 8, checks their names, offsets, sizes
+and type codes against CE, and tests end-of-page and missing-definition results.
+It removes and destroys its own definition even if a comparison fails. A successful
+run returns true and leaves the list empty. No process attachment is needed.
+
+On 2026-12-26 the same fixture passed in an offline Windows Sandbox with CE x64
+7.7.3.10978 on both .NET 11.0.1 and 10.0.15. Both plugin builds consumed a private
+`CheatEngine.SDK` 3.1.0-preview.1 test package. The version is local to this test.
+The clean host used only the three vendor scripts below plus the test driver.
+
+| Input | SHA-256 |
+| --- | --- |
+| SDK package | `598D770BE129F9D0F34202E19F6FDDECC87E979D1556CE4BE9310C626208503B` |
+| cheatengine-x86_64.exe | `396AFC3B9FC399B8CA317584EB4252E926CD337F8D49CFF0D19E0EF19FEAE9AA` |
+| celib.lua | `5871F4E9F6C06B5811C1F4B208B5D6869C5191E7CB5540F2B463D01E5541FAC2` |
+| monoscript.lua | `3F408C8E8D263B3718D64F617124F3FBB8A11E840AE41E9799ECF9157A43664D` |
+| SpeedhackV3.lua | `69DE7EE3F4563005B5BC34A27F720D9D6E714A14FE7D6E1C47D5CF0AECD93D9C` |
+
+This checks one feature on one host. The minimum build 7.7.0.10621, other host
+builds, multi-plugin operation and any future release package need independent evidence.
+
 ## Objective
 
 Load one plugin into Cheat Engine 7.7 and watch the whole chain work. It covers the generated entry point, the runtime
@@ -26,7 +56,7 @@ this one-plugin fixture says nothing about static-state isolation between separa
 | File                          | Content                                                                                                                                                                            |
 |-------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `CheatEngineSdkLivePlugin.cs` | The `[CheatEnginePlugin("CheatEngine.SDK Live Plugin")]` class. `OnEnable` logs the host context, registers the Lua functions and reads one integer. `OnDisable` unregisters them. |
-| `LiveFunctions.cs`            | `[LuaFunction("cheatengine_sdk_live_ping")]` returns 1, 2, 3 and so on. `[LuaFunction("cheatengine_sdk_live_status")]` returns a status string.                                    |
+| `LiveFunctions.cs`            | `cheatengine_sdk_live_ping` increments a counter, `cheatengine_sdk_live_status` reports status and `cheatengine_sdk_live_field` reads one structure field.                                    |
 | `MemoryBindings.cs`           | A `[LuaGlobal("readInteger")]` partial method: a typed call into a Cheat Engine Lua function.                                                                                      |
 
 The project references the six libraries directly, `CheatEngine.SDK.Analyzers`, `CheatEngine.SDK.Analyzers.CodeFixes`

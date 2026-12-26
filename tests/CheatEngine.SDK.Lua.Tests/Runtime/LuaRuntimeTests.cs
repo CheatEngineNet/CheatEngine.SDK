@@ -1,3 +1,4 @@
+using CheatEngine.SDK.Lua.Calls;
 using CheatEngine.SDK.Lua.Runtime;
 using CheatEngine.SDK.Lua.State;
 using CheatEngine.SDK.Lua.Tests.Support;
@@ -12,6 +13,47 @@ namespace CheatEngine.SDK.Lua.Tests.Runtime;
 [Trait("Category", "NativeLua")]
 public sealed class LuaRuntimeTests
 {
+	[Fact]
+	public void TryExecuteChunk_preserves_the_stack_and_copies_protected_errors()
+	{
+		LuaTest.RequireNativeLua();
+		using NativeLuaState state = new(false);
+		using RuntimeScope scope = new(state);
+		using LuaRuntimeOperation operation = LuaRuntime.AcquireOperation();
+		LuaState lua = operation.State;
+		lua.PushInteger(47);
+		int top = lua.Top;
+
+		Assert.Equal(LuaStatus.Ok, operation.TryExecuteChunk("return 1, 2"u8, default, out string? message));
+		Assert.Null(message);
+		Assert.Equal(top, lua.Top);
+
+		Assert.Equal(LuaStatus.SyntaxError, operation.TryExecuteChunk("return +"u8, "=syntax"u8, out message));
+		Assert.Contains("syntax", message, StringComparison.Ordinal);
+		Assert.Equal(top, lua.Top);
+
+		Assert.Equal(LuaStatus.RuntimeError, operation.TryExecuteChunk("local f; f()"u8, "=runtime"u8, out message));
+		Assert.Contains("runtime", message, StringComparison.Ordinal);
+		Assert.Equal(top, lua.Top);
+		Assert.True(lua.TryReadInteger(-1, out long sentinel));
+		Assert.Equal(47, sentinel);
+	}
+
+	[Fact]
+	public void TryExecuteChunk_rejects_an_uninitialized_or_disposed_operation()
+	{
+		LuaTest.RequireNativeLua();
+		using NativeLuaState state = new(false);
+		using RuntimeScope scope = new(state);
+		Assert.Throws<InvalidOperationException>(() => default(LuaRuntimeOperation).TryExecuteChunk(default, default, out _));
+		Assert.Throws<InvalidOperationException>(() =>
+		{
+			LuaRuntimeOperation operation = LuaRuntime.AcquireOperation();
+			operation.Dispose();
+			operation.TryExecuteChunk(default, default, out _);
+		});
+	}
+
 	[Fact]
 	public void Attach_publishes_the_binding_and_advances_the_attach_epoch_once()
 	{

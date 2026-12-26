@@ -107,6 +107,7 @@ CheatEngine.SDK.Lua.Runtime.LuaAdmissionStatus.NoStateForThread = 4 -> CheatEngi
 CheatEngine.SDK.Lua.Runtime.LuaAdmissionStatus.ThreadNotAdmitted = 5 -> CheatEngine.SDK.Lua.Runtime.LuaAdmissionStatus
 CheatEngine.SDK.Lua.Runtime.LuaAdmissionStatus.TransitionInProgress = 3 -> CheatEngine.SDK.Lua.Runtime.LuaAdmissionStatus
 CheatEngine.SDK.Lua.Runtime.LuaAdmissionStatus.Unknown = 0 -> CheatEngine.SDK.Lua.Runtime.LuaAdmissionStatus
+CheatEngine.SDK.Lua.Runtime.LuaRuntimeOperation.TryExecuteChunk(System.ReadOnlySpan<byte> source, System.ReadOnlySpan<byte> chunkName, out string? errorMessage) -> CheatEngine.SDK.Lua.Calls.LuaStatus
 CheatEngine.SDK.Lua.Runtime.LuaThreadAdmission
 CheatEngine.SDK.Lua.Runtime.LuaThreadAdmission.MainThreadOnly = 0 -> CheatEngine.SDK.Lua.Runtime.LuaThreadAdmission
 CheatEngine.SDK.Lua.Runtime.LuaThreadAdmission.WorkerThreads = 1 -> CheatEngine.SDK.Lua.Runtime.LuaThreadAdmission

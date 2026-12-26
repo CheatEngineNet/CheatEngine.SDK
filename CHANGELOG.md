@@ -10,6 +10,11 @@ under [1.0.0](#100---2026-09-20) before upgrading.
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-26
+
+Upgrade the existing `CheatEngine.SDK` reference to 3.1.0. Both .NET 11 and .NET 10 remain supported.
+Client 2.1 requires SDK 3.1 or later in the 3.x line. SDK 3.0 plugins keep their lifecycle signatures.
+
 ### Added
 
 - `LuaRuntimeOperation.TryExecuteChunk` restores the stack and returns a managed Lua error message.
@@ -25,6 +30,28 @@ under [1.0.0](#100---2026-09-20) before upgrading.
 
 - Treat a host file-version response with a missing packed version and a non-nil second value as malformed, rather than
   silently accepting it as an unknown host version. A legitimately unreadable version resource still reports no value.
+
+### Qualification
+
+- All 4,401 Release tests passed with the 3.1.0 rehearsal package, including .NET 10 and .NET 11 consumers.
+  The published package is built and tested separately by the release workflow.
+- On CE 7.7.3.10978 x64, the [two-field fixture](tests/CheatEngine.SDK.LivePlugin/README.md#verify-structure-inspection)
+  verified field paging and cleanup in offline Windows Sandbox on .NET 11.0.1 and 10.0.15.
+- Seven .NET 11 lifecycle checks on private host copies covered fault recovery, a nested disable request,
+  plugin names, two SDK 3 plugins, and SDK 1.0.0 alongside SDK 3.1.0 in both load orders.
+  The harness checked settings restoration and installation integrity. Use ASCII plugin names for exact display.
+
+### Qualification waivers
+
+These release-only limits apply on 2026-12-26. Unavailable checks remain unverified.
+
+- Q02, Q03, Q05–Q10 and Q40: CE 7.7.0.10621 was unavailable. The observed 7.7.3 host reported
+  an exports size of 48. A separate version-record query was not observed.
+- Q04: the second bootstrap argument was 6. Its meaning and the record's allocation capacity are unknown.
+  The final lifecycle checks excluded the optional tail probe.
+- Q06: the fixture supports factory and enable failures. A dedicated `BeginFailedEnableRollback`
+  injection has managed coverage only.
+- Q41: standalone Native AOT is tested. Loading a classic Native AOT plugin through CE is unsupported.
 
 ## [3.0.0] - 2026-12-13
 
@@ -351,6 +378,7 @@ Every pack is validated against the published 1.0.0 package, and each intentiona
 - The earlier project-specific exception hierarchy.
 - The NLog dependency.
 
+[3.1.0]: https://github.com/CheatEngineNet/CheatEngine.SDK/releases/tag/v3.1.0
 [3.0.0]: https://github.com/CheatEngineNet/CheatEngine.SDK/releases/tag/v3.0.0
 [2.0.2]: https://github.com/CheatEngineNet/CheatEngine.SDK/releases/tag/v2.0.2
 [2.0.1]: https://github.com/CheatEngineNet/CheatEngine.SDK/releases/tag/v2.0.1

@@ -81,12 +81,9 @@
     <!-- MinVer derives the version from the nearest v* tag, so CI must fetch full history and tags. -->
     <MinVerTagPrefix>v</MinVerTagPrefix>
     <!--
-      Floor for commits no v* tag covers yet. 3.0: plugin callbacks take the activation context (see src/CheatEngine.SDK/CompatibilitySuppressions.xml);
-      untagged commits build as 3.0.0-alpha.0.N, with AssemblyVersion 3.0.0.0. CESDK9007 fails a pack whose major does not
-      exceed the baseline's while intentional breaks are declared. Raise it to open the next line, never above the line
-      of the tag being released.
+      Open the 3.1 release line. AssemblyVersion stays 3.0.0.0 for binary compatibility.
     -->
-    <MinVerMinimumMajorMinor>3.0</MinVerMinimumMajorMinor>
+    <MinVerMinimumMajorMinor>3.1</MinVerMinimumMajorMinor>
   </PropertyGroup>
 
   <!-- Keyed on the project name only, so the props phase is early enough. -->

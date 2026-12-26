@@ -33,7 +33,7 @@ CheatEngine.SDK.Abi.Managed.PluginInitRecord.PluginInitRecord() -> void
 CheatEngine.SDK.Abi.Managed.PluginInitRecord.Version -> uint
 CheatEngine.SDK.Abi.Native.AddressListPluginInit
 CheatEngine.SDK.Abi.Native.AddressListPluginInit.AddressListPluginInit() -> void
-CheatEngine.SDK.Abi.Native.AddressListPluginInit.Callback -> delegate* unmanaged[Stdcall]<void*, CheatEngine.SDK.Abi.Bool32>
+CheatEngine.SDK.Abi.Native.AddressListPluginInit.Callback -> void*
 CheatEngine.SDK.Abi.Native.AddressListPluginInit.Name -> byte*
 CheatEngine.SDK.Abi.Native.AutoAssemblerPhase
 CheatEngine.SDK.Abi.Native.AutoAssemblerPhase.Finalize = 3 -> CheatEngine.SDK.Abi.Native.AutoAssemblerPhase
@@ -43,11 +43,29 @@ CheatEngine.SDK.Abi.Native.AutoAssemblerPhase.Phase2 = 2 -> CheatEngine.SDK.Abi.
 CheatEngine.SDK.Abi.Native.AutoAssemblerPluginInit
 CheatEngine.SDK.Abi.Native.AutoAssemblerPluginInit.AutoAssemblerPluginInit() -> void
 CheatEngine.SDK.Abi.Native.AutoAssemblerPluginInit.Callback -> delegate* unmanaged[Stdcall]<byte**, CheatEngine.SDK.Abi.Native.AutoAssemblerPhase, int, void>
+CheatEngine.SDK.Abi.Native.BoundedDebugEventObservationBuffer
+CheatEngine.SDK.Abi.Native.BoundedDebugEventObservationBuffer.BoundedDebugEventObservationBuffer(int capacity, CheatEngine.SDK.Abi.Native.DebugEventObservationOverflowPolicy overflowPolicy) -> void
+CheatEngine.SDK.Abi.Native.BoundedDebugEventObservationBuffer.Capacity.get -> int
+CheatEngine.SDK.Abi.Native.BoundedDebugEventObservationBuffer.Count.get -> int
+CheatEngine.SDK.Abi.Native.BoundedDebugEventObservationBuffer.DroppedObservationCount.get -> long
+CheatEngine.SDK.Abi.Native.BoundedDebugEventObservationBuffer.OverflowPolicy.get -> CheatEngine.SDK.Abi.Native.DebugEventObservationOverflowPolicy
+CheatEngine.SDK.Abi.Native.BoundedDebugEventObservationBuffer.TryPublish(in CheatEngine.SDK.Abi.Native.DebugEventObservation observation) -> bool
+CheatEngine.SDK.Abi.Native.BoundedDebugEventObservationBuffer.TryRead(out CheatEngine.SDK.Abi.Native.DebugEventObservation observation) -> bool
+CheatEngine.SDK.Abi.Native.DebugEventDecision
+CheatEngine.SDK.Abi.Native.DebugEventDecision.ContinueWithCheatEngine = 0 -> CheatEngine.SDK.Abi.Native.DebugEventDecision
+CheatEngine.SDK.Abi.Native.DebugEventDecision.PluginOwnsContinuation = 1 -> CheatEngine.SDK.Abi.Native.DebugEventDecision
+CheatEngine.SDK.Abi.Native.DebugEventDecisionHandler
+CheatEngine.SDK.Abi.Native.DebugEventObservation
+CheatEngine.SDK.Abi.Native.DebugEventObservation.DebugEventObservation() -> void
+CheatEngine.SDK.Abi.Native.DebugEventObservation.DebugEventObservation(long sequenceNumber, uint eventCode, uint processId, uint threadId) -> void
+CheatEngine.SDK.Abi.Native.DebugEventObservationOverflowPolicy
+CheatEngine.SDK.Abi.Native.DebugEventObservationOverflowPolicy.DropNewest = 0 -> CheatEngine.SDK.Abi.Native.DebugEventObservationOverflowPolicy
+CheatEngine.SDK.Abi.Native.DebugEventObservationOverflowPolicy.DropOldest = 1 -> CheatEngine.SDK.Abi.Native.DebugEventObservationOverflowPolicy
 CheatEngine.SDK.Abi.Native.DebugEventPluginInit
 CheatEngine.SDK.Abi.Native.DebugEventPluginInit.Callback -> delegate* unmanaged[Stdcall]<void*, int>
 CheatEngine.SDK.Abi.Native.DebugEventPluginInit.DebugEventPluginInit() -> void
 CheatEngine.SDK.Abi.Native.DisassemblerContextPluginInit
-CheatEngine.SDK.Abi.Native.DisassemblerContextPluginInit.Callback -> delegate* unmanaged[Stdcall]<nuint*, CheatEngine.SDK.Abi.Bool32>
+CheatEngine.SDK.Abi.Native.DisassemblerContextPluginInit.Callback -> void*
 CheatEngine.SDK.Abi.Native.DisassemblerContextPluginInit.CallbackOnPopup -> void*
 CheatEngine.SDK.Abi.Native.DisassemblerContextPluginInit.DisassemblerContextPluginInit() -> void
 CheatEngine.SDK.Abi.Native.DisassemblerContextPluginInit.Name -> byte*
@@ -102,6 +120,10 @@ override CheatEngine.SDK.Abi.Bool32.ToString() -> string!
 override CheatEngine.SDK.Abi.Bool8.Equals(object? obj) -> bool
 override CheatEngine.SDK.Abi.Bool8.GetHashCode() -> int
 override CheatEngine.SDK.Abi.Bool8.ToString() -> string!
+readonly CheatEngine.SDK.Abi.Native.DebugEventObservation.EventCode -> uint
+readonly CheatEngine.SDK.Abi.Native.DebugEventObservation.ProcessId -> uint
+readonly CheatEngine.SDK.Abi.Native.DebugEventObservation.SequenceNumber -> long
+readonly CheatEngine.SDK.Abi.Native.DebugEventObservation.ThreadId -> uint
 static CheatEngine.SDK.Abi.AbiArchitecture.IsSupported.get -> bool
 static CheatEngine.SDK.Abi.AbiArchitecture.ThrowIfUnsupported() -> void
 static CheatEngine.SDK.Abi.Bool32.False.get -> CheatEngine.SDK.Abi.Bool32
@@ -124,3 +146,4 @@ static CheatEngine.SDK.Abi.Bool8.operator !=(CheatEngine.SDK.Abi.Bool8 left, Che
 static CheatEngine.SDK.Abi.Bool8.operator ==(CheatEngine.SDK.Abi.Bool8 left, CheatEngine.SDK.Abi.Bool8 right) -> bool
 static CheatEngine.SDK.Abi.Bool8.operator false(CheatEngine.SDK.Abi.Bool8 value) -> bool
 static CheatEngine.SDK.Abi.Bool8.operator true(CheatEngine.SDK.Abi.Bool8 value) -> bool
+virtual CheatEngine.SDK.Abi.Native.DebugEventDecisionHandler.Invoke(in CheatEngine.SDK.Abi.Native.DebugEventObservation observation) -> CheatEngine.SDK.Abi.Native.DebugEventDecision

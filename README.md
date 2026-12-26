@@ -21,8 +21,8 @@ Explore [record diagnostics and named scans](src/CheatEngine.SDK.Engine/README.m
 [local debugging](src/CheatEngine.SDK.Engine/README.md#own-a-local-debugger-session) and
 [plugin callbacks](src/CheatEngine.SDK.Engine/README.md#timers-shortcuts-and-record-notifications).
 
-The current source also supports [read-only structure inspection](src/CheatEngine.SDK.Engine/README.md#inspect-a-structure).
-This API is newer than SDK 3.0.0. See the [roadmap](ROADMAP.md) for what has been tested and what still needs release evidence.
+SDK 3.1 adds [read-only structure inspection](src/CheatEngine.SDK.Engine/README.md#inspect-a-structure).
+See the [roadmap](ROADMAP.md) for what has been tested and what still needs release evidence.
 
 ## Requirements
 
@@ -41,7 +41,7 @@ A Native AOT library cannot safely follow the host's unload lifecycle.
 
 ## Install
 
-Install [CheatEngine.SDK 3.0.0](https://www.nuget.org/packages/CheatEngine.SDK/3.0.0) from NuGet.
+Install [CheatEngine.SDK 3.1.0](https://www.nuget.org/packages/CheatEngine.SDK/3.1.0) from NuGet.
 **Upgrading from SDK 2?** Accept a `PluginContext` in both lifecycle overrides and rebuild your plugin.
 The [migration guide](MIGRATION.md) shows both signatures and the cleanup sequence.
 
@@ -50,7 +50,7 @@ Create an x64 class library. For a .NET 10 host, substitute `net10.0` in the fir
 ```powershell
 dotnet new classlib -n MyPlugin -f net11.0
 Set-Location MyPlugin
-dotnet add package CheatEngine.SDK --version 3.0.0
+dotnet add package CheatEngine.SDK --version 3.1.0
 ```
 
 Add the following settings inside the existing `PropertyGroup` in `MyPlugin.csproj`.

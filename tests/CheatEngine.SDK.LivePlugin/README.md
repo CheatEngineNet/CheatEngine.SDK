@@ -21,12 +21,12 @@ run returns true and leaves the list empty. No process attachment is needed.
 
 On 2026-12-26 the same fixture passed in an offline Windows Sandbox with CE x64
 7.7.3.10978 on both .NET 11.0.1 and 10.0.15. Both plugin builds consumed a private
-`CheatEngine.SDK` 3.1.0-preview.1 test package. The version is local to this test.
+`CheatEngine.SDK` 3.1.0 rehearsal package. Its hash identifies the test input only.
 The clean host used only the three vendor scripts below plus the test driver.
 
 | Input | SHA-256 |
 | --- | --- |
-| SDK package | `598D770BE129F9D0F34202E19F6FDDECC87E979D1556CE4BE9310C626208503B` |
+| SDK package | `0935D932FAF334743E54FE8D2D1EA2B8C3CD9E781B5A42C98CDBEDC03AFBC794` |
 | cheatengine-x86_64.exe | `396AFC3B9FC399B8CA317584EB4252E926CD337F8D49CFF0D19E0EF19FEAE9AA` |
 | celib.lua | `5871F4E9F6C06B5811C1F4B208B5D6869C5191E7CB5540F2B463D01E5541FAC2` |
 | monoscript.lua | `3F408C8E8D263B3718D64F617124F3FBB8A11E840AE41E9799ECF9157A43664D` |

@@ -33,6 +33,31 @@ public sealed class EnumContractTests
 	/// <summary>Reviewed additions to a frozen enum (for example a new Cheat Engine constant), as "Type.Member". Empty.</summary>
 	private static readonly HashSet<string> s_reviewedFrozenEnumAdditions = new(StringComparer.Ordinal);
 
+	// Shipped API files advance on release. Keep the 1.0.0 baseline independent of that moving set.
+	private static readonly HashSet<string> s_originalEnums = new(s_frozenEnums, StringComparer.Ordinal)
+	{
+		"CheatEngine.SDK.Abi.Native.AutoAssemblerPhase",
+		"CheatEngine.SDK.Abi.Native.PluginType",
+		"CheatEngine.SDK.Engine.Errors.EngineFailureKind",
+		"CheatEngine.SDK.Engine.Errors.EngineMarshallingDirection",
+		"CheatEngine.SDK.Engine.Inspection.InspectionStatus",
+		"CheatEngine.SDK.Engine.Inspection.MemoryRegionState",
+		"CheatEngine.SDK.Engine.Inspection.MemoryRegionType",
+		"CheatEngine.SDK.Engine.Memory.MemoryAccessFailure",
+		"CheatEngine.SDK.Engine.Runtime.RuntimeArchitectureRequirement",
+		"CheatEngine.SDK.Engine.Runtime.RuntimeArchitectureScope",
+		"CheatEngine.SDK.Engine.Runtime.RuntimeCapabilityAvailabilityState",
+		"CheatEngine.SDK.Engine.Runtime.RuntimeOwnership",
+		"CheatEngine.SDK.Engine.Runtime.RuntimeReturnSemantics",
+		"CheatEngine.SDK.Engine.Runtime.RuntimeThreadRequirement",
+		"CheatEngine.SDK.Engine.Scanning.Values.MemoryScanFailureKind",
+		"CheatEngine.SDK.Engine.Scanning.Values.MemoryScanState",
+		"CheatEngine.SDK.Hosting.Bootstrap.PluginHostLifecyclePhase",
+		"CheatEngine.SDK.Hosting.Diagnostics.HostLogLevel",
+		"CheatEngine.SDK.Lua.Calls.LuaComparison",
+		"CheatEngine.SDK.Lua.State.LuaType"
+	};
+
 	/// <summary>Every enum type declared since 1.0.0, with its category. A new enum must be added here.</summary>
 	private static readonly Dictionary<string, EnumCategory> s_addedEnums = new(StringComparer.Ordinal)
 	{
@@ -139,15 +164,8 @@ public sealed class EnumContractTests
 	[Fact]
 	public void Every_enum_added_after_1_0_0_is_classified()
 	{
-		Dictionary<string, SortedDictionary<string, long>> shipped = EnumMembers(static l => l.Shipped);
-		SortedSet<string> added = new(StringComparer.Ordinal);
-		foreach (string enumType in EnumMembers(static l => l.Declared).Keys)
-		{
-			if (!shipped.ContainsKey(enumType))
-			{
-				added.Add(enumType);
-			}
-		}
+		SortedSet<string> added = new(EnumMembers(static l => l.Declared).Keys, StringComparer.Ordinal);
+		added.ExceptWith(s_originalEnums);
 
 		SortedSet<string> classified = new(s_addedEnums.Keys, StringComparer.Ordinal);
 		Assert.True(added.SetEquals(classified),

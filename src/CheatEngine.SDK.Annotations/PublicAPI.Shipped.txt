@@ -12,6 +12,9 @@ CheatEngine.SDK.Annotations.Lua.LuaFunctionAttribute.Name.get -> string!
 CheatEngine.SDK.Annotations.Lua.LuaGlobalAttribute
 CheatEngine.SDK.Annotations.Lua.LuaGlobalAttribute.LuaGlobalAttribute(string! name) -> void
 CheatEngine.SDK.Annotations.Lua.LuaGlobalAttribute.Name.get -> string!
+CheatEngine.SDK.Annotations.Lua.LuaMarshallerAttribute
+CheatEngine.SDK.Annotations.Lua.LuaMarshallerAttribute.LuaMarshallerAttribute(System.Type! marshallerType) -> void
+CheatEngine.SDK.Annotations.Lua.LuaMarshallerAttribute.MarshallerType.get -> System.Type!
 CheatEngine.SDK.Annotations.Lua.LuaMethodAttribute
 CheatEngine.SDK.Annotations.Lua.LuaMethodAttribute.LuaMethodAttribute(string! name) -> void
 CheatEngine.SDK.Annotations.Lua.LuaMethodAttribute.Name.get -> string!

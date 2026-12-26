@@ -3,7 +3,7 @@
 NuGet releases are produced by `.github/workflows/release.yml` from version tags. This document describes the chain,
 how to prepare and publish a release, and how anyone can verify one afterwards.
 
-> **Release evidence.** The 2.0 and 3.0 lines use this release chain. The older 1.0.0 release predates it: its GitHub release
+> **Release evidence.** The 2.x and 3.x lines use this release chain. The older 1.0.0 release predates it: its GitHub release
 > carries the nupkg only (no SBOM or checksums) and is not immutable. There is no automated qualification gate: before
 > tagging a stable release, the maintainer confirms against the audit's Q02-Q10, Q40 and Q41 register (analyses/20 of
 > the audit dossier) that the release is not claiming host qualification it has not earned, and records any open row
@@ -115,11 +115,9 @@ releases were disabled.
 
    `### Removed` and `### Deprecated` are used as Keep a Changelog defines them. Add a `### Qualification waivers`
    section for any open items identified during the [qualification review](#qualification).
-2. **Version line.** The 3.0 line is set by `MinVerMinimumMajorMinor` in `Directory.Build.props` (`3.0`); the exact
+2. **Version line.** The 3.1 line is set by `MinVerMinimumMajorMinor` in `Directory.Build.props` (`3.1`); the exact
    version comes from the `v<major>.<minor>.<patch>` tag.
-3. **API compatibility.** Every pack validates `lib/net10.0` against the published 2.0.2 package, and
-   `src/CheatEngine.SDK/CompatibilitySuppressions.xml` lists exactly the intentional breaks; nothing else may differ.
-   Every suppressed break has a `### Changed`, `### Removed` or `### Security` entry in the version's section.
+3. **API compatibility.** Every pack compares both target frameworks against SDK 3.0.0. A minor release must preserve the baseline API. Document any intentional break in the changelog of a future major release.
 4. **Local validation** from the repository root, with .NET SDK 11.0.101:
 
    ```powershell
@@ -128,13 +126,13 @@ releases were disabled.
    dotnet test --solution CheatEngine.SDK.slnx -c Debug --no-build --fail-skips on --filter-not-trait "Category=Packaging"
    dotnet build-server shutdown
    dotnet build CheatEngine.SDK.slnx -c Release --no-restore
-   dotnet pack src/CheatEngine.SDK -c Release -o artifacts/nuget -p:MinVerVersionOverride=3.0.0 --no-restore
-   $env:CESDK_PACKAGED_UMBRELLA_NUPKG = (Resolve-Path artifacts/nuget/CheatEngine.SDK.3.0.0.nupkg).Path
+   dotnet pack src/CheatEngine.SDK -c Release -o artifacts/nuget -p:MinVerVersionOverride=3.1.0 --no-restore
+   $env:CESDK_PACKAGED_UMBRELLA_NUPKG = (Resolve-Path artifacts/nuget/CheatEngine.SDK.3.1.0.nupkg).Path
    dotnet test --solution CheatEngine.SDK.slnx -c Release --no-build --fail-skips on
    Remove-Item Env:CESDK_PACKAGED_UMBRELLA_NUPKG
    ```
 
-   Replace `3.0.0` with the version you rehearse; the pack needs nuget.org once for package validation. The Release test
+   Replace `3.1.0` with the version you rehearse; the pack needs nuget.org once for package validation. The Release test
    run consumes exactly the packed file, as CI's Release leg does
    ([exact-package run](tests/CheatEngine.SDK.Tests/README.md#run-the-tests)). This local package is a rehearsal: never
    upload or publish it.
@@ -163,8 +161,8 @@ The release commit must first land on the first-parent history of `main`; the wo
 commit. From an up-to-date `main` checkout:
 
 ```powershell
-git tag -a v3.0.0 -m "Release 3.0.0"
-git push origin v3.0.0
+git tag -a v3.1.0 -m "Release 3.1.0"
+git push origin v3.1.0
 ```
 
 The tag starts the chain of the [overview](#overview). When `draft-release` finishes, the draft release already shows
@@ -179,7 +177,7 @@ checksums.
 Anyone can check a release without trusting this repository's word:
 
 ```powershell
-$v = '3.0.0'
+$v = '3.1.0'
 gh release download "v$v" -R CheatEngineNet/CheatEngine.SDK -D release
 Set-Location release
 
@@ -228,11 +226,11 @@ failure: CI rebuilds the bridge with its pinned toolset.
 
 On `main`, in one pull request after the release:
 
-1. Keep `MinVerMinimumMajorMinor` in `Directory.Build.props` at `3.0` while shipping 3.0.x patches from
-   this branch. The package tests reject versions below that floor. Raise it to `3.1` only when this branch
-   will no longer produce 3.0.x releases.
+1. Keep `MinVerMinimumMajorMinor` in `Directory.Build.props` at `3.1` while shipping 3.1.x patches from
+   this branch. The package tests reject versions below that floor. Raise it to `3.2` only when this branch
+   will no longer produce 3.1.x releases.
 2. Set `PackageValidationBaselineVersion` in `src/CheatEngine.SDK/CheatEngine.SDK.csproj` to the released version.
-3. Delete `src/CheatEngine.SDK/CompatibilitySuppressions.xml`: the new baseline already contains those changes.
+3. Retire any compatibility suppressions for breaks already included in the new baseline.
 4. For each shipping library, apply the `*REMOVED*` lines of `PublicAPI.Unshipped.txt` to `PublicAPI.Shipped.txt`, move
    the other lines into `PublicAPI.Shipped.txt` (ordinally sorted), and leave `PublicAPI.Unshipped.txt` with its
    `#nullable enable` header only.

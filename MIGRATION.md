@@ -8,11 +8,11 @@ you have rebuilt and tested the replacement. For a Client plugin, use Client 2 w
 ## 1. Pick a runtime and package
 
 Run this command in the directory containing your plugin project to upgrade from NuGet.
-If you tested a local 3.0.0 build, remove its temporary feed from the project and restore with a fresh
+If you tested a local 3.1.0 build, remove its temporary feed from the project and restore with a fresh
 NuGet package cache so the rehearsal binaries cannot shadow the published package.
 
 ```powershell
-dotnet add package CheatEngine.SDK --version 3.0.0
+dotnet add package CheatEngine.SDK --version 3.1.0
 ```
 
 Use a direct package reference so you get the entry point, analyzers, Lua generator and native bridge.

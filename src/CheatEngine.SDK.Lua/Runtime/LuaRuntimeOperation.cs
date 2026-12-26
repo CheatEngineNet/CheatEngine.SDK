@@ -1,3 +1,6 @@
+using System;
+
+using CheatEngine.SDK.Lua.Calls;
 using CheatEngine.SDK.Lua.State;
 
 namespace CheatEngine.SDK.Lua.Runtime;
@@ -29,6 +32,32 @@ public ref struct LuaRuntimeOperation
 	public LuaState State
 	{
 		get;
+	}
+
+	/// <summary>
+	///     Runs a trusted text chunk under Lua error protection and restores the original stack on return.
+	/// </summary>
+	/// <param name="source">UTF-8 Lua source.</param>
+	/// <param name="chunkName">UTF-8 name for diagnostics, or an empty span for the default name.</param>
+	/// <param name="errorMessage">A managed copy of the Lua error message on failure, otherwise null.</param>
+	/// <returns>The load or call status. Any values returned by the chunk are discarded.</returns>
+	/// <exception cref="InvalidOperationException">The operation has no active Lua admission.</exception>
+	/// <remarks>
+	///     Call on the acquiring thread before disposal. Error protection does not isolate a script or roll back its
+	///     side effects. Keep authorization checks at the caller.
+	/// </remarks>
+	public readonly LuaStatus TryExecuteChunk(ReadOnlySpan<byte> source, ReadOnlySpan<byte> chunkName,
+		out string? errorMessage)
+	{
+		if (!_admitted || State.IsNull)
+		{
+			throw new InvalidOperationException("An active Lua operation is required.");
+		}
+
+		using LuaFrame frame = new(State);
+		LuaStatus status = State.TryExecute(source, 0, chunkName);
+		errorMessage = status.IsOk ? null : LuaError.FromStack(State, status).Message;
+		return status;
 	}
 
 	/// <summary>

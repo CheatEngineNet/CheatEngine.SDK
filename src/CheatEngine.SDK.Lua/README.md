@@ -87,6 +87,17 @@ coroutine through lua_newthread and roots it in the main registry. That coroutin
 shares the main virtual machine, heap and registry. A different worker pointer therefore does not establish an
 independent Lua heap or a safe concurrent-execution policy.
 
+### Protected text chunks
+
+For a trusted plugin script that returns no values, call `operation.TryExecuteChunk(source, chunkName, out var message)`
+on an active `LuaRuntimeOperation`. Both inputs are UTF-8 bytes. Pass an empty name to use the default.
+Check `status.IsOk` on the returned status. On failure, the managed message survives frame cleanup.
+The operation discards return values and restores the original stack on success, syntax failure and runtime
+failure. Continue to use `LuaState.TryExecute` with a `LuaFrame` if you need to inspect return values.
+
+Lua error protection cannot prevent side effects or isolate untrusted input. Keep the existing thread,
+admission and authorization checks. Client requires `EnableUnsafeLuaExecution` for caller-supplied scripts.
+
 ### Threading and admission (ADR-07)
 
 `LuaRuntime`'s lifecycle admission (`AcquireOperation()` and its family) is not a process-wide Lua mutex and never the

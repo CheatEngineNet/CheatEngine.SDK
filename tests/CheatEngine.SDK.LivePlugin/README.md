@@ -56,7 +56,7 @@ this one-plugin fixture says nothing about static-state isolation between separa
 | File                          | Content                                                                                                                                                                            |
 |-------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `CheatEngineSdkLivePlugin.cs` | The `[CheatEnginePlugin("CheatEngine.SDK Live Plugin")]` class. `OnEnable` logs the host context, registers the Lua functions and reads one integer. `OnDisable` unregisters them. |
-| `LiveFunctions.cs`            | `[LuaFunction("cheatengine_sdk_live_ping")]` returns 1, 2, 3 and so on. `[LuaFunction("cheatengine_sdk_live_status")]` returns a status string.                                    |
+| `LiveFunctions.cs`            | `cheatengine_sdk_live_ping` increments a counter, `cheatengine_sdk_live_status` reports status and `cheatengine_sdk_live_field` reads one structure field.                                    |
 | `MemoryBindings.cs`           | A `[LuaGlobal("readInteger")]` partial method: a typed call into a Cheat Engine Lua function.                                                                                      |
 
 The project references the six libraries directly, `CheatEngine.SDK.Analyzers`, `CheatEngine.SDK.Analyzers.CodeFixes`

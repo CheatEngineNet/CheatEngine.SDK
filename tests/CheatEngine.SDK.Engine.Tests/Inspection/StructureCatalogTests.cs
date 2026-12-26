@@ -109,6 +109,56 @@ public sealed class StructureCatalogTests
 	}
 
 	[Fact]
+	public void Page_CountsUtf8BytesAcrossTheHeaderAndAllFieldsBeforePublishing()
+	{
+		EngineTest.RequireNativeLua();
+		using NativeLuaState lua = new();
+		using HostScope scope = new(lua);
+		EngineTest.Run(scope.State, """
+			local name = string.rep('β', 2048)
+			function getStructureCount() return 1 end
+			function getStructure()
+			  return {Name=name, Size=1024, Count=1024, getElement=function(i)
+			    return {Name=i == 1023 and 'x' or name, Offset=i, Vartype=0, getBytesize=function() return 1 end}
+			  end}
+			end
+			"""u8);
+
+		// Header plus 1,023 fields fit exactly. One more byte must fail the entire page.
+		StructureElementInfo[] fields = new StructureElementInfo[1024];
+		Assert.Equal(InspectionStatus.Success, StructureCatalog.TryReadElements(0, 0, fields.AsSpan(0, 1023),
+			out StructureInfo header, out int count));
+		Assert.Equal(1023, count);
+		Assert.Equal(2048, header.Name.Length);
+		Assert.Equal(1022, fields[1022].Offset);
+		StructureElementInfo sentinel = new("old", 0, 4, 2);
+		Array.Fill(fields, sentinel);
+		Assert.Equal(InspectionStatus.DestinationTooSmall, StructureCatalog.TryReadElements(0, 0, fields,
+			out header, out count));
+		Assert.Equal(default, header);
+		Assert.Equal(0, count);
+		Assert.All(fields, field => Assert.Equal(sentinel, field));
+		Assert.Equal(0, scope.State.Top);
+
+		Assert.Equal(InspectionStatus.Success, StructureCatalog.TryReadElements(0, 1023, fields,
+			out _, out count));
+		Assert.Equal(1, count);
+		Assert.Equal("x", fields[0].Name);
+		Assert.Equal(sentinel, fields[1]);
+	}
+
+	[Fact]
+	public void Page_ValidatesIndicesAndRefusesCallsOutsideAnActivation()
+	{
+		Assert.Throws<ArgumentOutOfRangeException>("structureIndex",
+			() => StructureCatalog.TryReadElements(-1, 0, [], out _, out _));
+		Assert.Throws<ArgumentOutOfRangeException>("startIndex",
+			() => StructureCatalog.TryReadElements(0, -1, [], out _, out _));
+		Assert.Throws<InvalidOperationException>(() => StructureCatalog.TryReadElements(0, 0, [], out _, out _));
+		Assert.Throws<InvalidOperationException>(() => StructureCatalog.TryGetStructures([], out _));
+	}
+
+	[Fact]
 	public void Catalog_RejectsMalformedCountsAndDoesNotReadMissingGlobalsAsEmpty()
 	{
 		EngineTest.RequireNativeLua();

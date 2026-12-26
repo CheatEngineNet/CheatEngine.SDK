@@ -21,6 +21,9 @@ Explore [record diagnostics and named scans](src/CheatEngine.SDK.Engine/README.m
 [local debugging](src/CheatEngine.SDK.Engine/README.md#own-a-local-debugger-session) and
 [plugin callbacks](src/CheatEngine.SDK.Engine/README.md#timers-shortcuts-and-record-notifications).
 
+The current source also supports [read-only structure inspection](src/CheatEngine.SDK.Engine/README.md#inspect-a-structure).
+This API is newer than SDK 3.0.0. See the [roadmap](ROADMAP.md) for what has been tested and what still needs release evidence.
+
 ## Requirements
 
 Use a managed Cheat Engine 7.7 x64 host with `hostfxr`.

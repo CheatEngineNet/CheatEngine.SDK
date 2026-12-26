@@ -38,7 +38,7 @@ To create the package locally:
 dotnet pack src/CheatEngine.SDK -c Release -o artifacts/nuget
 ```
 
-The pack validates the API against the published CheatEngine.SDK 2.0.2 package, so it needs nuget.org once, and it
+The pack validates the API against the published CheatEngine.SDK 3.0.0 package, so it needs nuget.org once, and it
 embeds the SPDX SBOM.
 
 For manual host validation, use the [live-plugin guide](tests/CheatEngine.SDK.LivePlugin/README.md).
@@ -174,14 +174,14 @@ rules and their fixes.
 ## Public API and compatibility
 
 - The six shipping libraries under `src/` track their public API in `PublicAPI.Shipped.txt`, the surface of the
-  published 1.0.0 package, and `PublicAPI.Unshipped.txt`, the delta. A public API change updates
+  published 3.0.0 package, and `PublicAPI.Unshipped.txt`, the changes since 3.0.0. A public API change updates
   `PublicAPI.Unshipped.txt` in the same commit (RS0016 and RS0017 fail the build otherwise). `PublicAPI.Shipped.txt`
   changes only at a release.
 - Preserve shipped signatures and behavior when adding a replacement. Document parameters, results, errors and
   ownership in XML. For a planned deprecation, name the replacement in the XML summary and changelog, provide a
   migration example, and check existing consumers with warnings as errors before introducing a warning-only
   `[Obsolete]` diagnostic with a stable ID and help link. Keep the old implementation callable until a major release.
-- Every pack is validated against CheatEngine.SDK 2.0.2. An intentional break is declared in
+- Every pack is validated against CheatEngine.SDK 3.0.0. An intentional break is declared in
   `src/CheatEngine.SDK/CompatibilitySuppressions.xml`, with its `*REMOVED*` line and a CHANGELOG entry. The file is
   regenerated locally by the maintainer who integrates the change, never by CI.
 - An enum added since 1.0.0 that reports a status or an outcome starts with a neutral zero member (`Unknown`); enums
@@ -263,7 +263,7 @@ request.
 
 ## Releases
 
-Versions are derived by MinVer from the nearest `v*` tag; the current minimum major/minor line is `3.0`, as configured
+Versions are derived by MinVer from the nearest `v*` tag; the current minimum major/minor line is `3.1`, as configured
 in [`Directory.Build.props`](Directory.Build.props). Pushing a valid `v<major>.<minor>.<patch>` tag (an optional SemVer
 prerelease is allowed) starts the draft-first release workflow. It builds and tests the tag, attests the package
 (provenance and SPDX 2.2 SBOM), and creates a draft release with the package, the SBOM, `SHA256SUMS` and the sigstore

@@ -17,9 +17,7 @@ have to implement its own version, stack and ownership checks.
 
 ## Release gates still open
 
-- SDK 3.0.0 is the [published baseline](CHANGELOG.md#300---2026-12-13). It predates the new structure
-  and protected chunk APIs. Publish and verify a containing SDK before updating Client's production NuGet floor. Use .NET 11
-  by default and keep the .NET 10 consumer gate.
+- [SDK 3.1.0](CHANGELOG.md#310---2026-12-26) is the first package with the structure and protected chunk APIs required by Client 2.1. Use .NET 11 by default and keep the .NET 10 consumer gate.
 - CE 7.7.0.10621 remains **unverified for these changes**. The [live probe](tests/CheatEngine.SDK.LiveProbe/README.md#safety-boundary)
   identifies the reviewed binaries. Check any other build independently. A passing fixture on one build
   does not establish support across a version range.

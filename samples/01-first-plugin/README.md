@@ -36,13 +36,13 @@ as a compiler message before Cheat Engine ever starts.
 
 ### 1. Create the project
 
-This example targets .NET 11 with SDK 11.0.101 and installs CheatEngine.SDK 3.0.0 from NuGet.
+This example targets .NET 11 with SDK 11.0.101 and installs CheatEngine.SDK 3.1.0 from NuGet.
 The package includes assemblies for both targets. For a .NET 10 host, use `net10.0` throughout.
 
 ```powershell
 dotnet new classlib -n MyPlugin -f net11.0
 Set-Location MyPlugin
-dotnet add package CheatEngine.SDK --version 3.0.0
+dotnet add package CheatEngine.SDK --version 3.1.0
 Remove-Item Class1.cs
 ```
 
@@ -59,7 +59,7 @@ this:
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="CheatEngine.SDK" Version="3.0.0" />
+    <PackageReference Include="CheatEngine.SDK" Version="3.1.0" />
   </ItemGroup>
 </Project>
 ```

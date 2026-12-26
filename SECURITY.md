@@ -8,7 +8,8 @@ fixes, how to report a vulnerability privately, and how to check that a package 
 
 | Version | Package | How we handle security reports |
 |---|---|---|
-| 3.0.x | `CheatEngine.SDK` on NuGet | Report issues privately. Fixes are developed on `main`. |
+| 3.1.x | `CheatEngine.SDK` on NuGet | Report issues privately. Fixes are developed on `main`. |
+| 3.0.x | `CheatEngine.SDK` on NuGet | Upgrade to 3.1.x for fixes. |
 | 2.0.x | `CheatEngine.SDK` on NuGet | See the backport limits below and [migrate to SDK 3](MIGRATION.md). |
 | Earlier versions, including `CESDK` | Historical packages | Upgrade to the latest published [CheatEngine.SDK](CHANGELOG.md). |
 

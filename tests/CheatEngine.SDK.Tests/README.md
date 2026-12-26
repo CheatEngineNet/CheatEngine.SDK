@@ -179,7 +179,7 @@ the TRX report names the file the facts are about.
   `<major>.0.0.0` as its assembly version, and no repository contract file (`CompatibilitySuppressions.xml`, PublicAPI
   files, lock files) is packed (`Package_version_is_on_the_minver_minimum_line_or_later`,
   `Embedded_assemblies_carry_the_package_major_as_assembly_version`, `Package_carries_no_repository_contract_file`).
-  The pack itself also runs package validation against the published 1.0.0 baseline, so it needs nuget.org once.
+  The pack itself also runs package validation against the published 3.0.0 baseline, so it needs nuget.org once.
 - The live plugin folders the solution builds (`CheatEngine.SDK.LivePlugin` and the two coexistence plugins, in the
   configuration of the test run) are deployable on their own: every file their `.deps.json` promises is present, the
   bootstrap assemblies are listed, no unlisted SDK assembly is deployed, the runtime policy is `net10.0` on

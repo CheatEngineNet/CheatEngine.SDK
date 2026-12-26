@@ -174,7 +174,7 @@ rules and their fixes.
 ## Public API and compatibility
 
 - The six shipping libraries under `src/` track their public API in `PublicAPI.Shipped.txt`, the surface of the
-  published 1.0.0 package, and `PublicAPI.Unshipped.txt`, the delta. A public API change updates
+  published 3.0.0 package, and `PublicAPI.Unshipped.txt`, the changes since 3.0.0. A public API change updates
   `PublicAPI.Unshipped.txt` in the same commit (RS0016 and RS0017 fail the build otherwise). `PublicAPI.Shipped.txt`
   changes only at a release.
 - Preserve shipped signatures and behavior when adding a replacement. Document parameters, results, errors and

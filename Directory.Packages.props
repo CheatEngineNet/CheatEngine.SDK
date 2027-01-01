@@ -25,7 +25,7 @@
   <ItemGroup Label="Tests">
     <!-- Generated-input parser checks run through the existing xUnit/MTP runner. -->
     <PackageVersion Include="FsCheck" Version="3.6.0"/>
-    <PackageVersion Include="xunit.v3.mtp-v2" Version="4.0.3"/>
+    <PackageVersion Include="xunit.v3.mtp-v2" Version="4.0.4"/>
     <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0"/>
     <PackageVersion Include="Microsoft.Testing.Extensions.TrxReport" Version="2.5.3"/>
     <!-- The report-gh option: test annotations and one job summary per dotnet test run; inert outside GitHub Actions. -->

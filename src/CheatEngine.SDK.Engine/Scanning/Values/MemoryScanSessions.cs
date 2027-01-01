@@ -70,7 +70,7 @@ public static class MemoryScanSessions
 	/// </exception>
 	[MainThreadOnly]
 	[RequiresPluginEnabled]
-	public static MemoryScanCreationStatus TryCreateDetailed([NotNullWhen(true)] out MemoryScanSession? session)
+	public static MemoryScanCreationStatus TryCreateDetailed(out MemoryScanSession? session)
 	{
 		return TryCreateWithOutcome(out session).Status;
 	}
@@ -94,7 +94,7 @@ public static class MemoryScanSessions
 	/// </exception>
 	[MainThreadOnly]
 	[RequiresPluginEnabled]
-	public static MemoryScanCreationOutcome TryCreateWithOutcome([NotNullWhen(true)] out MemoryScanSession? session)
+	public static MemoryScanCreationOutcome TryCreateWithOutcome(out MemoryScanSession? session)
 	{
 		MemoryScanCreationStatus status = TryCreateDetailedCore(out session, CreateSession,
 			out TargetSelectionObservation targetObservation);
@@ -111,7 +111,7 @@ public static class MemoryScanSessions
 		return TryCreateDetailedCore(out session, adopter, out _) == MemoryScanCreationStatus.Success;
 	}
 
-	private static MemoryScanCreationStatus TryCreateDetailedCore([NotNullWhen(true)] out MemoryScanSession? session,
+	private static MemoryScanCreationStatus TryCreateDetailedCore(out MemoryScanSession? session,
 		MemoryScanSessionAdopter adopter, out TargetSelectionObservation targetObservation)
 	{
 		ArgumentNullException.ThrowIfNull(adopter);
